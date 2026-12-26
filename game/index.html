@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Rescue • Tidal Engineers 74703</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#163958,#070f25 78%);color:#f4fbff;font:600 16px/1.4 'Avenir Next',system-ui,sans-serif;min-height:100vh}
+main{max-width:min(1160px,max(740px, calc(186vh - 540px)));margin:auto;padding:0 22px 22px}
+header,.row{display:flex;align-items:center;gap:14px}
+header{padding:19px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,36px);letter-spacing:-1.5px;line-height:1.15;font-weight:800}
+small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;color:#70efd7}
+button{cursor:pointer;color:inherit;background:#173355;border:1px solid #416589;border-radius:15px;padding:12px 17px;font:inherit;font-weight:700;min-height:45px}
+button:hover{filter:brightness(1.22)}
+button:focus-visible{outline:4px solid #ffdf77;outline-offset:3px}
+#help{margin-left:auto;border-radius:40px}
+[aria-pressed=true],.primary{background:#68efd2;color:#082938;border-color:#86ffe1}
+#map{position:relative;isolation:isolate}
+#scene{width:100%;display:block;border-radius:24px;box-shadow:0 0 0 1px #416589}
+dialog p{color:#c4daef}
+#next{margin-left:auto;white-space:nowrap}
+[hidden]{display:none!important}
+dialog{background:#102440;color:white;width:min(440px,94vw);border:1px solid #527798;border-radius:24px;padding:26px;box-shadow:0 20px 80px #02081988}
+dialog::backdrop{background:#020b20be;backdrop-filter:blur(4px)}
+dialog h2{margin:14px 0 6px;line-height:1.15}
+dialog p{margin:12px 0}
+dialog button{width:100%;margin-top:9px;text-align:left}
+dialog .primary{text-align:center}
+#close{width:44px;padding:0;margin:0 0 0 auto;text-align:center;font-size:21px}
+#feedback{color:#ffe398}
+.animal{transition:transform 2.6s ease-in-out}
+.twinkle{animation:blink 2s infinite alternate}
+@keyframes blink{from{opacity:.2}to{opacity:1}}
+@media(max-width:670px){
+main{padding:0 10px 15px}header{gap:7px;padding:14px 0}header svg{width:37px}small{font-size:9px;letter-spacing:1px}
+#help{padding:8px;font-size:13px}
+#next{width:100%}#scene{border-radius:15px}nav{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button{touch-action:manipulation}
+#bar,#intro,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+#bar button{padding:7px 13px}
+#bar strong{font-size:20px}
+#rooms,#meters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+#rooms button,.panel{background:linear-gradient(140deg,#1b4060,#102440);padding:18px;border:1px solid #396188;border-radius:20px;text-align:left}
+#rooms button{display:flex;flex-direction:column;align-items:start;gap:9px}
+#rooms button:hover{transform:translateY(-3px)}
+#rooms b{font-size:22px}
+#rooms span,.panel p,#instructions{font-size:15px;color:#c7dced;font-weight:600}
+#rooms em{font-style:normal;color:#092539;background:var(--accent);border-radius:12px;text-align:center;padding:10px;width:100%;margin-top:auto}
+#rooms small{color:var(--accent)}
+#rooms .row{width:100%;justify-content:space-between}
+body.lobby #map{overflow:hidden;border-radius:22px;height:clamp(210px,43vh,420px)}
+body.lobby #scene{height:100%}
+#intro h2{font-size:28px}
+#intro span{font-size:14px;color:#a8c3df}
+#meters{gap:8px}
+.panel{padding:13px}
+.panel label{display:block;font-size:15px}
+input{accent-color:#64ebce;cursor:pointer;vertical-align:middle}
+input[type=range]{width:100%;height:30px;margin:3px 0}
+input[type=checkbox]{width:21px;height:21px;margin:5px 8px 5px 0}
+.panel p{color:#ffdc88;font-size:14px}
+.panel.ok{border-color:#65ebcf}
+.panel.ok p{color:#65ebcf}
+body.sim #map,body.run #map{max-width:max(640px,94vh);margin:auto}
+body.sim #scene .animal{transition-duration:.6s}
+.controls{margin:12px auto;max-width:730px;touch-action:none;user-select:none;-webkit-user-select:none}
+.controls button{touch-action:none;height:62px;min-width:22%;font-size:22px;-webkit-touch-callout:none}
+.controls button:last-child{flex:1;margin-left:8%}
+.controls button.held{background:#ffdc88;color:#092539}
+#instructions{text-align:center;margin-bottom:10px}
+#status{text-align:center;color:#ffdc88}
+#course{position:absolute;inset:0;width:100%;border-radius:22px;overflow:hidden}
+body.run #scene{filter:brightness(.59)}
+body.run #map{touch-action:none}
+#labNext,#continueRun{display:block;margin:8px auto}
+#continueRun{position:fixed;top:42%;left:50%;transform:translate(-50%,-50%);z-index:3;box-shadow:0 5px 40px #07142e;border:3px solid white;white-space:nowrap}
+body.run #status{font-size:14px}
+@media(max-width:720px){
+#rooms,#meters{grid-template-columns:1fr;gap:8px;margin:9px 0}
+#rooms button{display:grid;grid-template-columns:52px 1fr auto;gap:2px 9px;padding:12px;align-items:center}
+#rooms .row{grid-row:1/4;grid-column:1}
+#rooms small,#rooms b,#rooms span{grid-column:2}
+#rooms em{grid-column:3;grid-row:1/4;margin:auto;font-size:14px}
+#rooms b,#bar strong{font-size:17px}
+#rooms span,.panel p,#instructions{font-size:13px}
+#intro h2{font-size:21px}
+#intro span{font-size:11px}
+body.lobby #map{height:175px}
+.panel{padding:8px 12px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 10px}
+.panel label{font-size:13px}
+.panel p{grid-column:1/-1}
+#bar button{padding:6px 9px;font-size:13px}
+#bar strong{text-align:center}
+.controls button{padding:5px}
+}
+@media(orientation:landscape) and (max-height:540px){
+body.run header,body.run #instructions{display:none}
+body.run #map{max-width:calc(186vh - 176px)}
+body.run #bar{margin:3px 0}
+body.run .controls{position:fixed;bottom:4px;left:2%;width:96%;max-width:none;z-index:2}
+body.run .controls button{min-width:11%;opacity:.87}
+body.run .controls button:last-child{margin-left:auto;flex:none}
+}
+#grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);border:2px solid #64ebce;border-radius:20px;overflow:hidden}
+#grid button{border:1px solid #84efea66;background:#06294140;border-radius:0;padding:0;color:white;text-shadow:0 2px 4px #051630;font:800 18px monospace}
+#grid button:hover,#grid button:focus-visible{background:#107f83;outline-offset:-5px}
+#grid .sensor{color:#ffe099;background:#fbbb352e;box-shadow:inset 0 0 0 2px #fbd876}
+#grid .found{background:#198965}
+#file{padding:20px;background:#f9edcb;color:#182842;border-radius:12px;box-shadow:0 6px #ca975e;font-size:15px;display:grid;gap:12px}
+#file small{color:#16635c}
+#file strong{color:#913326}
+#readings{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#readings div{background:#f1dba6;padding:9px;border-radius:7px}
+#readings b{float:right}
+#report{border-top:1px dashed #8a775c;padding-top:10px}
+body.detect #desk{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;gap:18px}
+body.detect #scene{min-height:222px}
+body.sim #map{max-width:570px}
+#budget{text-align:center;padding:5px;font-size:14px}
+@media(max-width:850px){
+body.detect #desk{grid-template-columns:1fr}
+#file{gap:7px;padding:14px}
+#file svg{width:36px}
+#grid button{font-size:15px}
+}
+#learn{display:none}
+.lobby #learn{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;margin-top:12px;background:#153b50;color:#8af4de;border-color:#26766f;gap:10px}
+#demo{display:block;width:100%;margin-top:14px}
+#content li{margin:9px 0;color:#c4daef}
+#content b,#answer{color:#ffdf93}
+#heading:focus{outline:none}
+@media(max-width:550px){#learn{font-size:14px;padding:10px}#learn span{font-size:12px}dialog{padding:18px}}
+</style>
+<main>
+<header>
+<svg width="54" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#163b58"/><path fill="#ffde85" d="M34 7A16 16 0 1 0 49 29Q25 33 34 7"/><path fill="none" stroke="#70efd7" stroke-width="4" stroke-linecap="round" d="M9 37Q19 31 29 37T51 37M15 45Q21 42 29 45T45 45"/></svg>
+<div><small>Tidal Engineers · FLL #74703</small><h1>Midnight Rescue</h1></div>
+<button id="help">How to play</button>
+</header>
+<div id="intro"><h2>Choose a room</h2><span>Local play · Single player</span></div>
+<div id="bar" hidden><button id="home">← Lobby</button><strong id="roomName"></strong><button id="reset">Reset</button></div>
+<div id="desk">
+<div id="map">
+<svg id="scene" viewBox="0 0 1100 590" role="img" aria-label="Moonlit bay with a pier, beach house, city towers and a wooded park"></svg>
+<div id="grid" hidden></div><svg hidden id="course" viewBox="0 0 760 408" tabindex="-1" aria-label="Rooftop obstacle course"></svg>
+</div>
+<div id="file" hidden></div></div><button id="learn">What is light pollution? <span>Try the night guide →</span></button><div id="rooms"></div>
+<div hidden id="lab"><p id="balance" role="status" style="text-align:center;margin-top:8px;color:#ffdc88"></p><div id="budget"></div><div id="meters"></div><button class="primary" id="labNext" hidden></button></div>
+<div hidden id="track">
+<div class="controls"><button data-key="left" aria-label="Move left">←</button><button data-key="right" aria-label="Move right">→</button><button class="primary" data-key="jump">Jump ↑</button></div>
+<p id="instructions">Move with ← → or A D · Space to jump · Avoid pink spikes · Land on flags to save</p>
+<p role="status" id="status"></p><div style="text-align:center"><small id="clock"></small><br><button class="primary" hidden id="continueRun">Part 2 · Expert roofs →</button></div></div>
+</main>
+<dialog aria-labelledby="heading"><div class="row"><small id="tag"></small><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const missions=[
+['Turtles','Guide the hatchlings to the sea','Baby turtles crawl toward the brighter horizon. Find two lights that could lead them inland.','The hatchlings followed the ocean horizon into the waves.'],
+['Birds','Clear the flight path','Bright buildings can draw migrating birds off course. Investigate two lights above the rooftops.','The flock flew past town without circling the towers.'],
+['Fireflies','Bring back the flashes','Fireflies use flashes to find each other. Find two lights hiding their signals in the park.','The fireflies can see each other’s signals again.']]
+const cases=[
+[147,382,'Pier lamp','The pier is open. People need to see the boards, but this bare bulb shines across the water and sand.',
+['Fit a hood and aim a dim light down','A shield keeps the light on the boards and out of the turtles’ eyes.'],
+['Put the bulb higher up','A high, bare bulb can be seen from even farther away.'],
+['Aim the lamp out to sea','That adds another bright spot. Only the boards need light.']],
+[337,366,'Beach house','A family is reading inside. Their window spills light onto a turtle nest. How can they keep reading?',
+['Close the thick curtains','Curtains keep indoor light inside so the beach stays dark.'],
+['Switch on the porch light','That adds more light to the sand.'],
+['Use a brighter reading lamp','More light will escape through the glass.']],
+[492,186,'Office tower','Everyone has gone home, but entire floors are still lit. Birds are circling the windows.',
+['Set the lights to shut off after work','A timer saves energy and removes a distraction for night migrants.'],
+['Change every bulb to a bright blue one','Even colored lights can attract birds. Nobody needs these lights tonight.'],
+['Leave half the floors lit','That helps a little. Can you remove all the unused light?']],
+[692,225,'Sky beam','A rooftop spotlight advertises a festival that ended hours ago. Its beam lights up the sky.',
+['Turn it off after the festival','Switching off unused beams helps birds travel through dark skies.'],
+['Sweep the beam across the sky','A moving beam still lights up the birds’ route.'],
+['Point it at the clouds','Clouds scatter the light and make the sky glow.']],
+[837,367,'Park path','Walkers use this path for a few minutes each night. The lamp shines into the meadow until dawn.',
+['Use a hooded motion light with a short timer','Now the path lights up only when someone walks by.'],
+['Add a second lamp','More light makes tiny flashes harder to see.'],
+['Keep it on from sunset to sunrise','That covers the whole time the fireflies need to signal.']],
+[989,477,'Garden uplight','A decorative floodlight shines up through the grass. No one is visiting the garden tonight.',
+['Switch off the garden display','Dark grass gives fireflies a place to flash and find mates.'],
+['Make the floodlight blink','Extra flashes can hide the insects’ signals.'],
+['Aim it into the trees','Light would still spill into the fireflies’ habitat.']]]
+let active=0,fixed=new Set(),seed=73
+const random=()=> (seed=seed*16807%2147483647)/2147483647
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const path=(d,c)=>`<path d="${d}" fill="${c}"/>`
+const box=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const group=(x,y,s,a)=>`<g transform="translate(${x} ${y}) scale(${s})">${a}</g>`
+const ink='#081931',mint='#64ebce',gold='#ffdc88',glow='url(#halo)'
+const animals=[
+path('M-5 -5Q-23 -29 5 -19L14 -12Q28 -18 23 -6L19 0Q29 13 14 11L6 13Q-26 26 -6 6Z','#48c4a3')+dot(-15,0,10,mint)+dot(-18,-3,2,ink)+dot(-18,4,2,ink)+dot(5,0,14,'#b1f499')+dot(5,0,11,'#15767a')+path('M-2 0L2 -7H9L13 0L9 7H2Z',mint),
+path('M-24 4L-14 -1Q-11 -10 -2 -5Q8 -23 25 -17L10 -3L4 1L22 8L5 7Q-4 13 -14 4Z','#fff2cc')+path('M-5 -4Q8 -24 25 -17L5 -1Z','#84cde7')+dot(-10,-3,1.7,ink),
+dot(0,7,23,glow)+dot(0,7,10,'#eeff77')+path('M0 0Q-22 -23 -20 -1Q-17 11 0 0Q22 12 20 -3Q20 -21 0 0','#99f9ef')+dot(0,-6,8,'#285076')+dot(-3,-8,2,'white')+dot(3,-8,2,'white')]
+function tree(x,y,s){return group(x,y,s,box(-4,-70,8,70,ink)+path('M0 -132L-31 -71L-18 -76L-44 -30L-27 -36L-52 -9L0 -17L49 -8L27 -38L42 -34L17 -77L29 -70Z','#0c4153')+path('M0 -132L-5 -70L13 -53L-4 -58L8 -31L-14 -40L-31 -12L0 -17L49 -8L27 -38L42 -34L17 -77L29 -70Z','#08273f'))}
+function tower(x,y,w,c){return box(x,y,w,365-y,c)+box(x+6,y-6,w-16,6,c)+many(Math.floor((350-y)/19),i=>many(Math.floor(w/15),j=>box(x+5+j*15,y+10+i*19,7,10,random()<.14?gold:'#355079',1)))}
+function build(){
+seed=73
+$('#scene').innerHTML=`<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081639"/><stop offset=".48" stop-color="#393982"/><stop offset=".8" stop-color="#a9629a"/><stop offset="1" stop-color="#ffa388"/></linearGradient>
+<linearGradient id="sea" x2=".2" y2="1"><stop stop-color="#477ab4"/><stop offset=".52" stop-color="#085085"/><stop offset="1" stop-color="#109aa2"/></linearGradient>
+<linearGradient id="sand" x2=".4" y2="1"><stop stop-color="#d69c92"/><stop offset="1" stop-color="#855885"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fffde0"/><stop offset=".22" stop-color="#ffdf78" stop-opacity=".78"/><stop offset="1" stop-color="#ff9260" stop-opacity="0"/></radialGradient>
+</defs>`+
+box(0,0,1100,340,'url(#sky)')+
+`<g id="stars" style="transition:opacity 1s">`+many(65,i=>dot(random()*1100,random()*210,1.7,"white"))+"</g>"+
+ many(190,i=>dot(random()*1100,random()*290,random()*1.5,'#d4edffad'))+
+many(19,i=>group(random()*1100,random()*245,.4+random(),path('M0 -6L1 -1L5 0L1 1L0 6L-1 1L-5 0L-1 -1Z','#fff5cf')))+
+dot(151,108,113,glow)+path('M169 63A49 49 0 1 0 199 123A42 42 0 0 1 169 63','#fff8ca')+
+path('M0 236Q74 206 110 236Q158 217 220 246H0 M762 127Q826 87 875 122Q954 102 1004 136Z','#eed5ff20')+
+path('M0 295Q45 274 103 301T254 284T423 275L1100 180V340H0','#484780')+
+many(24,i=>tower(256+i*37,234+random()*75,42,'#303963'))+
+tower(398,218,66,'#172951')+tower(453,142,78,'#112349')+box(489,99,5,44,ink)+tower(545,192,55,'#20325d')+tower(615,251,60,ink)+tower(649,242,85,'#14244c')+box(683,222,18,24,ink)+
+box(0,328,1100,262,'url(#sea)')+
+many(115,i=>box(random()*735,330+random()*260,random()*51+7,1+random()*3,'#9fddfa55',2))+
+many(34,i=>box(119+random()*45,330+random()*118,random()*54,2,'#ffe9af99',2))+
+path('M0 552Q73 562 189 488Q249 450 435 433T680 345L1100 343V590H0','#95eee1')+
+path('M0 566Q73 577 190 497Q249 459 435 441T680 351L1100 343V590H0','url(#sand)')+
+many(97,i=>dot(212+random()*550,497+random()*95,random()*3,'#563e6a77'))+
+path('M524 394Q697 303 830 325T1100 290V590H653Q771 519 524 394','#125363')+
+many(14,i=>tree(735+30*i,350+random()*55,.55+random()*1.15))+
+path('M581 397Q851 344 1100 413V590H602Q849 485 581 397','#10354a')+
+path('M635 590Q1001 417 647 384Q1061 414 778 590','#546088')+
+many(10,i=>box(48+i*38,427,9,45-i*3,ink))+box(24,420,396,13,'#17203c',4)+box(25,419,392,4,'#efab82')+
+box(260,337,146,83,'#994e62')+box(274,342,130,78,'#de8469')+box(364,368,24,52,ink)+dot(370,394,2,gold)+box(305,345,54,47,ink)+box(281,353,14,30,'#542d54')+
+path('M229 348L267 294H388L428 348Z','#122345')+path('M239 339L268 294H387L418 339Z','#316782')+box(252,345,160,5,gold)+
+tree(449,422,.71)+tree(486,421,.48)+
+many(2,i=>group(i?837:147,i?367:382,1,box(-4,0,8,45,ink)+box(-12,39,24,6,ink,2)+path('M-18 -8L0 -25L18 -8Z',ink)))+
+box(972,471,34,21,ink,5)+
+many(48,i=>group(870+random()*240,498+random()*115,.4+random(),path('M0 0L-14 -28L0 -12L6 -36L8 -9L24 -22L13 0Z',i%2?'#14636b':ink)))+
+many(10,i=>tree(20+i*119,694+random()*60,1.1))+
+cases.map(([x,y],i)=>`<g id="light${i}">`+
+(i===3?path('M681 225L546 0H747L701 225Z','#fff5c677'):i===5?path('M978 471L908 333H1062L1000 471Z','#fff49855'):i===2?many(4,j=>many(3,k=>box(461+k*22,152+j*19,16,14,'#fff9b9'))):i===1?box(310,350,44,36,gold):'')+
+dot(x,y,102,glow)+dot(x,y,12,'#fffbd5')+'</g>').join('')+
+box(330,346,4,44,ink)+box(308,366,48,4,ink)+
+`<g id="shield" style="display:none">${path('M137 382L109 420H185L157 382Z','#ffdd8455')+box(127,371,40,12,ink,4)+box(136,383,22,4,gold)}</g>`+
+[[393,523],[375,96],[931,425]].map(([x,y],i)=>group(x,y,1,`<g id="wild${i}" class="animal">`+many(i===2?8:3,j=>group(i===2?Math.sin(j*4)*68:j*49,i===2?Math.cos(j*4)*32:j===1?-23:4,j===0?1:i===2?.35:.72,`<g class="${i===2?'twinkle':''}" style="animation-delay:-${j*.3}s">${i===1?'<g transform="scale(-1 1)">'+animals[i]+'</g>':animals[i]}</g>`))+'</g>')).join('')
+}
+const dialog=$('dialog'),count=i=>Number(fixed.has(i*2))+Number(fixed.has(i*2+1))
+const icon=(i,w)=>`<svg aria-hidden="true" width="${w}" viewBox="-27 -26 54 52">${animals[i]}</svg>`
+// Each row adds three cases to the original question at this location.
+const extra=[
+[
+['The pier shuts at ten. What should the caretaker program?','Lights off at closing','A timer protects the dark beach after visitors leave.','Full brightness until sunrise','Keep the lamps on until noon','The empty pier needs no light.'],
+['A new lamp has a clear globe. From the nest you can see the bulb. What should change?','Hide the bulb behind a solid shade facing down','A shield blocks sideways glare while lighting the planks.','Wash the globe','Use a bigger clear globe','Clear glass still lets light escape sideways.'],
+['You are testing a new pier lamp. Which result means the design works best?','Visible boards and dark sand','Light stays exactly where visitors need it.','Bright sand and visible boards','A glowing sky over dark boards','Check both the walking surface and the nesting area.']
+],[
+['The house has an empty guest room. Its lamp shines out all night. What saves the most energy?','Turn the lamp off','An empty room needs no light.','Add a lampshade','Leave it on behind blinds','Blocking light helps outside, but the bulb still uses power.'],
+['A desk lamp points straight through the window. Where should its beam go?','Onto the book, away from the glass','Task lighting puts light on the page and keeps it off the beach.','Onto the window','Across the whole beach','Only the page needs light.'],
+['A hatchling heads toward the house. Which clue best explains why?','The window looks brighter than the ocean horizon','Blocking the window lets the natural horizon stand out.','The room has blue walls','The tide made the sand wet','Look for a bright landmark that could draw it inland.']
+],[
+['Only one office is occupied. How can the cleaner see while birds fly past?','Light just that room and shut its blinds','Local lighting avoids lighting up a whole building.','Light every floor','Open every blind','Think about which room actually needs light.'],
+['A migration alert predicts a large flock tonight. Which plan helps most?','Turn off unused lights before the birds arrive','Dark windows reduce distractions during the flight.','Wait until sunrise to turn them off','Flash the office lights','Birds need a dark route during the night.'],
+['A sensor keeps empty offices lit because it detects traffic outside. What could fix it?','Aim the sensor at people inside','A well-aimed sensor shuts lights off when a room is empty.','Aim it at the road','Make it detect cars farther away','Passing cars do not need office lights.']
+],[
+['A concert wants a sign people can read from the street. What could replace the sky beam?','A small shaded light aimed at the sign','The audience can read the sign without a beam crossing the sky.','Two beams aimed into the clouds','A rotating sky beam','Keep light on the sign itself.'],
+['Fog makes a bright cone appear above the tower. Which change removes its source?','Switch off the upward beam','Fog scatters artificial light. Removing the beam stops that glow.','Make the beam brighter','Choose another beam color','Any bright beam can scatter in fog.'],
+['The town wants to test how much glow the beam adds. Which test is fairest?','Compare on and off from one spot minutes apart','Changing just the beam makes its effect easier to see.','Compare noon to midnight','Compare a rainy city with a clear village','Keep the sky, place and time as similar as possible.']
+],[
+['Branches keep triggering the path lamp. How can walkers still use it?','Point the sensor at the path','Leaves no longer switch the light on all night.','Point the sensor at trees','Leave the lamp on constantly','The sensor should notice walkers, not leaves.'],
+['Two shielded lamps both make the path easy to see. Which one should the park choose?','The dimmer lamp','Use only enough light to do the job.','The brighter lamp','Both lamps together','Extra brightness is unnecessary here.'],
+['The park closes at dusk for firefly week. Which timer setting fits the new hours?','Off while the park is closed','The dark meadow lets tiny flashes stand out.','On from dusk to dawn','On for an hour after every sunset','No walkers are using this path after closing.']
+],[
+['The garden club wants visitors to spot fireflies. What should they do first?','Turn off decorative lights','Darkness helps visitors and fireflies see small flashes.','Shine lamps into the grass','Use flashing decorations','Extra light competes with the insects’ signals.'],
+['A new garden sign needs lighting during evening tours. Which design protects the grass?','A tiny hooded light aimed only at the sign','A narrow beam keeps the meadow dark.','A floodlight under the sign aimed up','A glowing border around the meadow','Light only the words visitors need to read.'],
+['You count more flashes with the garden lamps off. What can you safely conclude?','More flashes were visible in the dark','A count of visible signals cannot tell you exactly how many insects live here.','The firefly population doubled instantly','Every firefly left the garden','Separate what you observed from what you guessed.']
+]]
+const bonus=[
+['A pier lamp reflects off a shiny metal railing onto the nest. How can you stop the reflection?','Adjust the shield so the beam misses the rail','Reflected light can travel beyond the pier too.','Polish the rail','Point more light at the rail','Keep the beam off the shiny surface.'],
+['A visitor opens the curtains to watch the stars. What should they do with the room lights first?','Switch them off','A dark room keeps glare out of the window and light off the beach.','Turn them up','Move a lamp to the window','Bright indoor light spills through open curtains.'],
+['A new office timer uses the wrong time zone. Lights come on at midnight in empty rooms. Which repair lasts?','Set the clock and match the local work schedule','The timer now follows the hours when people need light.','Add more lamps','Turn the lights off just for tonight','Look for a fix that also works tomorrow.'],
+['A bright haze hides stars above town. Which change could make more stars visible?','Stop shining lights into the sky','Less upward light means less scattered light in the sky.','Add a second spotlight','Light up the clouds','Extra upward light makes the haze brighter.'],
+['A hooded lamp leaves the steps dark but lights the bushes. What should the crew try first?','Aim it at the steps','A shield works best when the lamp points at the right spot.','Use a brighter bulb aimed at the bushes','Light the treetops','The beam is missing its target.'],
+['Which garden plan leaves a dark route between two firefly meadows?','Keep connecting grass dark and light only the entrance','A dark strip connects the two habitats.','Place a glowing fence across the grass','Line the grass with decorative bulbs','Look for an unlit path between the meadows.']
+]
+bonus.forEach((question,i)=>extra[i].push(question))
+const bank=cases.map((row,i)=>[row,...extra[i].map(([q,a,why,b,c,hint])=>[...row.slice(0,3),q,[a,why],[b,hint],[c,hint]])])
+const memory={}
+function previous(key){
+ try{return JSON.parse(localStorage.getItem('midnight-v2-'+key))||memory[key]||[]}catch{return memory[key]||[]}
+}
+function remember(key,value){
+ memory[key]=value
+ try{localStorage.setItem('midnight-v2-'+key,JSON.stringify(value))}catch{}
+}
+function pick(list){return list[Math.floor(Math.random()*list.length)]}
+let bayPart=0,bayDeck
+function dealBay(){
+ const old=previous('bay')
+ bayDeck=bank.map((_,i)=>{
+ const options=bank[i].map((_,k)=>k).filter(k=>!old[i]?.includes(k))
+ const a=pick(options)
+ return [a,pick(options.filter(k=>k!==a))]
+ })
+ remember('bay',bayDeck)
+}
+let signal,queue=[],misses=0,streak=0,locked=false
+const cells=Array.from({length:24},(_,i)=>i)
+const coord=i=>'ABCDEF'[i%6]+(1+Math.floor(i/6))
+const distance=(i,j)=>Math.abs(i%6-j%6)+Math.abs(Math.floor(i/6)-Math.floor(j/6))
+function shuffle(list){
+ const a=list.slice()
+ for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function locate(){
+ const target=pick(cells.filter(i=>i!==signal?.target))
+ const bad=bayPart?Math.floor(Math.random()*4):-1
+ for(let t=0;t<500;t++){
+ const clues=shuffle(cells.filter(i=>distance(i,target)>=2)).slice(0,bayPart?4:3).map((i,k)=>[i,distance(i,target)+(k===bad?pick([-1,1]):0)])
+ const possible=cells.filter(i=>clues.filter(([j,d])=>distance(j,i)!==d).length===bayPart)
+ if(possible.length===1)return {target,clues}
+ }
+ return locate()
+}
+function nextBay(part){
+ dialog.close()
+ if(!part){dealBay();streak=0}
+ bayPart=part;fixed.clear();queue=[];render()
+}
+function render(){
+ if(!bayDeck)dealBay()
+ if(!queue.length){
+ queue=shuffle([0,1,2,3,4,5])
+ signal=locate();locked=false;misses=0
+ }
+ const i=queue[0]
+ active=Math.floor(i/2)
+ $('#roomName').textContent='Bay Detectives · Night '+(bayPart+1)
+ scene.style.filter='brightness(.55) saturate(.75) hue-rotate('+(bayPart?36:0)+'deg)'
+ $('#stars').style.opacity=fixed.size/6
+ cases.forEach((_,j)=>$('#light'+j).style.display=fixed.has(j)?'none':'')
+ missions.forEach((m,j)=>{
+ const [x,y]=[[-351,-82],[555,-29],[-107,75]][j]
+ $('#wild'+j).style.transform='translate('+x*count(j)/2+'px,'+y*count(j)/2+'px)'
+ })
+ $('#grid').innerHTML=''
+ for(const n of cells){
+ const b=document.createElement('button'),sensor=signal.clues.some(([j])=>j===n)
+ b.textContent=coord(n)
+ b.className=locked&&n===signal.target?'found':sensor?'sensor':''
+ b.disabled=locked&&n!==signal.target
+ b.onclick=()=>scan(n)
+ $('#grid').append(b)
+ }
+ $('#file').innerHTML=`<small>Field report · ${bayPart*6+fixed.size+1} / 12</small>
+ <div class="row">${icon(active,54)}<h2>${missions[active][0]} in trouble</h2></div>
+ <p>Find the signal. Count horizontal and vertical steps from each gold sensor. No diagonals.</p>
+ <strong>${bayPart?'Exactly one sensor is wrong.':'All three readings must match.'}</strong>
+ <div id="readings">${signal.clues.map(([j,d])=>`<div>${coord(j)} <b>${d} steps</b></div>`).join('')}</div>
+ <p id="report" role="status">${locked?'Signal found! Open the green square.':'Two misses move the signal. Clean cases in a row: '+streak}</p>`
+}
+function scan(n){
+ if(n!==signal.target){
+ streak=0
+ if(++misses===2){
+ signal=locate();signal.retry=true;misses=0;render();$('#report').textContent='Signal moved! Check the new sensor readings.'
+ }else $('#report').textContent=coord(n)+' matches '+signal.clues.filter(([j,d])=>distance(n,j)===d).length+' readings. One try left.'
+ return
+ }
+ locked=true;render();inspect(queue[0])
+}
+function show(tag,title,body){
+$('#tag').textContent=tag
+$('#content').innerHTML='<h2 id="heading">'+title+'</h2>'+body
+dialog.showModal()
+}
+function action(label,fn,primary=true){
+const b=document.createElement('button')
+b.textContent=label
+b.onclick=fn
+if(primary)b.className='primary'
+$('#content').append(b)
+}
+// Short lessons share the game's dialog, which also pauses the obby.
+const fieldNotes=[
+ 'Glare from a bare bulb can make it harder to see the edges of the pier.',
+ 'Light trespass happens when a window lights up the beach. Hatchlings can head toward that light instead of the sea.',
+ 'Migrating birds can circle bright buildings and lose energy. Dark windows help them travel.',
+ 'Skyglow forms when light scatters in the air. It can hide faint stars even far from town.',
+ 'A motion sensor can light the path for walkers and leave the meadow dark between visits.',
+ 'Fireflies use tiny flashes to find mates. A bright garden can drown out their signals.'
+]
+function lesson(page=0){
+ const titles=['What is light pollution?','Where does the light go?','Your turn at the park','Try a night check']
+ show('Night guide · '+(page+1)+' of 4',titles[page],[
+ '<p>Light pollution is human-made light that disrupts the natural darkness at night. It can be too bright, shine in the wrong place or stay on longer than needed.</p><p>A porch light can help you find your keys. What happens if it also lights up your neighbor’s bedroom?</p><p>Stray light can hide stars, confuse migrating birds and make firefly flashes harder to see.</p>',
+ '<svg id="demo" viewBox="0 0 340 134" role="img" aria-label="A path lamp next to a bedroom window"></svg><div id="effect" role="status"></div>',
+ '<p>Soccer practice just ended. Everyone needs the path to the gate for a few minutes. Fireflies are flashing in the grass. Which plan helps both?</p><p id="answer" role="status"></p>',
+ '<p>With an adult, look out a window after dark. Pick one light and follow its beam. What needs light? Where else does it land?</p><ol><li><b>Check the time.</b> Turn off unused lights. Try a timer or motion sensor for short visits.</li><li><b>Aim down.</b> Shield the bulb so the beam stays on the steps. Close curtains to keep indoor light inside.</li><li><b>Dim it.</b> Use just enough light to see the task. Choose warm amber light over blue-white when possible.</li></ol><p>Ask an adult to help make one change. Look again from the same spot. Can you still see the steps while the garden stays dark?</p>'
+ ][page])
+ if(page===1){
+ let hood=false
+ const paint=()=>{
+ $('#demo').innerHTML=box(0,0,340,134,hood?'#081937':'#594e78',14)+
+ many(hood?27:4,i=>dot(12+(i*73)%314,9+(i*17)%48,1.4,'#fff7ba'))+
+ box(0,111,340,17,'#246061')+box(78,111,110,17,'#677195')+
+ box(238,55,85,56,'#253e60')+path('M225 56L280 24L335 56Z','#121c39')+
+ box(255,68,27,23,hood?'#0d1938':'#ffe2a3')+box(110,46,6,65,ink)+
+ (hood?path('M108 46L77 112H188L143 46Z','#ffdc8577')+box(100,36,52,12,ink,5)+box(118,48,19,5,gold):
+ path('M125 45L281 67V94Z','#ffecac55')+dot(128,45,94,glow)+dot(128,45,10,'#fff8ce'))
+ $('#effect').innerHTML=hood?'<p>The shield sends light down onto the path. The window stays dark and more stars stand out. Now imagine a whole town doing this.</p>':'<p><b>Glare</b> makes you squint at the bare bulb. <b>Light trespass</b> spills into the bedroom. Light that scatters in the air creates <b>skyglow</b>, hiding stars.</p>'
+ $('#shade').textContent=hood?'Remove the shield':'Add a shield ↓'
+ }
+ action('Add a shield',()=>{hood=!hood;paint()},false)
+ $('#content').lastElementChild.id='shade'
+ paint()
+ }
+ if(page===2){
+ const choices=[
+ ['Light only the path until everyone leaves','Yes! A shield keeps light off the grass. A timer can switch it off after the last walkers leave.'],
+ ['Leave dim lights across the field all night','Dim light still reaches the grass for hours. Which area do people actually need?'],
+ ['Turn everything off immediately','The walkers still need to see the path. Can you keep just that part lit?']]
+ for(const [label,why] of shuffle(choices))action(label,()=>{
+ $('#answer').textContent=why
+ if(label===choices[0][0]){
+ document.querySelectorAll('#content button').forEach(b=>b.hidden=true)
+ action('Try it at home →',()=>lesson(3))
+ $('#content').lastElementChild.focus()
+ }
+ },false)
+ }else action(page===3?(mode===-1?'Choose a room':'Back to the game'):'Next →',()=>page===3?dialog.close():lesson(page+1))
+ if(page>0&&page!==2)action('← Back',()=>lesson(page-1),false)
+ dialog.scrollTop=0
+ $('#heading').tabIndex=-1
+ $('#heading').focus({preventScroll:true})
+}
+$('#learn').onclick=()=>lesson()
+
+function inspect(i){
+const [,,name,story,...answers]=bank[i][bayDeck[i][bayPart]]
+if(fixed.has(i)){
+show('Fixed ✓',name,'<p>'+answers[0].join('. ')+'</p>')
+return
+}
+show(missions[active][0]+' · Investigation',name,'<p>'+story+'</p><div role="status" id="feedback"></div>')
+const order=[0,1,2]
+for(let a=2;a>0;a--){
+const j=Math.floor(Math.random()*(a+1))
+;[order[a],order[j]]=[order[j],order[a]]
+}
+order.forEach(k=>action(answers[k][0],()=>{
+if(k){
+ misses=0;streak=0;locked=false;signal=locate();signal.retry=true
+ dialog.close();render()
+ $('#report').textContent=answers[k][1]+' Trace a fresh signal to retry.'
+ return
+}
+dialog.close()
+solved(i,answers[0][1])
+},false))
+}
+function solved(i,why){
+ fixed.add(i)
+ if(!misses&&!signal.retry)streak++
+ render()
+ const done=fixed.size===6
+ show('Case closed · '+(bayPart*6+fixed.size)+'/12',cases[i][2]+' fixed','<p>'+why+'</p><p><b>In the wild</b> · '+fieldNotes[i]+'</p><p>'+ (count(active)===2?missions[active][3]:'One more case for the '+missions[active][0].toLowerCase()+'.')+'</p>')
+ $('#close').hidden=true
+ action(done?(bayPart?'Finish patrol ★':'Start night 2 →'):'Track next signal →',()=>{
+ $('#close').hidden=false;dialog.close()
+ if(!done){queue.shift();signal=locate();misses=0;locked=false;render();return}
+ if(!bayPart)return nextBay(1)
+ $('#file').innerHTML='<small>Patrol complete</small><h2>12 signals traced!</h2><button class="primary" id="newBay">Play again</button>'
+ $('#newBay').onclick=()=>nextBay(0)
+ show('Tidal Engineers · #74703','Night sky hero!','<p>All 12 signals traced. The turtles, birds and fireflies have a darker bay.</p>')
+ action('Play again',()=>nextBay(0))
+ action('Lobby',()=>{dialog.close();enter(-1)},false)
+ })
+}
+dialog.oncancel=e=>{if($('#close').hidden)e.preventDefault()}
+$('#close').onclick=()=>dialog.close()
+$('#help').onclick=()=>{
+show('Field guide','How to play','<p>Light pollution is artificial light that shines too brightly, in the wrong place or at the wrong time.</p><p>Count steps along the grid. From A1 to C2 is two across and one down, so the distance is three. Find the one square matching the readings, then solve its lighting mystery. On night two, ignore one faulty reading.</p><p>Watch the animals move as you fix lights. Rescue all three groups on both nights to earn your Night Sky Hero title.</p><p>Keyboard players can use Tab, Enter and Escape. On a small screen, turn sideways for a bigger view.</p>')
+action('Back to the bay',()=>dialog.close())
+action('Explore light pollution →',()=>lesson(),false)
+}
+const names=['Bay Detectives','Light Lab','Rooftop Obby']
+let mode=-1,labWon=false,runWon=false
+const scene=$('#scene'),map=$('#map')
+const helpDetective=$('#help').onclick
+const levels=[0,0,0],hoods=[false,false,false]
+function enter(room){
+ mode=room
+ clearKeys()
+ document.body.className=['detect','sim','run'][room]||'lobby'
+ $('#intro').hidden=$('#rooms').hidden=room!==-1
+ $('#bar').hidden=room===-1
+ $('#roomName').textContent=names[room]||''
+ $('#reset').hidden=room===0
+ $('#file').hidden=$('#grid').hidden=room!==0
+ $('#lab').hidden=room!==1
+ $('#track').hidden=room!==2; $('#course').toggleAttribute('hidden',room!==2)
+ scene.style.filter=''
+ scene.setAttribute('preserveAspectRatio',room===-1?'xMidYMid slice':'xMidYMid meet')
+
+ build()
+ if(room===-1){
+ $('#rooms').innerHTML=''
+ names.forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.style.setProperty('--accent',[mint,gold,'#cdb1ff'][i])
+ const result=[(bayPart*6+fixed.size)+'/12 solved',labWon?'Balanced ✓':'Simulation',runWon?'Finished ✓':roofs?'Resume '+(runPart*10+sector+1)+'/20':'Jump run'][i]
+ b.innerHTML=`<div class="row">${icon([0,2,1][i],52)}</div><small>0${i+1} · ${result}</small><b>${name}</b><span>${['Trace 12 signals. Catch the lying sensor.','Crack 20 power and spill puzzles.','Survive 20 routes with spikes and timed gates.'][i]}</span><em>Join →</em>`
+ b.onclick=()=>enter(i)
+ $('#rooms').append(b)
+ })
+ }else if(room===0){if(bayPart&&fixed.size===6)nextBay(0);else render()}
+ else if(room===1)lab()
+ else if(roofs&&!(finished&&runPart&&sector===9)){
+ setBackdrop(runPart)
+ $('#stars').style.opacity=finished?1:save?.5:0
+ if(finished)$('#light3').style.opacity=0
+ course.focus({preventScroll:true})
+ }else startRun()
+ window.scrollTo(0,0)
+}
+$('#continueRun').onclick=()=>sector===9?startRun(1):startRun(runPart,sector+1)
+$('#home').onclick=()=>enter(-1)
+$('#reset').onclick=()=>{
+ if(mode===1)resetLab()
+ else startRun(runPart,sector)
+}
+$('#help').onclick=()=>{
+ if(mode===0)return helpDetective()
+ show('Tidal Engineers · Field guide',names[mode]||'Local rooms',[
+ '<p>Join any of the three single-player rooms. Switch rooms with Lobby. Rescue progress and lab settings last until you reload. The obby pauses while you visit other rooms.</p>',
+ '',
+ '<p>Light pollution happens when artificial light shines too brightly, in the wrong place or at the wrong time. Solve ten puzzles per shift. Each shield cuts spill but also reduces useful light. Meet all three goals and stay within the total power and spill limits. In shift two each lamp also lights its neighbor. The numbers are game units.</p>',
+ '<p>Use A and D or the arrow keys to move. Jump with Space, W or ↑. On touchscreens, hold a direction and tap Jump with another finger.</p><p>Each part has ten routes. Ride purple platforms, jump pink spikes and cross gates only on green. Mint flags save your place. Reset restarts this route. Release a direction in midair to land sooner.</p>'
+ ][mode+1])
+ action('Got it',()=>dialog.close())
+ action('Explore light pollution →',()=>lesson(),false)
+}
+let round=0,plans=[]
+const sum=a=>a.reduce((x,y)=>x+y,0)
+function measure(power,shields,hard){
+ const spill=power.map((v,i)=>v*(shields[i]?1:3))
+ const light=power.map((v,i)=>v*(shields[i]?3:4)+(hard?power[(i+2)%3]:0))
+ return {light,spill,watts:sum(power),glare:sum(spill)}
+}
+function newPlans(){
+ const seen=new Set(previous('dispatch'))
+ plans=[]
+ for(let r=0;r<20;r++){
+ const hard=r>=10
+ for(;;){
+ const p=[0,1,2].map(()=>pick([3,4,5,6,7,8,9]))
+ const h=shuffle([true,false,Math.random()<.5])
+ const {light,watts,glare}=measure(p,h,hard)
+ const key=light.join('-')
+ if(seen.has(key))continue
+ seen.add(key)
+ plans.push({light,watts,glare,hard})
+ break
+ }
+ }
+ remember('dispatch',plans.map(a=>a.light.join('-')))
+}
+function resetLab(){
+ levels.fill(0);hoods.fill(false);lab()
+}
+$('#labNext').onclick=()=>{
+ round=(round+1)%20
+ if(!round)newPlans()
+ resetLab()
+}
+function lab(){
+ if(!plans.length)newPlans()
+ const {light,hard}=plans[round]
+ $('#roomName').textContent='Lab · Shift '+(hard?2:1)+' · '+(round%10+1)+'/10'
+ $('#pools')?.remove()
+ scene.insertAdjacentHTML('beforeend','<g id="pools"></g>')
+ $('#budget').innerHTML='<b>Spill is light that misses its target.</b> Hit each light target without exceeding either budget. Open lamps give 4 light and 3 spill per power. Shielded lamps give 3 light and 1 spill.'+(hard?'<br><b>Shared light! Each zone also gets the previous zone’s power as light. Pier → Office → Park → Pier.</b>':'')
+ $('#meters').innerHTML=['Pier','Office','Park'].map((name,i)=>`<div class="panel"><label>${name} · <output></output><input type="range" min="0" max="10" step="1" value="${levels[i]}" aria-label="${name} power"></label><label><input type="checkbox" ${hoods[i]?'checked':''}>Shield lamp</label><p></p></div>`).join('')
+ document.querySelectorAll('.panel').forEach((el,i)=>{
+ el.oninput=()=>{levels[i]=+el.querySelector('input').value;hoods[i]=el.querySelector('[type=checkbox]').checked;updateLab()}
+ })
+ updateLab()
+}
+function updateLab(){
+ const plan=plans[round],m=measure(levels,hoods,plan.hard)
+ let pools='',win=m.watts<=plan.watts&&m.glare<=plan.glare
+ document.querySelectorAll('.panel').forEach((el,i)=>{
+ const light=m.light[i],target=plan.light[i],spill=m.spill[i]
+ const ok=light>=target&&light<=target+(plan.hard?0:1)
+ win=win&&ok
+ el.classList.toggle('ok',ok)
+ el.querySelector('output').textContent=levels[i]+' power'
+ el.querySelector('p').textContent='Light '+light+' · Goal '+target+(plan.hard?'':'–'+(target+1))+' · Spill '+spill
+ $('#light'+(2*i)).style.opacity=spill/30
+ $('#light'+(2*i+1)).style.opacity=spill/45
+ const [x,y]=cases[i*2]
+ pools+=group(x,y,1,`<g opacity="${light/50}">${path('M-9 0L-44 43H44L9 0Z','#ffd67599')+dot(0,0,9,gold)+(hoods[i]?box(-18,-11,36,12,ink,4):'')}</g>`)
+ const [dx,dy]=[[-351,-82],[555,-29],[-107,75]][i]
+ const f=1-spill/30
+ $('#wild'+i).style.transform='translate('+dx*f+'px,'+dy*f+'px)'
+ })
+ $('#pools').innerHTML=pools
+ $('#stars').style.opacity=1-m.glare/90
+ labWon ||= round===19&&win
+ $('#labNext').hidden=!win
+ $('#labNext').textContent=round===19?'Play new puzzles ↻':round===9?'Start shift 2 →':'Next puzzle →'
+ $('#balance').textContent=(win?(round===19?'★ All 20 solved! ':'✓ Balanced! '):'')+'Power '+m.watts+'/'+plan.watts+' · Spill '+m.glare+'/'+plan.glare
+}
+let roofs,runPart=0,sector=0,elapsed=0,attempts=0,started=false
+const districts=['Shipyard','Beacon Row','Glassworks','East docks','Signal hill','Old port','Hotel strip','Clock tower','Cable yard','Observatory']
+function layout(){
+ let x=0,y=288
+ const list=[],s=sector+runPart*10
+ for(let i=0;i<=16;i++){
+ const flag=i%8===0
+ const wide=i%2===0&&!flag
+ const kind=flag?'flag':wide?((i/2+s)%3===0?'gate':'spike'):((i+s)%4!==1||runPart?'slide':'solid')
+ const w=flag?160:wide?312:kind==='solid'?88:runPart?58:78
+ list.push({x,base:x,y,w,kind,phase:i*1.73+s*.9,speed:1.45+(s%5)*.17+runPart*.43})
+ x+=w+110+(s*13+i*17)%23+runPart*7
+ y=212+(s*37+i*47)%84
+ }
+ return list
+}
+function motion(dt){
+ elapsed+=dt
+ roofs.forEach((r,i)=>{
+ const angle=r.phase+elapsed*r.speed
+ if(r.kind==='slide'){
+ const old=r.x
+ r.x=r.base+(runPart?39:26)*Math.sin(angle)
+ if(player.ground===i)player.x+=r.x-old
+ }
+ if(r.kind==='spike')r.offset=156+(runPart?49:34)*Math.sin(angle*1.4)
+ if(r.kind==='gate'){
+ const cycle=runPart?2.2:2.6
+ r.cycle=cycle;r.open=(elapsed+r.phase)%cycle
+ r.duration=runPart?.62:.91
+ r.safe=r.open<r.duration
+ }
+ })
+}
+const keys=new Set(),touch=new Map(),course=$('#course')
+let player,save,finished,last=0,jumpTime=0,grace=0
+function pressed(key){return keys.has(key)||[...touch.values()].includes(key)}
+function buttons(){document.querySelectorAll('[data-key]').forEach(b=>b.classList.toggle('held',pressed(b.dataset.key)))}
+function clearKeys(){keys.clear();touch.clear();jumpTime=0;buttons()}
+const codes={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',ArrowUp:'jump',KeyW:'jump'}
+window.addEventListener('keydown',e=>{
+ const k=codes[e.code]
+ if(mode!==2||dialog.open||!k||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.code==='Space'&&document.activeElement.tagName==='BUTTON'&&!document.activeElement.dataset.key)return
+ e.preventDefault()
+ if(!e.repeat&&k==='jump')jumpTime=.15
+ keys.add(k);buttons()
+})
+window.addEventListener('keyup',e=>{keys.delete(codes[e.code]);buttons()})
+window.addEventListener('blur',clearKeys)
+dialog.addEventListener('close',clearKeys)
+document.querySelectorAll('[data-key]').forEach(b=>{
+ b.onpointerdown=e=>{
+ e.preventDefault()
+ b.setPointerCapture(e.pointerId)
+ touch.set(e.pointerId,b.dataset.key)
+ if(b.dataset.key==='jump')jumpTime=.15
+ buttons()
+ }
+ b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>{touch.delete(e.pointerId);buttons()}
+ b.oncontextmenu=e=>e.preventDefault()
+})
+function respawn(msg){
+ const r=roofs[save]
+ player={x:r.x+52,y:r.y,vy:0,dir:1,ground:save}
+ grace=.09;jumpTime=0
+ $('#status').textContent=msg
+}
+function startRun(part=0,stage=0){
+ runPart=part;sector=stage
+ if(!sector){elapsed=0;attempts=0}
+ started=false;save=0;finished=false;clearKeys()
+ roofs=layout()
+
+ $('#instructions').textContent='A/D or ← → · Space to jump · Ride purple roofs · Jump spikes · Cross gates on green'
+ $('#continueRun').hidden=true
+ respawn(districts[sector]+' · Reach the mint checkpoint')
+ motion(0)
+ course.innerHTML='<g id="world">'+roofs.map((r,i)=>{
+ const {x,y,w,kind}=r
+ const c=i===16?gold:kind==='flag'?mint:kind==='slide'?'#c693ff':'#76baff'
+ let art=box(0,0,w,420,ink,6)+box(0,0,w,9,c,4)+box(6,10,w-12,6,'#244670')+
+ many(Math.floor(w/32),j=>box(10+j*32,32,14,18,j%4?'#28466c':'#ffc772',2))
+ if(kind==='flag')art+=box(55,-79,5,79,'white')+path('M60 -79H113L100 -62L113 -47H60Z',c)+`<text x="78" y="-55" fill="${ink}" font-size="21" text-anchor="middle">${i===16?'★':i===8?'✓':sector+1}</text>`
+ if(kind==='spike')art+='<g>'+dot(0,-15,43,'#f2447744')+path('M-27 0L-18 -32L-9 0L0 -32L9 0L18 -32L27 0Z','#ff597a')+box(-28,-4,56,5,'#ffdfcc')+'</g>'
+ if(kind==='gate')art+='<g>'+box(147,-350,18,350,'currentColor')+box(115,-99,82,38,ink,10)+box(115,-60,82,5,'currentColor')+'<text x="156" y="-73" font-size="20" text-anchor="middle" fill="currentColor">STOP</text></g>'
+ return group(x,y,1,art)
+ }).join('')+
+`<g id="runner">${box(-14,-8,12,8,mint,4)+box(3,-8,12,8,mint,4)+box(-14,-32,28,25,'#32b2a7',8)+path('M-8 -22L0 -29L8 -22L0 -15Z',gold)+box(-19,-51,38,25,'#eeffff',10)+box(-11,-46,28,15,ink,7)+dot(-2,-39,3,mint)+dot(10,-39,3,mint)+box(-16,-28,30,5,gold,2)+path('M-10 -26L-29 -30L-24 -20Z',gold)}</g></g>`
+ setBackdrop(part)
+ $('#stars').style.opacity=0
+ drawRun()
+ course.focus({preventScroll:true})
+}
+function setBackdrop(part){
+ $('#roomName').textContent=(part?'Expert':'Skyline')+' · '+(sector+1)+'/10'
+ scene.style.filter='brightness(.53) hue-rotate('+(sector*14+part*54)+'deg)'
+ scene.querySelectorAll('[id^=light]').forEach(g=>g.style.opacity=g.id==='light3'?1:0)
+}
+function drawRun(){
+ const p=player,parts=$('#world').children
+ roofs.forEach((r,i)=>{
+ const el=parts[i],ob=el.lastElementChild
+ if(r.kind==='slide')el.setAttribute('transform','translate('+r.x+' '+r.y+')')
+ if(r.kind==='spike')ob.setAttribute('transform','translate('+r.offset+' 0)')
+ if(r.kind==='gate'){
+ ob.style.color=r.safe?mint:'#ff547d'
+ ob.firstElementChild.style.opacity=r.safe?.12:.92
+ ob.children[2].setAttribute('width',82*(r.safe?1-r.open/r.duration:(r.cycle-r.open)/(r.cycle-r.duration)))
+ ob.lastElementChild.textContent=r.safe?'GO':'STOP'
+ }
+ })
+ const label=elapsed.toFixed(1)+'s · '+attempts+' falls · Roof '+(Math.max(0,roofs.findLastIndex(r=>p.x>=r.x))+1)+'/17'
+ if($('#clock').textContent!==label)$('#clock').textContent=label
+ $('#runner').setAttribute('transform',`translate(${p.x} ${p.y}) scale(${p.dir} 1)`)
+ $('#world').setAttribute('transform','translate('+(-Math.max(0,Math.min(roofs[16].x-600,p.x-235)))+' 0)')
+}
+function finishSector(){
+ finished=true;clearKeys();$('#light3').style.opacity=0
+ $('#stars').style.opacity=1
+ if(sector<9||!runPart){
+ $('#status').textContent=districts[sector]+' clear! '+[fieldNotes[3],fieldNotes[2],'Switching off unused rooftop lights saves energy and helps birds stay on course.','A sign needs light on its letters. A shield keeps that light out of the sky.'][sector%4]
+ const b=$('#continueRun')
+ b.hidden=false
+ b.textContent=sector===9?'Part 2 · Expert →':'Next · '+districts[sector+1]+' →'
+ b.focus({preventScroll:true})
+ return
+ }
+ runWon=true
+ $('#status').textContent='All 20 districts clear!'
+ show('Rooftop Obby · Finish','Sky patrol complete!','<p>You cleared 20 routes and switched off 20 sky beams. Expert time '+elapsed.toFixed(1)+' seconds with '+attempts+' falls.</p>')
+ action('Run again',()=>{dialog.close();startRun()})
+ action('Back to lobby',()=>{dialog.close();enter(-1)},false)
+}
+function step(dt){
+ const p=player
+ const direction=Number(pressed('right'))-Number(pressed('left'))
+ if(direction||jumpTime>0)started=true
+ if(started)motion(dt)
+ if(direction)p.dir=direction
+ if(jumpTime>0&&grace>0){p.vy=-555;grace=jumpTime=0}
+ jumpTime-=dt;grace-=dt
+ p.x=Math.max(10,Math.min(roofs[16].x+150,p.x+direction*220*dt))
+ const old=p.y
+ p.vy+=1220*dt;p.y+=p.vy*dt;p.ground=-1
+ let hit=''
+ for(const [i,r] of roofs.entries()){
+ const {x,y,w}=r
+ if(p.vy>=0&&old<=y&&p.y>=y&&p.x>x-6&&p.x<x+w+6){
+ p.y=y;p.vy=0;grace=.085;p.ground=i
+ if(i===8&&!save){
+ save=i;$('#stars').style.opacity=.5
+ $('#status').textContent='Checkpoint saved · Reach the gold flag'
+ }
+ if(i===16&&p.x>=x+53){finishSector();return}
+ }
+ if(r.kind==='spike'&&Math.abs(p.x-x-r.offset)<36&&p.y>y-30&&p.y<y+42)hit='Jump the spikes'
+ if(r.kind==='gate'&&!r.safe&&Math.abs(p.x-x-156)<21)hit='Wait near the gate for GO'
+ }
+ if(hit||p.y>465){attempts++;respawn((hit||'Mind the gap')+' · '+(save?'Checkpoint':'Start'))}
+}
+function frame(now){
+ let dt=Math.min(.05,(now-last)/1000);last=now
+ if(mode===2&&!finished&&!dialog.open){
+ while(dt>0&&!finished){const slice=Math.min(dt,1/120);step(slice);dt-=slice}
+ drawRun()
+ }
+ requestAnimationFrame(frame)
+}
+enter(-1)
+requestAnimationFrame(frame)
+</script>
+</html>
