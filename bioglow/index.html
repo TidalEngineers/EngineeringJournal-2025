@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioglow | Tidal Engineers 74703</title>
+  <link rel="stylesheet" href="../journal.css">
+  <link rel="stylesheet" href="innovation.css">
+  <link rel="stylesheet" href="missions.css">
+  <script defer src="../navigation.js"></script>
+</head>
+<body data-season="bioglow">
+<nav class="journal-nav" aria-label="Season and journal sections"><a href="../">Team Homepage</a></nav>
+<main>
+
+<section id="season-2026" class="bioglow-season">
+  <h1>2026/27 Bioglow</h1>
+  <div class="bioglow-journal">
+    <div class="bioglow-journal-intro">
+      <h3>Digital Engineering Journal</h3>
+      <p>A session-by-session record of what we explored, learned, discussed, and designed throughout the 2026/27 Bioglow season.</p>
+    </div>
+    <div class="journal-entry-list" aria-label="2026/27 Bioglow journal entries">
+      <article class="journal-entry" aria-labelledby="journal-entry-2026-09-04">
+        <div class="journal-entry-meta">
+          <span class="journal-entry-number">Session 01</span>
+          <time id="journal-entry-2026-09-04" datetime="2026-09-04">September 4th</time>
+        </div>
+        <div class="journal-entry-body">
+          <p>
+            For our FLL BioGlow Innovation Project, we learned about biodiversity and how different living things depend on each other. We researched problems that can harm biodiversity, such as habitat loss, pollution, and changes in the environment. Our team discussed different problems and came up with ideas for how we could help protect biodiversity. We worked together to share ideas, ask questions, and design a creative solution.
+          </p>
+          <p class="journal-entry-author">By Oliver</p>
+        </div>
+      </article>
+      <article class="journal-entry" aria-labelledby="journal-entry-2026-09-11">
+        <div class="journal-entry-meta">
+          <span class="journal-entry-number">Session 02</span>
+          <time id="journal-entry-2026-09-11" datetime="2026-09-11">September 11</time>
+        </div>
+        <div class="journal-entry-body">
+          <p>
+            Today, we started learning about our FLL challenge, BIOGLOW. Since we love swimming and being in the water, we were curious about how light can affect animals and their homes. We learned that biodiversity means all the different living things in our world, and we began investigating how too much artificial light at night can affect them. We researched the problem and started thinking about how we might help protect biodiversity from light pollution.
+          </p>
+          <p class="journal-entry-author">By Philipp</p>
+        </div>
+      </article>
+      <article class="journal-entry" aria-labelledby="journal-entry-2026-09-18">
+        <div class="journal-entry-meta">
+          <span class="journal-entry-number">Session 03</span>
+          <time id="journal-entry-2026-09-18" datetime="2026-09-18">September 18</time>
+        </div>
+        <div class="journal-entry-body">
+          <p>
+            We learned how to use <strong>Google Scholar</strong> and search operators to find real scientific research &mdash; not just whatever Google throws at us first. We practiced using the operators to make our searches smarter and more specific. Then we put our new skills to work and investigated <strong>light pollution</strong>. Good news: we found lots of real scientific evidence that it is actually a problem. Bad news: now we have even more research to do!
+          </p>
+          <p class="journal-entry-author">By Dom</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="design">
+  <h2>Robot Design</h2>
+  <div id="mission-sorting" class="project-story">
+    <h3>Mission Analysis</h3>
+    <p><strong>Fifteen missions. Two and a half minutes. How many trips do we really need?</strong> Take a look at the tree. There’s a vine to untangle and a research platform to raise. If we’re already there for one, can we do the other before driving home?</p>
+    <h4>Two trips in our robot code</h4>
+    <p>These are two routes from our practice code. Our proposed match order swaps the first two program numbers and adds a second visit to the leaves. The points below describe what’s available on the field. We still need practice results to see how often we can earn them.</p>
+    <div class="run-examples">
+      <div>
+        <h5>M03–05 · Two arms, three jobs</h5>
+        <p class="route-line">M03 <span>→</span> M04 <span>→</span> M05</p>
+        <p>We start on the second tick on the red side. The sled nudges the flag, the left arm lifts the leaves and the right arm works the roots. Our code moves forward 50 mm between two lifts.</p>
+        <p><strong>Practice check</strong> · Can the left arm clear the leaves without carrying away the hidden katydid?</p>
+      </div>
+      <div>
+        <h5>M08–09 · One stop at the tree</h5>
+        <p class="route-line">M08 <span>→</span> M09</p>
+        <p>Our right arm lifts the vine to free it. Then we drive another 98 mm into the tree mechanism to raise the platform. The tricky part? We lift the vine, but it has to end up touching the mat!</p>
+        <p><strong>Practice check</strong> · Red adds a 24.5 mm reverse and a 24.5 mm push to shake the tree. Blue skips the shake. Does that extra move help release the seed? We can compare <a href="#mechanical">both versions of the code</a> with the tree taped down and untaped.</p>
+      </div>
+    </div>
+    <h4>Explore all 15 missions</h4>
+    <p>Pick a movement to find missions that might share a tool, or choose a run from our <a href="#strategy">proposed match plan</a>. Open a mission to see what scores and a question to try at the table. Some missions need more than one movement.</p>
+    <div id="mission-list" class="mission-controls" role="group" aria-label="Filter missions">
+      <button type="button" data-filter="all" aria-pressed="true">All missions</button>
+      <button type="button" data-filter="lift" aria-pressed="false">Lift</button>
+      <button type="button" data-filter="push" aria-pressed="false">Push or turn</button>
+      <button type="button" data-filter="carry" aria-pressed="false">Collect or deliver</button>
+      <button type="button" data-filter="protect" aria-pressed="false">Protect</button>
+      <button type="button" data-filter="run1" aria-pressed="false">Run 1</button>
+      <button type="button" data-filter="run2" aria-pressed="false">Run 2</button>
+      <button type="button" data-filter="run3" aria-pressed="false">Run 3</button>
+      <button type="button" data-filter="run4" aria-pressed="false">Run 4</button>
+      <button type="button" data-filter="run5" aria-pressed="false">Run 5 (optional)</button>
+    </div>
+    <p class="mission-count" aria-live="polite">Showing 15 of 15 missions</p>
+    <div class="mission-list">
+      <details data-actions="lift push run3">
+        <summary><span>M01</span><strong>Drone Survey</strong><span>20 + 10 pts</span></summary>
+        <p>Get the drone off the mat. For the extra 10, flip the map all the way and get at least part of the marker into the survey area.</p>
+        <p><strong>Try it</strong> · Can one motion launch the drone and finish the map flip?</p>
+      </details>
+      <details data-actions="push carry run3">
+        <summary><span>M02</span><strong>Exploding Seeds</strong><span>10 per seed pts</span></summary>
+        <p>Each seed has to come free of the stalk.</p>
+        <p><strong>Try it</strong> · Where do the seeds land? Could a catcher save us a trip for M14?</p>
+      </details>
+      <details data-actions="push run1">
+        <summary><span>M03</span><strong>Flip the Rock</strong><span>20 + 10 pts</span></summary>
+        <p>Lower the flag for 20. Returning the rock to its starting position earns another 10 with the flag down.</p>
+        <p><strong>Try it</strong> · When we back away, does the rock reset without lifting the flag?</p>
+      </details>
+      <details data-actions="lift carry protect run1 run2">
+        <summary><span>M04</span><strong>Lucky Leaves</strong><span>10 + 20 pts</span></summary>
+        <p>Free one leaf from the nest for 10. For 20 more, free the other leaf and leave the katydid in its starting position. If it leaves the habitat completely at any time, we lose the bonus. If it finishes completely outside, we lose all M04 points.</p>
+        <p><strong>Try it</strong> · The hiding place changes. Can we test the same tool with the leaves shuffled?</p>
+      </details>
+      <details data-actions="lift run1">
+        <summary><span>M05</span><strong>Reaching Roots</strong><span>10 or 20 pts</span></summary>
+        <p>A partially extended root earns 10. Full extension earns 20. Only one score counts.</p>
+        <p><strong>Try it</strong> · How far does the root move on each of our two lifts?</p>
+      </details>
+      <details data-actions="push carry run4">
+        <summary><span>M06</span><strong>Leafcutter Frenzy</strong><span>10 per fragment pts</span></summary>
+        <p>The ant has to touch the nest. Each leaf fragment inside then counts.</p>
+        <p><strong>Try it</strong> · How gently can we stop so the fragments stay inside?</p>
+      </details>
+      <details data-actions="push run4">
+        <summary><span>M07</span><strong>Humongous Fungus</strong><span>20 + up to 20 pts</span></summary>
+        <p>Extend the mycelium fully for 20. Each full mycelium paired with a fully extended root across the table adds 10 to both teams. Up to two connections count in a shared match.</p>
+        <p><strong>Try it</strong> · Can our M05 root and M07 fungus both reach full extension?</p>
+      </details>
+      <details data-actions="lift run2">
+        <summary><span>M08</span><strong>Tangled</strong><span>30 pts</span></summary>
+        <p>The vine needs to reach the mat.</p>
+        <p><strong>Try it</strong> · Will the vine drop clear of our arm when we reverse?</p>
+      </details>
+      <details data-actions="push lift run2">
+        <summary><span>M09</span><strong>Research Platform</strong><span>10 + 10 + 10 pts</span></summary>
+        <p>Check three separate results. Is the platform up, the camera deployed and the seed clear of the tree? Each is worth 10.</p>
+        <p><strong>Try it</strong> · Which of the three changes when we adjust the last 98 mm of our drive?</p>
+      </details>
+      <details data-actions="protect run2 run3">
+        <summary><span>M10</span><strong>Fragile Microhabitats</strong><span>10 + 10 pts</span></summary>
+        <p>The spider and snail homes are worth 10 each if still in their starting spots.</p>
+        <p><strong>Try it</strong> · When we turn, does the far corner of our attachment swing into either home?</p>
+      </details>
+      <details data-actions="push run4">
+        <summary><span>M11</span><strong>Window to the Past</strong><span>20 pts</span></summary>
+        <p>Lower the root cover until it meets the mat.</p>
+        <p><strong>Try it</strong> · Can we press it down and reverse without catching the edge?</p>
+      </details>
+      <details data-actions="lift carry run4">
+        <summary><span>M12</span><strong>Forest Elder</strong><span>20 + 10 pts</span></summary>
+        <p>Raise the cane all the way against the tree for 20. Loop the tie around the post for 10.</p>
+        <p><strong>Try it</strong> · Could a guide hold the tie open as we approach the post?</p>
+      </details>
+      <details data-actions="carry lift run5">
+        <summary><span>M13</span><strong>Keystone Species</strong><span>30 pts</span></summary>
+        <p>Deliver our own species model onto the platform and raise the young trees.</p>
+        <p><strong>Try it</strong> · Can we release our build without dragging it back with us?</p>
+      </details>
+      <details data-actions="carry run5">
+        <summary><span>M14</span><strong>Seeds of Renewal</strong><span>5 + 5 per seed pts</span></summary>
+        <p>Each seed inside the station earns 5, plus another 5 if it also touches the mat.</p>
+        <p><strong>Try it</strong> · Could our container spread the seeds out so they don’t stack?</p>
+      </details>
+      <details data-actions="push lift run5">
+        <summary><span>M15</span><strong>Biocentric Architecture</strong><span>30 + 10 pts</span></summary>
+        <p>Raising the canopy, sliding the skylight fully in and opening the hatch down to the mat each earn 10. One matching dock action earns another 10. Mine rewards the canopy, city the skylight and farm the hatch.</p>
+        <p><strong>Try it</strong> · Which dock gives our most reliable movement the bonus?</p>
+      </details>
+    </div>
+    <script>
+      const board = document.querySelector('#mission-sorting');
+      const missions = board.querySelectorAll('details[data-actions]');
+      const choices = board.querySelectorAll('button[data-filter]');
+      choices.forEach(choice => choice.addEventListener('click', () => {
+        const filter = choice.dataset.filter;
+        let count = 0;
+        choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+        for (const mission of missions) {
+          mission.hidden = filter !== 'all' && !mission.dataset.actions.split(' ').includes(filter);
+          if (!mission.hidden) count++;
+        }
+        board.querySelector('.mission-count').textContent = 'Showing ' + count + ' of ' + missions.length + ' missions';
+      }));
+    </script>
+    <h4>Which model goes where?</h4>
+    <p>We get to choose where M13, M14 and M15 go before the match. Suppose we put the seed station close to the seeds we can collect. Would that save more time than putting the building where we can earn its dock bonus? That’s a question for <a href="#strategy">Mission Strategy</a>.</p>
+    <p class="mission-source">Scoring guide · <a href="https://firstinspires.blob.core.windows.net/fll/challenge/2026-27/fll-challenge-bioglow-rgr.pdf#page=8">FIRST Robot Game Rulebook, pages 8–12</a> and <a href="https://firstinspires.blob.core.windows.net/fll/challenge/2026-27/fll-challenge-bioglow-updates.pdf">Challenge Updates</a>. Check the full rules for equipment restrictions and bonuses.</p>
+  </div>
+  <div id="strategy" class="project-story">
+    <h3>Mission Strategy</h3>
+    <p><strong>Why would we visit the same leaves twice?</strong> We don’t know where the katydid is hiding at the start of the match. So we’re planning to take a peek on our first trip and use what we see to choose the leaf we’ll pick up on our second.</p>
+    <p>Our plan has four main runs and one extra if the clock allows. We grouped nearby missions so we can spend less time driving back and forth. On Run 3 we cross the field so we can start Run 4 from the other home.</p>
+    <figure class="field-plan" id="run-map">
+      <figcaption>Choose a run on the map to jump to our plan.</figcaption>
+      <div class="field-window">
+        <img src="mission-strategy.png" width="1671" height="941" alt="Bioglow field with Run 1 on the left, Run 2 at the tree, Run 3 across the middle, Run 4 on the right and optional Run 5 for the three interchangeable models.">
+        <a href="#trip-1" aria-label="Run 1, peek under the leaves"></a>
+        <a href="#trip-2" aria-label="Run 2, tree and leaf pickup"></a>
+        <a href="#trip-3" aria-label="Run 3, cross the field"></a>
+        <a href="#trip-4" aria-label="Run 4, opposite home"></a>
+        <a href="#trip-5" aria-label="Run 5, optional interchangeable missions"></a>
+      </div>
+      <a href="mission-strategy.png">Open the full strategy graphic and run summary</a>
+    </figure>
+    <p>The colors show groups of missions. The robot’s exact path depends on how much room the attachments need to turn. Select the mission numbers below each run to check the scoring in <a href="#mission-sorting">Mission Analysis</a>.</p>
+    <ol class="match-plan">
+      <li id="trip-1">
+        <h4>Run 1 · Peek under the leaves</h4>
+        <p>We’ll lower the flag at Flip the Rock, lift the leaves just enough to look for the katydid, then extend the roots. At Lucky Leaves, our job this time is to find out which leaf we can take without disturbing the katydid.</p>
+        <a href="#mission-list" data-run="run1">M03 · M04 (peek) · M05</a>
+      </li>
+      <li id="trip-2">
+        <h4>Run 2 · Put the back of the robot to work</h4>
+        <p>We’ll free the vine and raise the research platform at the tree. We also want to use the <strong>rear attachment</strong> to pick up the leaf we chose on Run 1. Can we line it up with the leaf while keeping both ends of the robot clear of the spider and snail homes?</p>
+        <a href="#mission-list" data-run="run2">M08 · M09 · M10 · M04 (pickup)</a>
+      </li>
+      <li id="trip-3">
+        <h4>Run 3 · Cross to the other side</h4>
+        <p>We’ll launch the drone and release the seeds. Then the robot needs to reach the opposite home so we can launch Run 4 from there. We’ll watch the fragile habitats again on the crossing. M10 appears on two routes, but those homes only score once.</p>
+        <a href="#mission-list" data-run="run3">M01 · M02 · M10</a>
+      </li>
+      <li id="trip-4">
+        <h4>Run 4 · Four jobs from the far side</h4>
+        <p>We’ll guide the ant to its nest, extend the fungus, lower the root cover and support the old tree. We want to test whether we can move gently enough to keep the leaf fragments in the nest and still have time for the tree.</p>
+        <a href="#mission-list" data-run="run4">M06 · M07 · M11 · M12</a>
+      </li>
+      <li id="trip-5">
+        <h4>Run 5 · Interchangeable models, if time allows</h4>
+        <p>Before the match we’ll choose which docks get the species platform, seed station and building. If there’s time after Run 4, we can try the interchangeable missions. We still need to decide which to try first.</p>
+        <a href="#mission-list" data-run="run5">M13 · M14 · M15</a>
+      </li>
+    </ol>
+    <p><a href="#attachments">See our draft attachment photos</a> · We’re still exploring which tools to use.</p>
+    <h4>Can we fit in Run 5?</h4>
+    <p>During practice, we’ll start a stopwatch at the beginning of the match and keep it running through every attachment change. We’ll check it when Run 4 ends. How much of our 150 seconds is left?</p>
+    <form class="run-clock" autocomplete="off">
+      <label>Elapsed through Run 4 (seconds)<input name="elapsed" type="number" inputmode="decimal" min="0" max="150" step="any"></label>
+      <label>Run 5 with setup (seconds)<input name="extra" type="number" inputmode="decimal" min="0" step="any"></label>
+      <output aria-live="polite">Enter practice times to check the plan. Times aren’t saved.</output>
+    </form>
+    <script>
+      const clockForm = document.querySelector('.run-clock');
+      const timeResult = clockForm.querySelector('output');
+      const emptyMessage = timeResult.textContent;
+      clockForm.addEventListener('submit', event => event.preventDefault());
+      clockForm.addEventListener('input', () => {
+        const {elapsed, extra} = clockForm.elements;
+        const left = 150 - elapsed.valueAsNumber;
+        const margin = left - extra.valueAsNumber;
+        const seconds = value => Number(Math.abs(value).toFixed(2)) + ' s';
+        if (!elapsed.validity.valid || elapsed.valueAsNumber === 0) timeResult.textContent = 'Enter an elapsed time above 0 and up to 150 seconds.';
+        else if (!elapsed.value) timeResult.textContent = emptyMessage;
+        else if (!extra.validity.valid || extra.valueAsNumber === 0) timeResult.textContent = 'Enter a positive time for Run 5, including setup.';
+        else if (!extra.value) timeResult.textContent = seconds(left) + ' left after Run 4.';
+        else if (Math.abs(margin) < 0.005) timeResult.textContent = 'Exactly 150 seconds. No time to spare!';
+        else timeResult.textContent = seconds(left) + ' left after Run 4. ' + (margin > 0
+          ? 'Run 5 fits with ' + seconds(margin) + ' to spare.'
+          : 'Run 5 would go over by ' + seconds(margin) + '.');
+      });
+      document.querySelectorAll('#strategy [data-run]').forEach(link => {
+        link.addEventListener('click', () => {
+          board.querySelector('[data-filter="' + link.dataset.run + '"]').click();
+        });
+      });
+    </script>
+  </div>
+  <div id="testing-accuracy" class="project-story">
+    <h3>Testing for Accuracy</h3>
+    <p class="lab-date">Robot comparison · November 11, 2026</p>
+    <p><strong>If we tell our robot to drive 900 mm, how do we know it actually went 900 mm?</strong> When we go back for a leaf on <a href="#strategy">Run 2</a>, we want the end of our attachment to line up with the leaf we picked out. A few millimeters can matter.</p>
+    <p>We compared last year’s robot, our summer camp build and our redesign. The hubs saved 19 results. We used the order of the tests and the battery readings to match the results to the robots.</p>
+    <figure class="robot-lab">
+      <figcaption>Compare our test results</figcaption>
+      <div class="mission-controls" role="group" aria-label="Choose a robot test">
+        <button type="button" aria-pressed="true">Wheel speeds</button>
+        <button type="button" aria-pressed="false">900 mm stop</button>
+        <button type="button" aria-pressed="false">Gyro off / on</button>
+      </div>
+      <div class="lab-results" aria-live="polite">
+        <div>
+          <h4>How evenly did the wheels spin?</h4>
+          <p>Average gap between the left and right wheel speeds with the wheels off the ground. Shorter bars mean a closer match.</p>
+          <dl class="wheel-gaps">
+            <div><dt>Last year</dt><dd><meter min="0" max="3" value="2.8" aria-label="Last year, average gap in percent"></meter>2.8%</dd></div>
+            <div><dt>Summer camp</dt><dd><meter min="0" max="3" value="0.4" aria-label="Summer camp, average gap in percent"></meter>0.4%</dd></div>
+            <div><dt>Redesign</dt><dd><meter min="0" max="3" value="0.7" aria-label="Redesign, average gap in percent"></meter>0.7%</dd></div>
+          </dl>
+          <p>Summer camp had the closest match. Last year’s robot had a gap as big as 5.5% on one try. We’d check for a rubbing wheel or a loose axle before changing the code.</p>
+          <small>We recorded six tries for last year’s robot, two for summer camp and three for the redesign.</small>
+        </div>
+        <div hidden>
+          <h4>Where did the robot think it stopped?</h4>
+          <p>Encoders count motor rotations. Here’s the distance each robot calculated on three tries, compared with the 900 mm target.</p>
+          <table>
+            <thead><tr><th scope="col">Robot</th><th scope="col">Three readings (mm)</th><th scope="col">Average difference</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Last year</th><td>904, 903, 903</td><td>+3.3 mm</td></tr>
+              <tr><th scope="row">Summer camp</th><td>902, 903, 903</td><td>+2.7 mm</td></tr>
+              <tr><th scope="row">Redesign</th><td>899, 899, 898</td><td>−1.3 mm</td></tr>
+            </tbody>
+          </table>
+          <p>The redesign’s average was closest. All three of its readings were a little short. But if a wheel slips, it still turns. That’s why we need a ruler to check the real distance.</p>
+        </div>
+        <div hidden>
+          <h4>Did the gyro help us finish facing forward?</h4>
+          <p>We drove 400 mm and checked how far the robot was pointing away from straight ahead. These are the average sizes of the final angles, whichever way the robot turned.</p>
+          <table>
+            <thead><tr><th scope="col">Robot</th><th scope="col">Gyro off</th><th scope="col">Gyro on</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Summer camp</th><td>0.8°</td><td>0.4°</td></tr>
+              <tr><th scope="row">Redesign</th><td>0.4°</td><td>0.2°</td></tr>
+            </tbody>
+          </table>
+          <p>Both robots finished closer to straight ahead with gyro steering on. We don’t have a saved result for last year’s robot. We still need to measure how far sideways each robot drifted.</p>
+        </div>
+      </div>
+    </figure>
+    <script>
+      (() => {
+        const lab = document.querySelector('.robot-lab');
+        const buttons = lab.querySelectorAll('button');
+        const results = lab.querySelectorAll('.lab-results > div');
+        buttons.forEach((button, index) => button.addEventListener('click', () => {
+          buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+          results.forEach((result, i) => result.hidden = i !== index);
+        }));
+      })();
+    </script>
+    <h4>Would we save time by driving faster?</h4>
+    <p>For a 400 mm trip at a speed setting of 400 mm/s, last year’s robot took <strong>1.57 seconds</strong> and the summer camp robot took <strong>1.58 seconds</strong>. Turning the setting up to 500 mm/s saved only about 0.06 seconds. By the time the robot speeds up, it’s almost time to brake!</p>
+    <p>That makes 400 mm/s a good starting point for short trips. We still need to try the redesign at those speeds and check which setting gets us within 5 mm of the target.</p>
+    <h4>What we’ll do differently next time</h4>
+    <p><strong>Save the ruler readings.</strong> None of the seven results that needed them included those measurements. Next time we’ll label each robot in the code, measure the stop and the sideways drift, and save each result before the next run. We also want to try a longer 1,000 mm drive to see how much the gyro helps.</p>
+    <p><a href="robot-comparison-2026-11-11.pdf">Open the full robot comparison report (PDF, 7 pages)</a> for the individual trials, battery readings, gyro calibration and graphs.</p>
+  </div>
+  <p>Questions for our build sessions</p>
+  <div class="questions">
+    <article id="cad-design"><h3>CAD Design</h3><p>Which parts of our robot should we model before we start building?</p></article>
+    <article id="motor-setups"><h3>Different Motors</h3><p>How does moving the motors change our balance and leave room for attachments? <a href="#testing-accuracy">Compare our three robots.</a></p></article>
+    <article id="workflow"><h3>Workflow</h3><p>How will we share building, coding and testing across the team?</p></article>
+    <article id="mission-runs"><h3>Mission Runs</h3><p>Where does each run start, what does it score and how often does it work?</p></article>
+  </div>
+  <div id="attachments" class="project-story">
+    <h3>Attachment prototypes</h3>
+    <p><strong>How many ways can we reach a mission model?</strong> Here are ten photos from our workbench. These are draft builds. We’re still deciding which attachments will go on each run.</p>
+    <p>Compare the wide black panel in photo 01 with the three yellow prongs in photo 07. Where would we want a big surface to push against a model? Where would we need a narrow tip to reach between pieces?</p>
+    <div class="build-photos">
+      <a href="attachments/01.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/01.jpg" alt="A small green and white tip on one black arm and a broad black panel on the other."><span>01 · Two different tips</span></a>
+      <a href="attachments/02.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/02.jpg" alt="Two white frames around gray gears, with long magenta beams and a blue fork."><span>02 · Twin gear frames</span></a>
+      <a href="attachments/03.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/03.jpg" alt="A long white beam beside tan gears, magenta beams and a blue fork."><span>03 · Extended white arm</span></a>
+      <a href="attachments/04.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/04.jpg" alt="A turquoise crossbar with angled blue and green beams and a lime frame."><span>04 · Bent beams</span></a>
+      <a href="attachments/05.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/05.jpg" alt="Stacked multicolored beams on a turquoise arm with gears at the other end."><span>05 · Layered beams</span></a>
+      <a href="attachments/06.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/06.jpg" alt="A gray frame with black and yellow axles extending toward two different arms."><span>06 · Long axles</span></a>
+      <a href="attachments/07.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/07.jpg" alt="Three yellow prongs at the end of a long black beam opposite a magenta frame."><span>07 · Three prongs</span></a>
+      <a href="attachments/08.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/08.jpg" alt="A slim green shaft extends from a magenta rectangular frame."><span>08 · Narrow tip</span></a>
+      <a href="attachments/09.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/09.jpg" alt="Two yellow beams angle outward beside a long magenta arm and white frame."><span>09 · Angled guides</span></a>
+      <a href="attachments/10.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/10.jpg" alt="A closer view of the yellow guides and the gray link beside the magenta arm."><span>10 · Frame close-up</span></a>
+    </div>
+    <p><strong>What we want to test next</strong> · If we take a draft attachment off and put it back on, does its tip reach the same spot? Can we make a turn without catching another model?</p>
+    <dialog id="build-viewer" aria-label="Draft attachment photos">
+      <form method="dialog"><strong>Draft attachment</strong><button>Close ×</button></form>
+      <img alt="">
+      <div><button type="button">← Previous</button><span aria-live="polite"></span><button type="button">Next →</button></div>
+    </dialog>
+    <script>
+      (() => {
+        const photos = [...document.querySelectorAll('.build-photos a')];
+        const viewer = document.getElementById('build-viewer');
+        const image = viewer.querySelector('img');
+        const [prev, next] = viewer.querySelectorAll(':scope > div > button');
+        let current = 0;
+        function show(index) {
+          current = (index + photos.length) % photos.length;
+          const link = photos[current];
+          image.src = link.href;
+          image.alt = link.querySelector('img').alt;
+          viewer.querySelector('span').textContent = link.textContent;
+        }
+        photos.forEach((link, index) => link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+          event.preventDefault();
+          show(index);
+          viewer.showModal();
+        }));
+        prev.onclick = () => show(current - 1);
+        next.onclick = () => show(current + 1);
+        viewer.addEventListener('keydown', event => {
+          if (event.key === 'ArrowLeft') prev.click();
+          if (event.key === 'ArrowRight') next.click();
+        });
+      })();
+    </script>
+  </div>
+  <div id="mechanical" class="project-story robot-code">
+    <h3>Mechanical &amp; Programming</h3>
+    <p><strong>Can we get the arm ready before we reach the leaves?</strong> If we drive to Lucky Leaves, stop and then lower the arm, we spend part of the match waiting. Our Pybricks program lets us do both jobs together.</p>
+    <p>Our hub menu lets us pick a program by number. In this version of our code, <code>run2.py</code> handles the rock, leaves and roots. That’s the trip we’re planning to do first in our <a href="#strategy">match strategy</a>.</p>
+    <h4>Two jobs, one command</h4>
+    <figure>
+      <figcaption>Blue robot · <code>run2.py</code> · Approaching M04</figcaption>
+      <pre><code>await multitask(
+    ROBOT.straight(397),
+    LAM.run_angle(-90, 200)
+)</code></pre>
+    </figure>
+    <p><code>ROBOT</code> drives the wheels forward 397 mm. At the same time, <code>LAM</code>, our left attachment motor, lowers the arm through 200° at a speed setting of 90° per second. The minus sign tells it which way to turn. The program waits for both moves to finish before lifting the leaves.</p>
+    <p>There’s a clue in our old code. The drive used to be two pieces, 300 mm and another 97 mm. Now the second move is commented out. <strong>300 + 97 = 397 mm.</strong> Same distance on paper. Will the arm line up in the same place on the mat?</p>
+    <h4>Red and Blue try the tree differently</h4>
+    <figure>
+      <figcaption>Red robot · <code>run1.py</code> · At the tree</figcaption>
+      <pre><code>await ROBOT.straight(4*INCH)
+
+#Shakes tree
+await ROBOT.straight(-1*INCH)
+await ROBOT.straight(1*INCH)</code></pre>
+    </figure>
+    <p>Both robots push the tree mechanism. Red adds a quick reverse and another push. Blue skips those two moves. We can count how often the seed comes free with each version and time the extra moves.</p>
+    <p><strong>One number to check</strong> · Both setups use <code>INCH = 24.5</code>. That makes the first push 98 mm in our code. Four standard inches would be 101.6 mm. We’ll want to check that difference on the table before changing a whole route.</p>
+  </div>
+
+  <div id="pid" class="project-story robot-code">
+    <h3>Programming &amp; PID</h3>
+    <p><strong>How does the robot know when it’s turned far enough?</strong> On the way to the tree, our robot turns right, drives 535 mm and turns left. If the first turn misses by a few degrees, that long drive can take us past the spot where we need to lift the vine.</p>
+    <figure>
+      <figcaption>Blue robot · <code>robot_setup.py</code> · Starting direction</figcaption>
+      <pre><code>ROBOT.use_gyro(True)
+HUB.imu.reset_heading(angle=0)</code></pre>
+    </figure>
+    <p>We tell the drive base to use the hub’s gyro for steering and set our starting heading to zero. We still have to line up carefully. If we start crooked, the robot calls that direction zero!</p>
+    <figure>
+      <figcaption>Blue robot · <code>run1.py</code> · Three moves toward the tree</figcaption>
+      <pre><code>await ROBOT.turn(55)
+await ROBOT.straight(535)
+await ROBOT.turn(-55)</code></pre>
+    </figure>
+    <h4>Try the first turn</h4>
+    <p>Imagine we start at 0° and ask for a 55° right turn. Move the slider to change the example gyro reading. What happens when we turn too far?</p>
+    <div class="heading-demo">
+      <svg viewBox="0 0 300 202" role="img" aria-label="Top view of the robot. The dashed gold line marks the target at 55 degrees. The teal arrow follows the example heading.">
+        <path d="M56 171V34M56 171H261" stroke="#a0c6d0" stroke-dasharray="4 5" fill="none"/>
+        <path d="M56 45A126 126 0 0 1 182 171" fill="none" stroke="#cbe5ec" stroke-width="9"/>
+        <g fill="#022c56" font-size="14" font-weight="700">
+          <text x="42" y="23">0°</text><text x="227" y="191">90°</text><text x="184" y="63">55° target</text>
+        </g>
+        <path d="M56 171V9" transform="rotate(55 56 171)" stroke="#be7400" stroke-width="4" stroke-dasharray="7 4"/>
+        <g id="robot-direction" transform="rotate(40 56 171)">
+          <path d="M56 156V43" stroke="#007f8f" stroke-width="5"/>
+          <path d="M56 32 46 53H66Z" fill="#007f8f"/>
+          <rect x="39" y="151" width="34" height="36" rx="5" fill="#00556b"/>
+          <path d="M35 158v23m42-23v23" stroke="#022c56" stroke-width="7"/>
+          <path d="M56 155l-8 10h16Z" fill="#83d9c6"/>
+        </g>
+      </svg>
+      <div>
+        <label for="gyro-example">Example gyro reading</label>
+        <input id="gyro-example" type="range" min="0" max="90" value="40">
+        <output for="gyro-example">55° − 40° = 15°</output>
+        <p>15° left to turn to the right.</p>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const demo = document.querySelector('.heading-demo');
+        const slider = demo.querySelector('input');
+        function showError() {
+          const angle = slider.valueAsNumber;
+          const error = 55 - angle;
+          demo.querySelector('#robot-direction').setAttribute('transform', 'rotate(' + angle + ' 56 171)');
+          demo.querySelector('output').textContent = '55° − ' + angle + '° = ' + (error < 0 ? '−' : '') + Math.abs(error) + '°';
+          const status = error === 0 ? 'Right on target!' : error > 0
+            ? 'Turn another ' + error + '° to the right.'
+            : 'We went past the target by ' + (-error) + '°. Turn back to the left.';
+          demo.querySelector('p').textContent = status;
+          slider.setAttribute('aria-valuetext', angle + ' degrees. ' + status);
+        }
+        slider.addEventListener('input', showError);
+        showError();
+      })();
+    </script>
+    <p>This example shows the difference between two angles. On the robot, <a href="https://docs.pybricks.com/en/v4.1.0/robotics.html#pybricks.robotics.DriveBase.heading_control">Pybricks’ built-in PID controller</a> keeps checking our heading and turn rate while we move. Here’s how we think about the three letters.</p>
+    <dl class="pid-terms">
+      <dt>P · Proportional</dt><dd>How far off are we right now? A 15° gap calls for a bigger correction than a 1° gap.</dd>
+      <dt>I · Integral</dt><dd>Has a small error stuck around? Adding up the error over time can help correct a persistent pull to one side.</dd>
+      <dt>D · Derivative</dt><dd>How fast is the gap changing? If we’re closing in quickly, this part can help slow the turn before we overshoot.</dd>
+    </dl>
+    <h4>Which numbers did we set?</h4>
+    <p>Our tree program sets a drive speed of <strong>300 mm/s</strong>, a turn rate of <strong>400°/s</strong> and a turn acceleration of <strong>200°/s²</strong>. We choose how fast to move and how quickly to speed up. Our programs leave the PID gains at their Pybricks defaults.</p>
+    <p>In our <a href="#testing-accuracy">November 11 tests</a>, the redesign finished a 400 mm straight drive with an average heading error of 0.4° with gyro steering off and 0.2° with it on. That tells us about driving straight. To check our 55° turn, we’d repeat it and measure where we end up after the next 535 mm.</p>
+    <details>
+      <summary>Read the robot code behind these examples</summary>
+      <p>Excerpts use the team’s saved version <code>2473f6f</code>, with spacing simplified and some comments omitted.</p>
+      <ul>
+        <li><a href="https://github.com/TidalEngineers/FLL-2026/blob/2473f6f4171b847a0c725bcf8555d6d09c88ed3c/Robot%20Game/robot-blue/Menu.py">Hub menu</a> and <a href="https://github.com/TidalEngineers/FLL-2026/blob/2473f6f4171b847a0c725bcf8555d6d09c88ed3c/Robot%20Game/robot-blue/robot_setup.py">Blue robot setup</a></li>
+        <li><a href="https://github.com/TidalEngineers/FLL-2026/blob/2473f6f4171b847a0c725bcf8555d6d09c88ed3c/Robot%20Game/robot-blue/run2.py#L47-L65">Lucky Leaves approach and lift</a></li>
+        <li>Tree approach and push on <a href="https://github.com/TidalEngineers/FLL-2026/blob/2473f6f4171b847a0c725bcf8555d6d09c88ed3c/Robot%20Game/robot-blue/run1.py">Blue</a> and <a href="https://github.com/TidalEngineers/FLL-2026/blob/2473f6f4171b847a0c725bcf8555d6d09c88ed3c/Robot%20Game/robot-red/run1.py">Red</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="innovation-project">
+  <h2>Innovation Project</h2>
+  <div class="project-story">
+    <h3>Lumino Scout</h3>
+    <p><strong>What happens to the animals in the water when the streetlights come on?</strong></p>
+    <p>We’re all swimmers, so when we started learning about biodiversity, we wanted to know what life was like for the animals that share our love of water. They live there all night, even after we’ve gone home.</p>
+    <p>That got us wondering. If you walk along a path by the water, you want to see where you’re going. But once you’ve walked past, does the light need to stay just as bright?</p>
+    <p>Our current design is <strong>Lumino Scout</strong>, an attachment for existing streetlights. A motion sensor tells a small motor when to move an amber filter out of the way. When the movement stops, the filter moves back to make the light dimmer and warmer.</p>
+    <details>
+      <summary>How we planned our 19 weeks of teamwork</summary>
+      <p>We met every week and kept a shared list of jobs so we could see what was done and where someone needed a hand. Philipp focused on scientific research, Oliver on developing ideas, Finn on building prototypes and Domenico on testing and impact. We made the big decisions together.</p>
+      <ol class="project-plan">
+        <li><strong>September</strong> Explore threats to biodiversity, brainstorm and choose one problem.</li>
+        <li><strong>October</strong> Read scientific studies, compare existing solutions and sketch our first idea.</li>
+        <li><strong>November</strong> Interview experts, build a working prototype and improve the design.</li>
+        <li><strong>December</strong> Test the prototype, share it with our community and make final changes.</li>
+        <li><strong>January</strong> Rehearse, practice answering judges’ questions and get ready for competition on January 9.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div id="problem" class="project-story">
+    <h3>How we chose light pollution</h3>
+    <div class="brainstorm">
+      <div>
+        <p>Our <a href="#journal-entry-2026-09-04">first brainstorm</a> gave us enough ideas to fill a tree! We talked about forests disappearing, too many fish being caught and invasive species moving into new habitats.</p>
+        <p>Then we asked ourselves, <strong>which of these problems could four kids do something about?</strong></p>
+        <p>We narrowed our list to three. Deforestation, overpopulation and light pollution all seemed important. How could we choose just one?</p>
+      </div>
+      <svg viewBox="0 0 360 300" role="img" aria-label="Our brainstorm tree includes climate change, marine pollution, habitat loss, overfishing, invasive species and our three finalists.">
+        <path fill="#e6f7ef" d="M44 185C-5 178 0 104 46 94Q39 45 104 48C123 0 221 0 238 47Q310 28 321 97C368 110 360 177 315 188Q303 227 237 214Q186 247 120 216Q55 226 44 185"/>
+        <path fill="#006966" d="M111 287Q174 279 171 235Q169 215 98 206Q155 206 181 220Q209 202 264 205Q193 215 191 237Q188 279 253 287Z"/>
+        <g text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" fill="#126a52">
+          <text x="175" y="43" font-size="15">Overfishing</text>
+          <text x="181" y="70" font-size="21" fill="#00556b">Overpopulation</text>
+          <text x="181" y="96" font-size="23">Climate change</text>
+          <text x="180" y="126" font-size="29" fill="#00556b">Deforestation</text>
+          <text x="98" y="148" font-size="15">Invasive species</text>
+          <text x="247" y="148" font-size="19">Habitat loss</text>
+          <text x="181" y="176" font-size="26" fill="#00556b">Light pollution</text>
+          <text x="181" y="197" font-size="16">Marine pollution</text>
+        </g>
+      </svg>
+    </div>
+    <h4>Halfway through, it was a three-way tie.</h4>
+    <p>We gave each problem up to five points for each of four questions. How serious was the problem? How much scientific evidence could we find? After those first two questions, <strong>every problem had 10 points.</strong></p>
+    <p>Our last two questions broke the tie. Could our idea make a difference? Could we actually build and test it?</p>
+    <table class="problem-scores">
+      <caption>Our scores out of 5 for each question</caption>
+      <thead><tr><th scope="col">What we compared</th><th scope="col">Defor&shy;estation</th><th scope="col">Over&shy;population</th><th scope="col">Light pollution</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Seriousness</th><td>5</td><td>5</td><td>5</td></tr>
+        <tr><th scope="row">Scientific evidence</th><td>5</td><td>5</td><td>5</td></tr>
+        <tr><th scope="row">Our potential impact</th><td>2</td><td>1</td><td>4</td></tr>
+        <tr><th scope="row">Can we build and test it?</th><td>2</td><td>1</td><td>4</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>14/20</td><td>12/20</td><td>18/20</td></tr></tfoot>
+    </table>
+    <p><strong>Light pollution came out on top with 18 out of 20.</strong> We could start with a single lamp, change one thing at a time and measure what happened. How much light would reach the path? How much would spill into the water?</p>
+    <p><a href="#journal-entry-2026-09-11">Read Philipp’s September 11 entry about light and wildlife →</a></p>
+  </div>
+  <div id="research" class="project-story">
+    <h3>Research</h3>
+    <p><strong>What does a streetlight look like to a baby sea turtle?</strong> We know how a light helps us find our way home. We wanted to know if that same light could send an animal the wrong way.</p>
+    <p>We learned to use search operators in <a href="https://scholar.google.com/">Google Scholar</a> to narrow down our results and find scientific studies. Then we searched <a href="https://patents.google.com/">Google Patents</a> to see what other inventors had already tried. <a href="#journal-entry-2026-09-18">Read Dom’s account of our first searches</a>.</p>
+
+    <h4>One light, three different problems</h4>
+    <p><strong>Sea turtles can head the wrong way.</strong> A hatchling on the beach has to find the ocean all by itself. A bright light on land can draw it away from the water. In <a href="https://accstr.ufl.edu/wp-content/uploads/sites/98/WitheringtonBjorndal_Copeia1991.pdf">Witherington and Bjorndal’s experiments</a>, the color of the light mattered, too.</p>
+    <p><strong>Some bats take a later flight.</strong> What if someone put streetlights along a route bats already used? <a href="https://pubmed.ncbi.nlm.nih.gov/19540116/">Stone and her team</a> tried it. Lesser horseshoe bats started traveling later, and the researchers recorded much less bat activity along the lit routes.</p>
+    <p><strong>Even caterpillars felt the effects.</strong> We usually picture moths flying around a lamp. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8386932/">Boyes and his team</a> looked closer to the ground. They counted <strong>47% fewer moth caterpillars in lit hedgerows</strong> and <strong>33% fewer in lit grassy edges</strong> than in similar places without streetlights.</p>
+
+    <h4>What could we change about a streetlight?</h4>
+    <p>We found <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3546378/">a review of ways to reduce light pollution</a>. Three ideas gave us questions we could explore with a lamp.</p>
+    <div class="light-options">
+      <figure>
+        <svg viewBox="0 0 180 110" aria-hidden="true">
+          <path fill="#246680" d="M0 91H180V110H0Z"/>
+          <path fill="#527581" d="M38 91H128L143 110H23Z"/>
+          <path d="M131 92V30Q131 14 115 14H83V20" fill="none" stroke="#b8dae2" stroke-width="5"/>
+          <path fill="#83d9c6" d="M64 25Q64 16 83 16T102 25Z"/>
+          <path stroke="#fff6cc" stroke-width="4" d="M68 26H98"/>
+          <path fill="#fff3c4" opacity=".23" d="M68 26H98L158 92H8Z"/>
+          <ellipse cx="83" cy="92" rx="75" ry="5" fill="#fff3c4" opacity=".24"/>
+        </svg>
+        <figcaption><strong>Dim it</strong>How much light do we need when the path is empty?</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 180 110" aria-hidden="true">
+          <path fill="#246680" d="M0 91H180V110H0Z"/>
+          <path fill="#527581" d="M38 91H128L143 110H23Z"/>
+          <path d="M131 92V30Q131 14 115 14H83V20" fill="none" stroke="#b8dae2" stroke-width="5"/>
+          <path fill="#83d9c6" d="M64 25Q64 16 83 16T102 25Z"/>
+          <path stroke="#fff6cc" stroke-width="4" d="M68 26H98"/>
+          <path fill="#ffad30" opacity=".66" d="M68 26H98L158 92H8Z"/>
+          <ellipse cx="83" cy="92" rx="75" ry="5" fill="#ffbe55"/>
+          <path stroke="#ffaf30" stroke-width="5" d="M68 27H98"/>
+        </svg>
+        <figcaption><strong>Change its color</strong>What happens when we put an amber filter in front of the light?</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 180 110" aria-hidden="true">
+          <path fill="#246680" d="M0 91H180V110H0Z"/>
+          <path fill="#527581" d="M38 91H128L143 110H23Z"/>
+          <path d="M131 92V30Q131 14 115 14H83V20" fill="none" stroke="#b8dae2" stroke-width="5"/>
+          <path fill="#83d9c6" d="M64 25Q64 16 83 16T102 25Z"/>
+          <path stroke="#fff6cc" stroke-width="4" d="M68 26H98"/>
+          <path fill="#fff3c4" opacity=".78" d="M68 26H98L117 92H49Z"/>
+          <ellipse cx="83" cy="92" rx="34" ry="5" fill="#fff3c4"/>
+          <path stroke="#83d9c6" stroke-width="5" d="M66 23V39M100 23V39"/>
+        </svg>
+        <figcaption><strong>Shield it</strong>Could a shield keep light on the path and out of the water?</figcaption>
+      </figure>
+    </div>
+    <p><strong>Our idea combines the first two.</strong> The amber filter on Lumino Scout is designed to make the light warmer and dimmer when nobody is passing by. A shield would do a different job. It would control where the light goes.</p>
+    <p>That left us with a question for testing. If we put the filter on a real lamp, how much would the brightness change on the path and at the water’s edge?</p>
+  </div>
+  <div id="existing-solutions" class="project-story">
+    <h3>Existing Solutions</h3>
+    <p><strong>What if someone had already solved our problem?</strong> We looked at five ways people change outdoor lighting. For each one, we pictured the same scene. Someone walks down a path by the water, passes a streetlight and disappears around the corner. What happens to the light?</p>
+    <h4>Five ideas we compared</h4>
+    <p>We looked at what each idea could do on its own and what we’d still need for our streetlight.</p>
+    <div class="solution-list">
+      <div class="solution">
+        <h5>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M18 33c0-7-6-7-6-15a12 12 0 1 1 24 0c0 8-6 8-6 15Z" fill="#ffc04a"/>
+            <path d="M19 38h10m-8 5h6M4 18h3m34 0h3M7 4l3 3m31-3-3 3"/>
+          </svg>
+          Amber lights
+        </h5>
+        <p>A fixed amber lamp gives the path a warmer glow. But it stays the same color whether someone is walking by or the path is empty.</p>
+      </div>
+      <div class="solution">
+        <h5>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M20 16h15l10 26H11Z" fill="#ffe199" stroke="none"/>
+            <path d="M5 43V17q0-7 7-7h5M17 18V8h21v10" fill="none"/>
+            <path d="M20 15h15" stroke="#d88900"/>
+          </svg>
+          Light shields
+        </h5>
+        <p>A shield can keep light on the path and out of the water. A fixed shield stays in place, so it won’t dim the lamp after the walker leaves.</p>
+      </div>
+      <div class="solution">
+        <h5>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="5" fill="#ffc04a"/>
+            <path fill="none" d="M15 15a13 13 0 0 0 0 18m18-18a13 13 0 0 1 0 18M10 9a21 21 0 0 0 0 30M38 9a21 21 0 0 1 0 30"/>
+          </svg>
+          Motion sensors
+        </h5>
+        <p>A sensor can tell when someone walks by. It needs another part to act on that signal, like a switch to turn on the light or a motor to move a filter.</p>
+      </div>
+      <div class="solution">
+        <h5>
+          <svg viewBox="0 0 48 48" aria-hidden="true" stroke="none">
+            <g opacity=".85" stroke="none">
+              <circle cx="24" cy="16" r="12" fill="#f39826"/>
+              <circle cx="15" cy="31" r="12" fill="#0ba58c"/>
+              <circle cx="33" cy="31" r="12" fill="#3974bb"/>
+            </g>
+          </svg>
+          Smart color-changing lights
+        </h5>
+        <p>These lights can change both color and brightness. That takes a lamp and controls that work together. Could we get a similar effect on an older streetlight?</p>
+      </div>
+      <div class="solution">
+        <h5>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="none" d="M6 20A18 18 0 0 1 38 12l3 4m0-9v9h-9M42 28A18 18 0 0 1 10 36l-3-4m0 9v-9h9"/>
+            <path fill="#ffc04a" d="M16 19h16v10H16z"/>
+          </svg>
+          Retrofit kits
+        </h5>
+        <p>We learned a handy word. A <em>retrofit</em> upgrades something that’s already there. We could keep the streetlight, but we’d still need a way for the new parts to respond to movement.</p>
+      </div>
+    </div>
+    <h4>What if we combined a few of those ideas?</h4>
+    <p>We liked the way a motion sensor could tell us <strong>when</strong> to change the light. An amber filter could change <strong>its color and brightness</strong>. And a retrofit could let us <strong>keep the lamp</strong>.</p>
+    <p>Could we combine those ideas in one attachment? Our first sketch went even further.</p>
+  </div>
+  <div id="initial-idea" class="project-story">
+    <h3>Our Original Idea</h3>
+    <p><strong>A person and a sea turtle pass the same streetlight. Should the light do the same thing for both of them?</strong></p>
+    <p>That’s the puzzle in our first Lumino Scout drawings. We wanted to give people enough light to see the path while leaving the beach as dark as possible for the turtles. We also wanted to keep the streetlights that were already there.</p>
+    <h4>What would the streetlight need to know?</h4>
+    <p>Look at the little labels on our sketch. We drew a camera, a sound detector and a heat detector. We imagined using clues from all three to figure out what was nearby. But what if the person and the turtle showed up <em>at the same time?</em></p>
+    <div class="concept-sketches">
+      <figure>
+        <button type="button" aria-label="Enlarge the sensor sketch" aria-haspopup="dialog">
+          <img src="scout-sensors.png" width="838" height="726" loading="lazy" alt="A streetlight with a camera and sound detector near the lamp and a heat detector lower on the pole. A person and a turtle stand nearby.">
+        </button>
+        <figcaption><strong>What could the lamp sense?</strong> We drew the detectors in different places on the streetlight.</figcaption>
+      </figure>
+      <figure>
+        <button type="button" aria-label="Enlarge the four streetlight drawings" aria-haspopup="dialog">
+          <img class="sketch-landscape" src="streetlight-sketches.jpg" width="768" height="1024" loading="lazy" alt="Four pencil and crayon drawings explore light near turtles, a narrow amber beam beside a wide yellow one, people and animals by water, and a tinted streetlight.">
+        </button>
+        <figcaption><strong>What could the lamp change?</strong> In the top right, compare where the orange and yellow light land.</figcaption>
+      </figure>
+    </div>
+    <dialog id="sketch-viewer" aria-label="Enlarged team drawing">
+      <form method="dialog"><button>Close drawing ×</button></form>
+      <div></div>
+    </dialog>
+    <script>
+      const viewer = document.getElementById('sketch-viewer');
+      for (const button of document.querySelectorAll('.concept-sketches button')) {
+        button.addEventListener('click', () => {
+          viewer.querySelector('div').replaceChildren(button.querySelector('img').cloneNode());
+          viewer.showModal();
+        });
+      }
+    </script>
+    <h4>Three things we wanted to control</h4>
+    <p>Our first plan was to change the <strong>color</strong>, <strong>brightness</strong> and <strong>direction</strong> of the light automatically. Imagine turning a flashlight toward the path, turning down its brightness and putting an amber filter over it. Now imagine getting a streetlight to do all three by itself!</p>
+    <p>We wanted an attachment that lots of communities could afford. But every detector we drew was another part someone would have to buy, mount and connect. And even if we could tell what was nearby, we’d still have to build a way to aim the beam.</p>
+    <p>That gave us a question to take to the experts. <strong>Which parts did we really need for our first working prototype?</strong></p>
+  </div>
+  <div id="expert-feedback" class="project-story">
+    <h3>Expert Interviews</h3>
+    <p><strong>Did our streetlight really need a camera?</strong> In <a href="#initial-idea">our first drawing</a>, we gave it a camera, a sound detector and a heat detector. We wanted to figure out what was passing by. After talking with three experts, we started asking a much simpler question. Could we use movement alone to decide when to change the light?</p>
+
+    <h4>Who we talked to</h4>
+    <ul class="interview-team">
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M15 5v6m9-6v6m9-6v6M15 37v6m9-6v6m9-6v6M5 15h6m-6 9h6m-6 9h6m26-18h6m-6 9h6m-6 9h6"/>
+          <rect x="11" y="11" width="26" height="26" rx="4" fill="#caf2e8"/>
+          <path d="M18 18h12v12H18Z" fill="#ffca61"/>
+        </svg>
+        <strong>Harneet Dhami</strong>
+        Senior Electronic Engineer<br>Advantage Engineering Associates
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M4 34l10-9c3-8 7-14 16-14 5 0 8 3 9 7l6 3-7 2C34 36 21 39 14 33l-10 4Z" fill="#caf2e8"/>
+          <path d="M29 22c-7-2-12 0-18 8 7 1 13 0 18-8Z" fill="#ffca61"/>
+          <path d="M33 17h.5M21 36l-2 5m9-6v6"/>
+        </svg>
+        <strong>Dr. Dustin Partridge</strong>
+        Senior Director of Conservation and Science<br><a href="https://nycbirdalliance.org/about-us/our-people/our-staff">NYC Bird Alliance</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M19 14c-1-12 11-12 10 0M14 16C5 8 1 17 4 26l10-4m20-6c9-8 13 1 10 10l-10-4M16 32 9 41q8 1 11-5m12-4 7 9q-8 1-11-5" fill="#caf2e8"/>
+          <ellipse cx="24" cy="25" rx="12" ry="14" fill="#83d9c6"/>
+          <path d="M24 18l6 4v6l-6 4-6-4v-6Z" fill="#ffca61"/>
+        </svg>
+        <strong>Emily Wooley</strong>
+        Senior Lighting Project Specialist<br><a href="https://conserveturtles.org/our-team/">Sea Turtle Conservancy</a>
+      </li>
+    </ul>
+
+    <h4>What we took away from the interviews</h4>
+    <p><strong>Start with the quiet part of the night.</strong> We’d spent a lot of time thinking about what happens when someone walks by. What about all the time the path is empty? We decided the light should normally be dimmer and warmer. It would brighten only when the sensor picked up movement.</p>
+    <p><strong>Try one sensor first.</strong> A motion sensor could tell us that something moved. It couldn’t tell us whether that was a person or a turtle. That gave us a new question to test. What kinds of movement would make our light brighten?</p>
+    <p><strong>Think about the second streetlight.</strong> Suppose we built an attachment that fit one lamp perfectly. What if the next lamp was wider? We’d need to think about how to fasten the attachment to different shapes and sizes, how much the parts would cost and how long each installation would take.</p>
+
+    <h4>What would we build first?</h4>
+    <p>We picked one job for our first prototype. Could a motion sensor tell a motor to move an amber filter out of the way, then put it back when the path was quiet again? We could test that on one lamp before trying to steer the beam or adding more sensors.</p>
+  </div>
+  <div id="our-solution" class="project-story">
+    <h3>Meet the Improved Lumino Scout</h3>
+    <p><strong>What if we gave a streetlight a pair of sunglasses?</strong> The lamp stays on. We move an amber filter in front of it when the path is quiet and out of the way when something moves.</p>
+    <p>In <a href="#initial-idea">our first design</a>, we wanted a camera and several detectors to figure out what was nearby. After <a href="#expert-feedback">talking with the experts</a>, we picked one motion sensor and one moving filter. That lets us change color and brightness together. We left steering the beam out of this version.</p>
+    <h4>Try the two modes</h4>
+    <figure class="scout-demo">
+      <svg viewBox="0 0 400 216" aria-hidden="true">
+        <defs>
+          <linearGradient id="scout-beam" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".92"/><stop offset="1" stop-color="currentColor" stop-opacity=".16"/></linearGradient>
+        </defs>
+        <path d="M355 18a16 16 0 1 0 19 21q-23 2-19-21" fill="#fff1bd"/>
+        <path d="M0 164Q35 149 71 162T160 162T282 165T400 152V216H0Z" fill="#00556b"/>
+        <path d="M0 182H400V216H0Z" fill="#416478"/>
+        <path d="M90 191V61Q90 32 117 32H204" fill="none" stroke="#a8cbd1" stroke-width="11"/>
+        <rect x="75" y="185" width="30" height="11" rx="3" fill="#84b1bd"/>
+        <rect x="180" y="23" width="98" height="19" rx="7" fill="#a8cbd1"/>
+        <rect x="190" y="41" width="78" height="6" rx="3" fill="#fffdeb"/>
+        <path d="M193 48H265L314 189H144Z" fill="url(#scout-beam)"/>
+        <ellipse cx="229" cy="189" rx="85" ry="7" fill="currentColor" opacity=".32"/>
+        <rect x="145" y="36" width="29" height="27" rx="4" fill="#007f8f" stroke="#83d9c6"/>
+        <g class="scout-filter">
+          <path d="M159 51H201" stroke="#cadce3" stroke-width="5"/>
+          <rect x="185" y="47" width="88" height="8" rx="3" fill="#ffac23" stroke="#ffe490"/>
+        </g>
+        <circle cx="159" cy="51" r="5" fill="#fff"/>
+        <rect x="86" y="92" width="23" height="24" rx="4" fill="#007f8f" stroke="#83d9c6"/>
+        <circle cx="103" cy="104" r="6" fill="#eaffff"/>
+        <g class="scout-motion" fill="none" stroke-linecap="round">
+          <path d="M116 97q7 7 0 14m6-20q13 13 0 26m6-32q19 19 0 38" stroke="#83d9c6" stroke-width="2"/>
+          <circle cx="235" cy="125" r="9" fill="#fff"/>
+          <path d="M235 140v21m-15 23 15-23 15 23m-33-30 18-14 18 14" stroke="white" stroke-width="7"/>
+        </g>
+      </svg>
+      <figcaption>
+        <div role="group" aria-label="Simulate movement on the path">
+          <button type="button" aria-pressed="true">No motion</button>
+          <button type="button" aria-pressed="false">Motion detected</button>
+        </div>
+        <div aria-live="polite">
+          <p><strong>Wildlife mode</strong> · The filter covers the LED. The light reaching the path is dimmer and warmer.</p>
+          <p hidden><strong>Visibility mode</strong> · The servo swings the filter aside. The lamp’s original white light reaches the path.</p>
+        </div>
+      </figcaption>
+    </figure>
+    <script>
+      const demo = document.querySelector('.scout-demo');
+      const modes = demo.querySelectorAll('button');
+      modes.forEach((button, index) => button.addEventListener('click', () => {
+        demo.classList.toggle('moving', index === 1);
+        modes.forEach(mode => mode.setAttribute('aria-pressed', String(mode === button)));
+        demo.querySelectorAll('p').forEach((p, i) => p.hidden = i !== index);
+      }));
+    </script>
+    <p>When movement stops, Lumino Scout returns to wildlife mode automatically. An animal moving past could trigger the sensor, too. Where could we put the sensor so it picks up movement on the path?</p>
+    <h4>What’s inside Lumino Scout?</h4>
+    <div class="scout-parts">
+      <figure>
+        <a href="lumino-scout.png"><img src="lumino-scout.png" loading="lazy" width="1024" height="1536" alt="Lumino Scout sketch showing the pole sensor, controller in the base and servo arm moving the filter under the lamp."></a>
+        <figcaption><a href="lumino-scout.png">Open the full-size drawing</a></figcaption>
+      </figure>
+      <dl>
+        <dt>Motion sensor</dt><dd>Our passive infrared (PIR) sensor sends a signal when it detects movement.</dd>
+        <dt>ESP32 microcontroller</dt><dd>This tiny computer runs our code. It reads the signal and tells the motor where to turn.</dd>
+        <dt>Servo motor</dt><dd>The servo turns a little arm that swings the filter into or out of the beam.</dd>
+        <dt>Amber optical filter</dt><dd>It lets some light through and changes the color we see on the path.</dd>
+        <dt>3D-printed attachment</dt><dd>Our clip-on design holds the moving parts under the existing lamp.</dd>
+        <dt>5V power supply</dt><dd>It supplies the electricity for our electronics and motor.</dd>
+      </dl>
+    </div>
+    <p><strong>Will the clip fit every streetlight?</strong> We don’t know yet. We designed it so we could keep the existing lamp, but we still need to check how it fits different shapes and sizes.</p>
+  </div>
+  <div id="iteration" class="project-story">
+    <h3>Prototyping</h3>
+    <p><strong>Can we get the filter to move out of the way and back again, 100 times in a row?</strong> Before we try that, we need to see what happens on the very first turn of the motor.</p>
+    <p>Our prototype is a model streetlight. We want to try the moving parts, the code and the clip separately so we can tell where to look if something goes wrong.</p>
+    <ol class="project-plan">
+      <li><strong>Start with the arm.</strong> Fit the filter to the servo and watch it from underneath the lamp. Does it cover the whole LED in wildlife mode? Does it swing completely clear in visibility mode?</li>
+      <li><strong>Connect the sensor.</strong> Have the ESP32 tell the servo to move when the sensor detects motion. Then stand still and watch for the filter to return. <a href="#our-solution">Try both modes in our diagram.</a></li>
+      <li><strong>Check the clip.</strong> Take the 3D-printed attachment off the model and put it back on. Does the filter still line up with the LED?</li>
+    </ol>
+    <p>If the motor turns but a strip of white light still peeks out, we’ll check the position of the arm and the fit of the clip before changing the sensor code.</p>
+  </div>
+
+  <div id="feedback-round-2" class="project-story">
+    <h3>Testing &amp; Feedback</h3>
+    <p><strong>How will we know if Lumino Scout works?</strong> We set eight goals so we can compare what we want to happen with what actually happens. These are our test targets. We haven’t recorded results here yet.</p>
+    <table class="scout-tests">
+      <caption>Our model streetlight test plan</caption>
+      <thead><tr><th scope="col">What we’ll check</th><th scope="col">Our goal</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Light intensity<span>Compare lux readings with and without the filter.</span></th><td>At least 50% less light</td></tr>
+        <tr><th scope="row">Light color<span>Compare the light from four filters.</span></th><td>Amber light in wildlife mode</td></tr>
+        <tr><th scope="row">Motion detection<span>Move past the sensor ten times.</span></th><td>10 out of 10 activations</td></tr>
+        <tr><th scope="row">Response time<span>Time how long the filter takes to clear the beam after the sensor triggers.</span></th><td>Under 1 second</td></tr>
+        <tr><th scope="row">Automatic reset<span>Start the timer when the sensor stops detecting motion.</span></th><td>Filter back in 5–6 seconds</td></tr>
+        <tr><th scope="row">Reliability<span>Open and close the filter 100 times.</span></th><td>100 cycles without a jam</td></tr>
+        <tr><th scope="row">Installation<span>Time how long it takes to attach and remove the clip on our model.</span></th><td>Under 30 seconds</td></tr>
+        <tr><th scope="row">Cost<span>Add up the prices of the prototype parts.</span></th><td>Under $100</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Which optical filter works best?</h4>
+    <p>Amber is our starting idea. We’ll compare it with yellow, orange and red. To make the comparison fair, we’ll mark one spot on the tabletop for the lux meter, keep the lamp in place and change just the filter. The meter tells us how much light reaches that spot.</p>
+    <form class="filter-lab" autocomplete="off">
+      <fieldset>
+        <legend>Try the light comparison</legend>
+        <p id="lux-help">Enter the unfiltered reading first, then any filter reading. The colors are illustrations. Your numbers stay on this page and won’t be saved.</p>
+        <div class="filter-readings">
+          <div style="color:#f6fcff">
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <path d="M16 73V16H58" fill="none" stroke="#a1c2cd" stroke-width="6"/>
+              <rect x="36" y="9" width="41" height="10" rx="4" fill="#a1c2cd"/>
+              <path fill="currentColor" opacity=".66" d="M39 21H74L91 70H22Z"/>
+              <path stroke="currentColor" stroke-width="4" d="M38 21H75"/>
+            </svg>
+            <label for="lux-original">Original (lux)</label>
+            <input id="lux-original" name="Original" type="number" min="0" step="any" inputmode="decimal" aria-describedby="lux-help">
+            <span>Unfiltered</span>
+          </div>
+          <div style="color:#ffed57">
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <path d="M16 73V16H58" fill="none" stroke="#a1c2cd" stroke-width="6"/>
+              <rect x="36" y="9" width="41" height="10" rx="4" fill="#a1c2cd"/>
+              <path fill="currentColor" opacity=".66" d="M39 21H74L91 70H22Z"/>
+              <path stroke="currentColor" stroke-width="4" d="M38 21H75"/>
+            </svg>
+            <label for="lux-yellow">Yellow (lux)</label>
+            <input id="lux-yellow" name="Yellow" type="number" min="0" step="any" inputmode="decimal" aria-describedby="lux-help">
+            <output for="lux-original lux-yellow">—</output>
+          </div>
+          <div style="color:#ffb72d">
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <path d="M16 73V16H58" fill="none" stroke="#a1c2cd" stroke-width="6"/>
+              <rect x="36" y="9" width="41" height="10" rx="4" fill="#a1c2cd"/>
+              <path fill="currentColor" opacity=".66" d="M39 21H74L91 70H22Z"/>
+              <path stroke="currentColor" stroke-width="4" d="M38 21H75"/>
+            </svg>
+            <label for="lux-amber">Amber (lux)</label>
+            <input id="lux-amber" name="Amber" type="number" min="0" step="any" inputmode="decimal" aria-describedby="lux-help">
+            <output for="lux-original lux-amber">—</output>
+          </div>
+          <div style="color:#ff802b">
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <path d="M16 73V16H58" fill="none" stroke="#a1c2cd" stroke-width="6"/>
+              <rect x="36" y="9" width="41" height="10" rx="4" fill="#a1c2cd"/>
+              <path fill="currentColor" opacity=".66" d="M39 21H74L91 70H22Z"/>
+              <path stroke="currentColor" stroke-width="4" d="M38 21H75"/>
+            </svg>
+            <label for="lux-orange">Orange (lux)</label>
+            <input id="lux-orange" name="Orange" type="number" min="0" step="any" inputmode="decimal" aria-describedby="lux-help">
+            <output for="lux-original lux-orange">—</output>
+          </div>
+          <div style="color:#ff5153">
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <path d="M16 73V16H58" fill="none" stroke="#a1c2cd" stroke-width="6"/>
+              <rect x="36" y="9" width="41" height="10" rx="4" fill="#a1c2cd"/>
+              <path fill="currentColor" opacity=".66" d="M39 21H74L91 70H22Z"/>
+              <path stroke="currentColor" stroke-width="4" d="M38 21H75"/>
+            </svg>
+            <label for="lux-red">Red (lux)</label>
+            <input id="lux-red" name="Red" type="number" min="0" step="any" inputmode="decimal" aria-describedby="lux-help">
+            <output for="lux-original lux-red">—</output>
+          </div>
+        </div>
+        <p class="lux-summary" aria-live="polite">Our goal is a filtered reading no more than half the original.</p>
+        <button type="reset">Clear readings</button>
+      </fieldset>
+    </form>
+    <script>
+      const lab = document.querySelector('.filter-lab');
+      const [baseline, ...filters] = lab.querySelectorAll('input');
+      const summary = lab.querySelector('.lux-summary');
+      const promptText = summary.textContent;
+      function compareLight() {
+        const original = baseline.valueAsNumber;
+        const ready = baseline.validity.valid && original > 0;
+        let message = promptText;
+        if (ready) message = 'To reach 50% reduction, the filter reading must be ' + original / 2 + ' lux or less.';
+        else if (baseline.value || baseline.validity.badInput || filters.some(f => f.value)) message = 'Enter an original reading above zero.';
+        const results = [];
+        for (const field of filters) {
+          const lux = field.valueAsNumber;
+          let text = '—';
+          if (!field.validity.valid) text = 'Use 0 or more';
+          else if (ready && Number.isFinite(lux)) {
+            const change = (1 - lux / original) * 100;
+            text = change === 0 ? 'No change' : Math.abs(change).toFixed(1) + (change > 0 ? '% less' : '% more');
+            if (lux <= original / 2) results.push(field.name);
+          }
+          field.parentElement.querySelector('output').textContent = text;
+        }
+        summary.textContent = message + (results.length ? ' Reached the goal in this comparison: ' + results.join(', ') + '.' : '');
+      }
+      lab.addEventListener('input', compareLight);
+      lab.addEventListener('reset', () => requestAnimationFrame(compareLight));
+      lab.addEventListener('submit', event => event.preventDefault());
+    </script>
+    <p><strong>Would the darkest filter win?</strong> We still need to see what a person can make out on our tabletop path. We’ll compare the cost and availability of the materials, too. A lux meter alone can’t tell us how an animal responds to a color. For that, we’ll check the filter specifications against <a href="#research">the studies we read</a> and ask our experts for feedback.</p>
+  </div>
+  <div id="impact" class="project-story">
+    <h3>Impact</h3>
+    <p><strong>What would change for a person walking home? What would change for a turtle on the beach?</strong> Those are the two questions we keep coming back to. Getting the filter to move is only the first step.</p>
+    <h4>One streetlight, two places to check</h4>
+    <p>Picture our model with a path on one side and water on the other. We’d mark two spots and use the same lux meter at each one. First we’d take readings with the original lamp. Then we’d repeat them in both <a href="#our-solution">Lumino Scout modes</a>.</p>
+    <figure class="impact-scene">
+      <svg viewBox="0 0 600 216" role="img" aria-label="Proposed model test at night. Point A is on the path beneath the streetlight. Point B is at the water’s edge beyond the path.">
+        <defs>
+          <linearGradient id="shore-sky" x2="0" y2="1"><stop stop-color="#022c56"/><stop offset="1" stop-color="#147987"/></linearGradient>
+          <linearGradient id="shore-glow" x2="0" y2="1"><stop stop-color="#ffcb60" stop-opacity=".87"/><stop offset="1" stop-color="#ffcb60" stop-opacity=".17"/></linearGradient>
+        </defs>
+        <rect width="600" height="216" fill="url(#shore-sky)"/>
+        <path d="M489 22a19 19 0 1 0 22 24q-28 1-22-24" fill="#fff4ca"/>
+        <path d="M33 39h3m45 20h2m231-30h3m38 50h3m59-34h2m125 23h3m-258 27h2" stroke="#c6f5ed" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 125Q50 92 154 128T329 125Q392 108 452 132Q523 104 600 123V216H0Z" fill="#073e53"/>
+        <path d="M0 140H600V216H0Z" fill="#007f8f"/>
+        <path d="M388 153h25m38 2h55m-39 13h64m-89 17h38m27 10h25m31-43h23m-35 29h35m-203 18h42" stroke="#83d9c6" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 141Q301 126 429 171L360 216H0Z" fill="#c6b18d"/>
+        <path d="M0 150L287 145 343 216H0Z" fill="#526f7e"/>
+        <path d="M0 184L60 182m44-1 54-2m56-2 62-2" stroke="#8fa5ae" stroke-width="4"/>
+        <path d="M90 164V62Q90 37 113 37H196" stroke="#a8cbd1" stroke-width="10" fill="none"/>
+        <rect x="156" y="26" width="80" height="18" rx="6" fill="#a8cbd1"/>
+        <path d="M162 46H230L308 170H87Z" fill="url(#shore-glow)"/>
+        <path d="M162 46H230" stroke="#ffc04a" stroke-width="6"/>
+        <ellipse cx="197" cy="170" rx="111" ry="10" fill="#ffcf78" opacity=".35"/>
+        <g stroke="#fff" stroke-width="3" fill="#00556b">
+          <path d="M198 133v37m210-37v35"/>
+          <circle cx="198" cy="117" r="19"/><circle cx="408" cy="117" r="19"/>
+        </g>
+        <g fill="#fff" font-size="23" font-weight="800" text-anchor="middle">
+          <text x="198" y="125">A</text><text x="408" y="125">B</text>
+        </g>
+      </svg>
+      <figcaption>
+        <div><strong>A · On the path</strong>Can we still make out the same objects when the sensor picks up movement?</div>
+        <div><strong>B · At the water’s edge</strong>How much less light reaches this spot when the path is empty?</div>
+      </figcaption>
+    </figure>
+    <p>Our <a href="#feedback-round-2">50% reduction goal</a> gives us a way to check the filter. Even if we hit that goal, we’d still need help from wildlife scientists to find out how animals respond to the light. We haven’t measured that yet.</p>
+
+    <h4>Could we use it on a whole street?</h4>
+    <p>Imagine a town with a hundred working streetlights. We’d like the town to be able to keep those lamps and add a clip to each one. Saving the lamps could cut down on waste. But a clip that fits our model might wobble on a bigger light, and a hundred clips could get expensive.</p>
+    <p>Before trying a full street, we’d ask engineers and the town about a small pilot. We’d want to check the fit on different lamps, see how the motor handles rain and repeated use, and count the cost of parts <em>and</em> installation.</p>
+    <p>There’s another question our lux meter can’t answer. How much electricity does the system use? The lamp stays on behind the filter, and the sensor and motor need power too. We’d have to measure that separately.</p>
+
+    <h4>How can other kids get involved?</h4>
+    <p>We made a game called <a href="../game/">Midnight Rescue</a>. Try the <strong>Light Lab</strong> room. Can you light up the places people need to see while keeping stray light out of nearby habitats?</p>
+    <p>We’d like to bring the model to school and let classmates try it. Then we could ask them which parts of the path were hard to see and what they’d change.</p>
+    <p>Our survey plan includes English, Italian, Hungarian, Chinese and Korean. We want to hear what people notice about outdoor lighting where they live and whether they’d want to try Lumino Scout. We’ll share the responses here once we’ve reviewed them.</p>
+  </div>
+</section>
+
+<section id="community-outreach">
+  <h2>Community Outreach</h2>
+  <p>Who could we share our research with? We’ll collect our events, presentations and collaborations here.</p>
+</section>
+<section id="mentors-support">
+  <h2>Coaches &amp; Mentors</h2>
+  <p>We’ll introduce our coaches, mentors and visiting experts here and share the advice that changed our designs.</p>
+</section>
+<section id="core-values">
+  <h2>Core Values</h2>
+  <p><strong>Discovery and teamwork</strong> · In <a href="#journal-entry-2026-09-04">our first session</a>, we shared ideas and asked each other questions about biodiversity. In <a href="#journal-entry-2026-09-18">Session 03</a>, we learned how to find scientific studies together.</p>
+  <p>Where will we see innovation, inclusion, impact and fun in our next sessions?</p>
+</section>
+<section id="season-gallery">
+  <h2>Gallery</h2>
+  <p>Our Bioglow photos, videos and CAD models will appear here. In the meantime, <a href="../unearthed/#season-gallery">visit our rookie season gallery</a>.</p>
+</section>
+</main>
+<footer><p>Tidal Engineers 74703 • FIRST LEGO League</p></footer>
+</body>
+</html>
