@@ -63,40 +63,23 @@
 
 <section id="design">
   <h2>Robot Design</h2>
-  <div id="mission-sorting" class="project-story">
+  <div id="mission-sorting" class="mission-analysis-section project-story">
+    <div class="mission-analysis-kicker">Strategy board</div>
     <h3>Mission Analysis</h3>
-    <p><strong>Fifteen missions. Two and a half minutes. How many trips do we really need?</strong> Take a look at the tree. There’s a vine to untangle and a research platform to raise. If we’re already there for one, can we do the other before driving home?</p>
-    <h4>Two trips in our robot code</h4>
-    <p>These are two routes from our practice code. Our proposed match order swaps the first two program numbers and adds a second visit to the leaves. The points below describe what’s available on the field. We still need practice results to see how often we can earn them.</p>
-    <div class="run-examples">
-      <div>
-        <h5>M03–05 · Two arms, three jobs</h5>
-        <p class="route-line">M03 <span>→</span> M04 <span>→</span> M05</p>
-        <p>We start on the second tick on the red side. The sled nudges the flag, the left arm lifts the leaves and the right arm works the roots. Our code moves forward 50 mm between two lifts.</p>
-        <p><strong>Practice check</strong> · Can the left arm clear the leaves without carrying away the hidden katydid?</p>
-      </div>
-      <div>
-        <h5>M08–09 · One stop at the tree</h5>
-        <p class="route-line">M08 <span>→</span> M09</p>
-        <p>Our right arm lifts the vine to free it. Then we drive another 98 mm into the tree mechanism to raise the platform. The tricky part? We lift the vine, but it has to end up touching the mat!</p>
-        <p><strong>Practice check</strong> · Red adds a 24.5 mm reverse and a 24.5 mm push to shake the tree. Blue skips the shake. Does that extra move help release the seed? We can compare <a href="#mechanical">both versions of the code</a> with the tree taped down and untaped.</p>
-      </div>
+    <p>15 missions · 150 seconds · 5 planned runs</p>
+    <div id="mission-list" class="run-tabs" role="group" aria-label="Group missions" hidden>
+      <button class="run-tab" data-view="actions">By Action Type</button>
+      <button class="run-tab" data-view="runs">By Run</button>
+      <button class="run-tab" data-view="points">By Points</button>
     </div>
-    <h4>Explore all 15 missions</h4>
-    <p>Pick a movement to find missions that might share a tool, or choose a run from our <a href="#strategy">proposed match plan</a>. Open a mission to see what scores and a question to try at the table. Some missions need more than one movement.</p>
-    <div id="mission-list" class="mission-controls" role="group" aria-label="Filter missions">
-      <button type="button" data-filter="all" aria-pressed="true">All missions</button>
-      <button type="button" data-filter="lift" aria-pressed="false">Lift</button>
-      <button type="button" data-filter="push" aria-pressed="false">Push or turn</button>
-      <button type="button" data-filter="carry" aria-pressed="false">Collect or deliver</button>
-      <button type="button" data-filter="protect" aria-pressed="false">Protect</button>
-      <button type="button" data-filter="run1" aria-pressed="false">Run 1</button>
-      <button type="button" data-filter="run2" aria-pressed="false">Run 2</button>
-      <button type="button" data-filter="run3" aria-pressed="false">Run 3</button>
-      <button type="button" data-filter="run4" aria-pressed="false">Run 4</button>
-      <button type="button" data-filter="run5" aria-pressed="false">Run 5 (optional)</button>
-    </div>
-    <p class="mission-count" aria-live="polite">Showing 15 of 15 missions</p>
+    <div class="mission-groups"></div>
+    <p class="board-hint"></p>
+    <dialog class="mission-popup" aria-labelledby="mission-title">
+      <form method="dialog"><button aria-label="Close mission">×</button></form>
+      <h4 id="mission-title"></h4>
+      <strong></strong>
+      <div></div>
+    </dialog>
     <div class="mission-list">
       <details data-actions="lift push run3">
         <summary><span>M01</span><strong>Drone Survey</strong><span>20 + 10 pts</span></summary>
@@ -104,7 +87,7 @@
         <p><strong>Try it</strong> · Can one motion launch the drone and finish the map flip?</p>
       </details>
       <details data-actions="push carry run3">
-        <summary><span>M02</span><strong>Exploding Seeds</strong><span>10 per seed pts</span></summary>
+        <summary><span>M02</span><strong>Exploding Seeds</strong><span>10 pts per seed</span></summary>
         <p>Each seed has to come free of the stalk.</p>
         <p><strong>Try it</strong> · Where do the seeds land? Could a catcher save us a trip for M14?</p>
       </details>
@@ -124,7 +107,7 @@
         <p><strong>Try it</strong> · How far does the root move on each of our two lifts?</p>
       </details>
       <details data-actions="push carry run4">
-        <summary><span>M06</span><strong>Leafcutter Frenzy</strong><span>10 per fragment pts</span></summary>
+        <summary><span>M06</span><strong>Leafcutter Frenzy</strong><span>10 pts per fragment</span></summary>
         <p>The ant has to touch the nest. Each leaf fragment inside then counts.</p>
         <p><strong>Try it</strong> · How gently can we stop so the fragments stay inside?</p>
       </details>
@@ -164,7 +147,7 @@
         <p><strong>Try it</strong> · Can we release our build without dragging it back with us?</p>
       </details>
       <details data-actions="carry run5">
-        <summary><span>M14</span><strong>Seeds of Renewal</strong><span>5 + 5 per seed pts</span></summary>
+        <summary><span>M14</span><strong>Seeds of Renewal</strong><span>5 + 5 pts per seed</span></summary>
         <p>Each seed inside the station earns 5, plus another 5 if it also touches the mat.</p>
         <p><strong>Try it</strong> · Could our container spread the seeds out so they don’t stack?</p>
       </details>
@@ -174,24 +157,28 @@
         <p><strong>Try it</strong> · Which dock gives our most reliable movement the bonus?</p>
       </details>
     </div>
-    <script>
-      const board = document.querySelector('#mission-sorting');
-      const missions = board.querySelectorAll('details[data-actions]');
-      const choices = board.querySelectorAll('button[data-filter]');
-      choices.forEach(choice => choice.addEventListener('click', () => {
-        const filter = choice.dataset.filter;
-        let count = 0;
-        choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
-        for (const mission of missions) {
-          mission.hidden = filter !== 'all' && !mission.dataset.actions.split(' ').includes(filter);
-          if (!mission.hidden) count++;
-        }
-        board.querySelector('.mission-count').textContent = 'Showing ' + count + ' of ' + missions.length + ' missions';
-      }));
-    </script>
+    <script defer src="mission-board.js"></script>
+    <details class="board-notes">
+      <summary>Practice routes, dock choices and scoring rules</summary>
+    <p>These are two routes from our practice code. Our proposed match order swaps the first two program numbers and adds a second visit to the leaves. The points below describe what’s available on the field. We still need practice results to see how often we can earn them.</p>
+    <div class="run-examples">
+      <div>
+        <h5>M03–05 · Two arms, three jobs</h5>
+        <p class="route-line">M03 <span>→</span> M04 <span>→</span> M05</p>
+        <p>We start on the second tick on the red side. The sled nudges the flag, the left arm lifts the leaves and the right arm works the roots. Our code moves forward 50 mm between two lifts.</p>
+        <p><strong>Practice check</strong> · Can the left arm clear the leaves without carrying away the hidden katydid?</p>
+      </div>
+      <div>
+        <h5>M08–09 · One stop at the tree</h5>
+        <p class="route-line">M08 <span>→</span> M09</p>
+        <p>Our right arm lifts the vine to free it. Then we drive another 98 mm into the tree mechanism to raise the platform. The tricky part? We lift the vine, but it has to end up touching the mat!</p>
+        <p><strong>Practice check</strong> · Red adds a 24.5 mm reverse and a 24.5 mm push to shake the tree. Blue skips the shake. Does that extra move help release the seed? We can compare <a href="#mechanical">both versions of the code</a> with the tree taped down and untaped.</p>
+      </div>
+    </div>
     <h4>Which model goes where?</h4>
     <p>We get to choose where M13, M14 and M15 go before the match. Suppose we put the seed station close to the seeds we can collect. Would that save more time than putting the building where we can earn its dock bonus? That’s a question for <a href="#strategy">Mission Strategy</a>.</p>
     <p class="mission-source">Scoring guide · <a href="https://firstinspires.blob.core.windows.net/fll/challenge/2026-27/fll-challenge-bioglow-rgr.pdf#page=8">FIRST Robot Game Rulebook, pages 8–12</a> and <a href="https://firstinspires.blob.core.windows.net/fll/challenge/2026-27/fll-challenge-bioglow-updates.pdf">Challenge Updates</a>. Check the full rules for equipment restrictions and bonuses.</p>
+    </details>
   </div>
   <div id="strategy" class="project-story">
     <h3>Mission Strategy</h3>
@@ -224,12 +211,12 @@
       <li id="trip-3">
         <h4>Run 3 · Cross to the other side</h4>
         <p>We’ll launch the drone and release the seeds. Then the robot needs to reach the opposite home so we can launch Run 4 from there. We’ll watch the fragile habitats again on the crossing. M10 appears on two routes, but those homes only score once.</p>
-        <a href="#mission-list" data-run="run3">M01 · M02 · M10</a>
+        <a href="#mission-list" data-run="run3">M01 · M02 · M10</a> <a href="#video-3">Watch Run 3 ▶</a>
       </li>
       <li id="trip-4">
         <h4>Run 4 · Four jobs from the far side</h4>
         <p>We’ll guide the ant to its nest, extend the fungus, lower the root cover and support the old tree. We want to test whether we can move gently enough to keep the leaf fragments in the nest and still have time for the tree.</p>
-        <a href="#mission-list" data-run="run4">M06 · M07 · M11 · M12</a>
+        <a href="#mission-list" data-run="run4">M06 · M07 · M11 · M12</a> <a href="#video-4">Watch Run 4 ▶</a>
       </li>
       <li id="trip-5">
         <h4>Run 5 · Interchangeable models, if time allows</h4>
@@ -237,7 +224,7 @@
         <a href="#mission-list" data-run="run5">M13 · M14 · M15</a>
       </li>
     </ol>
-    <p><a href="#attachments">See our draft attachment photos</a> · We’re still exploring which tools to use.</p>
+    <p><a href="#attachments">See our attachment collage</a> · We’re still exploring which tools to use.</p>
     <h4>Can we fit in Run 5?</h4>
     <p>During practice, we’ll start a stopwatch at the beginning of the match and keep it running through every attachment change. We’ll check it when Run 4 ends. How much of our 150 seconds is left?</p>
     <form class="run-clock" autocomplete="off">
@@ -263,11 +250,6 @@
         else timeResult.textContent = seconds(left) + ' left after Run 4. ' + (margin > 0
           ? 'Run 5 fits with ' + seconds(margin) + ' to spare.'
           : 'Run 5 would go over by ' + seconds(margin) + '.');
-      });
-      document.querySelectorAll('#strategy [data-run]').forEach(link => {
-        link.addEventListener('click', () => {
-          board.querySelector('[data-filter="' + link.dataset.run + '"]').click();
-        });
       });
     </script>
   </div>
@@ -344,59 +326,70 @@
   <div class="questions">
     <article id="cad-design"><h3>CAD Design</h3><p>Which parts of our robot should we model before we start building?</p></article>
     <article id="motor-setups"><h3>Different Motors</h3><p>How does moving the motors change our balance and leave room for attachments? <a href="#testing-accuracy">Compare our three robots.</a></p></article>
-    <article id="workflow"><h3>Workflow</h3><p>How will we share building, coding and testing across the team?</p></article>
-    <article id="mission-runs"><h3>Mission Runs</h3><p>Where does each run start, what does it score and how often does it work?</p></article>
   </div>
   <div id="attachments" class="project-story">
     <h3>Attachment prototypes</h3>
-    <p><strong>How many ways can we reach a mission model?</strong> Here are ten photos from our workbench. These are draft builds. We’re still deciding which attachments will go on each run.</p>
-    <p>Compare the wide black panel in photo 01 with the three yellow prongs in photo 07. Where would we want a big surface to push against a model? Where would we need a narrow tip to reach between pieces?</p>
-    <div class="build-photos">
-      <a href="attachments/01.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/01.jpg" alt="A small green and white tip on one black arm and a broad black panel on the other."><span>01 · Two different tips</span></a>
-      <a href="attachments/02.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/02.jpg" alt="Two white frames around gray gears, with long magenta beams and a blue fork."><span>02 · Twin gear frames</span></a>
-      <a href="attachments/03.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/03.jpg" alt="A long white beam beside tan gears, magenta beams and a blue fork."><span>03 · Extended white arm</span></a>
-      <a href="attachments/04.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/04.jpg" alt="A turquoise crossbar with angled blue and green beams and a lime frame."><span>04 · Bent beams</span></a>
-      <a href="attachments/05.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/05.jpg" alt="Stacked multicolored beams on a turquoise arm with gears at the other end."><span>05 · Layered beams</span></a>
-      <a href="attachments/06.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/06.jpg" alt="A gray frame with black and yellow axles extending toward two different arms."><span>06 · Long axles</span></a>
-      <a href="attachments/07.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/07.jpg" alt="Three yellow prongs at the end of a long black beam opposite a magenta frame."><span>07 · Three prongs</span></a>
-      <a href="attachments/08.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/08.jpg" alt="A slim green shaft extends from a magenta rectangular frame."><span>08 · Narrow tip</span></a>
-      <a href="attachments/09.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/09.jpg" alt="Two yellow beams angle outward beside a long magenta arm and white frame."><span>09 · Angled guides</span></a>
-      <a href="attachments/10.jpg" aria-haspopup="dialog"><img loading="lazy" src="attachments/10.jpg" alt="A closer view of the yellow guides and the gray link beside the magenta arm."><span>10 · Frame close-up</span></a>
+    <p>From a wide paddle to three narrow prongs, we’re trying different ways to reach the mission models. These are our draft builds.</p>
+    <figure class="prototype-collage">
+      <a href="attachments/draft-collage.svg">
+        <img src="attachments/draft-collage.svg" width="2543" height="1548" loading="lazy" alt="Ten workbench photos of our LEGO attachment prototypes, including a black paddle, yellow prongs, long arms, angled guides and exposed gears.">
+        <span>View full-size collage ↗</span>
+      </a>
+    </figure>
+  </div>
+  <div id="workflow" class="project-story robot-code">
+    <h3>Workflow</h3>
+    <p><strong>What happens if we give Red a program written for Blue?</strong> On Blue, port B runs the left wheel. On Red, that same port reads the color sensor. Imagine asking a color sensor to drive to the tree!</p>
+    <p>That’s why each robot has its own <code>robot_setup.py</code>. It tells the program where to find each motor and sensor. The mission code can say <code>LEFT_WHEEL</code> and let the setup file handle the wiring.</p>
+    <div class="run-examples">
+      <div>
+        <h5>Blue robot</h5>
+        <p class="route-line">B → Left wheel</p>
+        <p>Port D reads the color sensor. Port C drives the right wheel.</p>
+      </div>
+      <div>
+        <h5>Red robot</h5>
+        <p class="route-line">D → Left wheel</p>
+        <p>Port B reads the color sensor. Port C still drives the right wheel.</p>
+      </div>
     </div>
-    <p><strong>What we want to test next</strong> · If we take a draft attachment off and put it back on, does its tip reach the same spot? Can we make a turn without catching another model?</p>
-    <dialog id="build-viewer" aria-label="Draft attachment photos">
-      <form method="dialog"><strong>Draft attachment</strong><button>Close ×</button></form>
-      <img alt="">
-      <div><button type="button">← Previous</button><span aria-live="polite"></span><button type="button">Next →</button></div>
-    </dialog>
-    <script>
-      (() => {
-        const photos = [...document.querySelectorAll('.build-photos a')];
-        const viewer = document.getElementById('build-viewer');
-        const image = viewer.querySelector('img');
-        const [prev, next] = viewer.querySelectorAll(':scope > div > button');
-        let current = 0;
-        function show(index) {
-          current = (index + photos.length) % photos.length;
-          const link = photos[current];
-          image.src = link.href;
-          image.alt = link.querySelector('img').alt;
-          viewer.querySelector('span').textContent = link.textContent;
-        }
-        photos.forEach((link, index) => link.addEventListener('click', event => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-          event.preventDefault();
-          show(index);
-          viewer.showModal();
-        }));
-        prev.onclick = () => show(current - 1);
-        next.onclick = () => show(current + 1);
-        viewer.addEventListener('keydown', event => {
-          if (event.key === 'ArrowLeft') prev.click();
-          if (event.key === 'ArrowRight') next.click();
-        });
-      })();
-    </script>
+    <h4>How we pass a run to the next teammate</h4>
+    <ol class="project-plan">
+      <li><strong>Get the latest code.</strong> We use Pull in Visual Studio Code to bring in our teammates’ changes. Then we switch to the branch for our mission. A branch gives us a place to try an idea without changing the team’s main copy.</li>
+      <li><strong>Pick the robot and the run.</strong> We check the folder and the starting mark on the mat. For Lucky Leaves, both robots use <code>run2.py</code> in this version, even though it’s first in our <a href="#strategy">new match plan</a>.</li>
+      <li><strong>Test on the table.</strong> One person can line up the robot while another watches the tip of the arm. Did the robot stop in the wrong spot, or did the arm miss even though the wheels stopped in the right place?</li>
+      <li><strong>Share the change.</strong> We review the files we edited, save the change with a short message in Git and push it to GitHub. That way the next teammate can see what changed between tries.</li>
+    </ol>
+    <details>
+      <summary>See how two teammates’ programs reached both robots</summary>
+      <p><strong>Philipp’s route</strong> became <code>run4.py</code> on both robots. The attachment gears have 12 and 36 teeth. The program divides the original speed settings by three to account for that gearing. <a href="https://github.com/TidalEngineers/FLL-2026/commit/7a7b292">See the Run 4 changes</a>.</p>
+      <p><strong>Oliver’s branch</strong> supplied updates to the first three programs on both robots. That’s six files in <a href="https://github.com/TidalEngineers/FLL-2026/commit/2473f6f4171b847a0c725bcf8555d6d09c88ed3c">one saved change</a>. The versions can still differ. For example, only Red adds the <a href="#mechanical">extra shake at the tree</a>.</p>
+    </details>
+    <h4>What do all three robots share?</h4>
+    <p>Our three robot folders point to the same calibration code. It looks for white and then blue on the mat and measures the distance between them. If we improve that check, we only have to edit one file. We still need to test it on each robot.</p>
+  </div>
+  <div id="mission-runs" class="project-story">
+    <h3>Mission Runs</h3>
+    <p>Watch how we use both sides of the field. On Run 3 we’re aiming for the opposite home. That’s where we start Run 4 with a different attachment.</p>
+    <div class="practice-clips">
+      <figure id="video-3">
+        <h4>Run 3 · Crossing the field</h4>
+        <video controls playsinline preload="none" poster="runs/run-3.jpg" aria-label="Run 3 practice, crossing the field" src="runs/run-3.mp4"></video>
+        <figcaption><a href="#trip-3">M01 · M02 · M10</a> · 33 seconds
+          <p>Watch the yellow tips as we approach the drone. How much space do they need when the robot turns?</p>
+          <a href="runs/run-3.mp4">Open Run 3 video</a>
+        </figcaption>
+      </figure>
+      <figure id="video-4">
+        <h4>Run 4 · From the far side</h4>
+        <video controls playsinline preload="none" poster="runs/run-4.jpg" aria-label="Run 4 practice, launching from the opposite home" src="runs/run-4.mp4"></video>
+        <figcaption><a href="#trip-4">M06 · M07 · M11 · M12</a> · 21 seconds
+          <p>Look at how far the attachment sticks out in front. Watch where its tip goes as we leave the blue launch area.</p>
+          <a href="runs/run-4.mp4">Open Run 4 video</a>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="mission-source">The times above are video lengths. Our <a href="#strategy">match plan</a> also needs time for setup and attachment changes.</p>
   </div>
   <div id="mechanical" class="project-story robot-code">
     <h3>Mechanical &amp; Programming</h3>
