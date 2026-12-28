@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="../journal.css">
   <link rel="stylesheet" href="innovation.css">
   <link rel="stylesheet" href="missions.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
   <script defer src="../navigation.js"></script>
 </head>
 <body data-season="bioglow">
@@ -1026,7 +1028,57 @@ await ROBOT.turn(-55)</code></pre>
 </section>
 <section id="season-gallery">
   <h2>Gallery</h2>
-  <p>Our Bioglow photos, videos and CAD models will appear here. In the meantime, <a href="../unearthed/#season-gallery">visit our rookie season gallery</a>.</p>
+  <div class="photo-filters" role="group" aria-label="Filter photos" hidden>
+    <button data-filter="all" aria-pressed="true">All photos (32)</button>
+    <button data-filter="build" aria-pressed="false">Building</button>
+    <button data-filter="test" aria-pressed="false">Coding &amp; testing</button>
+    <button data-filter="share" aria-pressed="false">Presentations</button>
+    <button data-filter="team" aria-pressed="false">Team moments</button>
+  </div>
+  <div class="bioglow-photos">
+    <a data-group="team" href="gallery/team-81.webp"><img loading="lazy" width="1024" height="768" src="gallery/team-81.webp" alt="Four teammates gathered behind the Bioglow field"></a>
+    <a data-group="build" href="gallery/build-6.webp"><img loading="lazy" width="1024" height="768" src="gallery/build-6.webp" alt="Sketching ideas together around a laptop"></a>
+    <a data-group="test" href="gallery/test-68.webp"><img loading="lazy" width="768" height="1024" src="gallery/test-68.webp" alt="Checking code on a laptop beside the mission models"></a>
+    <a data-group="share" href="gallery/share-101.webp"><img loading="lazy" width="1182" height="665" src="gallery/share-101.webp" alt="Two teammates presenting with a laptop in the classroom"></a>
+    <a data-group="test" href="gallery/test-24.webp"><img loading="lazy" width="768" height="1024" src="gallery/test-24.webp" alt="A yellow and blue build beside a measuring tape"></a>
+    <a data-group="team" href="gallery/team-29.webp"><img loading="lazy" width="768" height="1024" src="gallery/team-29.webp" alt="Putting our hands together in a team huddle"></a>
+    <a data-group="build" href="gallery/build-64.webp"><img loading="lazy" width="1024" height="768" src="gallery/build-64.webp" alt="Two teammates showing their LEGO build at the workbench"></a>
+    <a data-group="build" href="gallery/build-110.webp"><img loading="lazy" width="1600" height="1200" src="gallery/build-110.webp" alt="Assembling parts around a table with laptops and sorting trays"></a>
+    <a data-group="team" href="gallery/team-13.webp"><img loading="lazy" width="1024" height="768" src="gallery/team-13.webp" alt="Celebrating together at the robot table"></a>
+    <a data-group="test" href="gallery/test-22.webp"><img loading="lazy" width="768" height="1024" src="gallery/test-22.webp" alt="Looking closely at the model and the marked track"></a>
+    <a data-group="share" href="gallery/share-76.webp"><img loading="lazy" width="768" height="1024" src="gallery/share-76.webp" alt="Presenting with notes beside the screen"></a>
+    <a data-group="build" href="gallery/build-66.webp"><img loading="lazy" width="1024" height="768" src="gallery/build-66.webp" alt="Working together on a LEGO mechanism on the floor"></a>
+    <a data-group="test" href="gallery/test-43.webp"><img loading="lazy" width="768" height="1024" src="gallery/test-43.webp" alt="Working on code at a laptop"></a>
+    <a data-group="team" href="gallery/team-56.webp"><img loading="lazy" width="768" height="1024" src="gallery/team-56.webp" alt="The team outdoors among the autumn leaves"></a>
+    <a data-group="build" href="gallery/build-4.webp"><img loading="lazy" width="768" height="1024" src="gallery/build-4.webp" alt="Discussing a worksheet and models at the workshop"></a>
+    <a data-group="build" href="gallery/build-87.webp"><img loading="lazy" width="768" height="1024" src="gallery/build-87.webp" alt="Holding a small assembly beside a tray of parts"></a>
+    <a data-group="share" href="gallery/share-80.webp"><img loading="lazy" width="768" height="1024" src="gallery/share-80.webp" alt="A teammate holding presentation notes beside the monitor"></a>
+    <a data-group="test" href="gallery/test-0.webp"><img loading="lazy" width="665" height="1182" src="gallery/test-0.webp" alt="Lining up a model along the long strip of LEGO bricks"></a>
+    <a data-group="team" href="gallery/team-31.webp"><img loading="lazy" width="768" height="1024" src="gallery/team-31.webp" alt="Celebrating a birthday with two cakes"></a>
+    <a data-group="build" href="gallery/build-98.webp"><img loading="lazy" width="768" height="1024" src="gallery/build-98.webp" alt="Close look at a model with a tan platform"></a>
+    <a data-group="test" href="gallery/test-44.webp"><img loading="lazy" width="768" height="1024" src="gallery/test-44.webp" alt="Two teammates sharing a laptop on the sofa"></a>
+    <a data-group="share" href="gallery/share-85.webp"><img loading="lazy" width="768" height="1024" src="gallery/share-85.webp" alt="Smiling mid-presentation with a page of notes"></a>
+    <a data-group="team" href="gallery/team-61.webp"><img loading="lazy" width="768" height="1024" src="gallery/team-61.webp" alt="The group gathered around the classroom table"></a>
+    <a data-group="build" href="gallery/build-91.webp"><img loading="lazy" width="768" height="1024" src="gallery/build-91.webp" alt="Fitting pieces together beside a green assembly"></a>
+    <a data-group="team" href="gallery/team-2.webp"><img loading="lazy" width="768" height="1024" src="gallery/team-2.webp" alt="Three teammates trying on colorful hard hats"></a>
+    <a data-group="test" href="gallery/test-67.webp"><img loading="lazy" width="768" height="1024" src="gallery/test-67.webp" alt="Working at a computer alongside the robot field"></a>
+    <a data-group="share" href="gallery/share-86.webp"><img loading="lazy" width="768" height="1024" src="gallery/share-86.webp" alt="A teammate in a white shirt speaking beside the slides"></a>
+    <a data-group="build" href="gallery/build-105.webp"><img loading="lazy" width="1600" height="1200" src="gallery/build-105.webp" alt="Sorting through LEGO parts together at the table"></a>
+    <a data-group="team" href="gallery/team-50.webp"><img loading="lazy" width="768" height="1024" src="gallery/team-50.webp" alt="Taking a break around the foosball table"></a>
+    <a data-group="build" href="gallery/build-59.webp"><img loading="lazy" width="768" height="1024" src="gallery/build-59.webp" alt="Comparing parts at a classroom worktable"></a>
+    <a data-group="team" href="gallery/team-74.webp"><img loading="lazy" width="1024" height="768" src="gallery/team-74.webp" alt="Four teammates relaxing together on the sofa"></a>
+    <a data-group="build" href="gallery/build-106.webp"><img loading="lazy" width="1200" height="1600" src="gallery/build-106.webp" alt="Following instructions on a laptop beside a tray of parts"></a>
+  </div>
+  <dialog class="photo-viewer" aria-label="Bioglow photos">
+    <img alt="">
+    <div>
+      <button aria-label="Previous photo">‹</button>
+      <span aria-live="polite"></span>
+      <button aria-label="Next photo">›</button>
+      <button aria-label="Close">×</button>
+    </div>
+  </dialog>
+  <p><a href="../unearthed/#season-gallery">Visit our rookie season gallery</a></p>
 </section>
 </main>
 <footer><p>Tidal Engineers 74703 • FIRST LEGO League</p></footer>
