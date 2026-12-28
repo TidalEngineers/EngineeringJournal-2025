@@ -134,6 +134,9 @@ body.detect #desk{grid-template-columns:1fr}
 #content b,#answer{color:#ffdf93}
 #heading:focus{outline:none}
 @media(max-width:550px){#learn{font-size:14px;padding:10px}#learn span{font-size:12px}dialog{padding:18px}}
+#labLesson{max-width:640px;margin:12px auto;padding:15px 18px;background:#143556;border:1px solid #4c958f;border-radius:16px}
+#labLesson b{color:#70efd7}
+#labLesson p{color:#e1edfa;font-size:15px;margin-top:5px}
 </style>
 <main>
 <header>
@@ -149,7 +152,7 @@ body.detect #desk{grid-template-columns:1fr}
 <div id="grid" hidden></div><svg hidden id="course" viewBox="0 0 760 408" tabindex="-1" aria-label="Rooftop obstacle course"></svg>
 </div>
 <div id="file" hidden></div></div><button id="learn">What is light pollution? <span>Try the night guide →</span></button><div id="rooms"></div>
-<div hidden id="lab"><p id="balance" role="status" style="text-align:center;margin-top:8px;color:#ffdc88"></p><div id="budget"></div><div id="meters"></div><button class="primary" id="labNext" hidden></button></div>
+<div hidden id="lab"><p id="balance" role="status" style="text-align:center;margin-top:8px;color:#ffdc88"></p><div id="labLesson" role="status" hidden><b>Why do stars disappear over a city?</b><p>Light that escapes into the sky scatters in the air. This kind of light pollution is called skyglow. It makes faint stars harder to see. You can help by aiming outdoor lights down, dimming them and switching them off when nobody needs them.</p></div><div id="budget"></div><div id="meters"></div><button class="primary" id="labNext" hidden></button></div>
 <div hidden id="track">
 <div class="controls"><button data-key="left" aria-label="Move left">←</button><button data-key="right" aria-label="Move right">→</button><button class="primary" data-key="jump">Jump ↑</button></div>
 <p id="instructions">Move with ← → or A D · Space to jump · Avoid pink spikes · Land on flags to save</p>
@@ -470,7 +473,7 @@ function solved(i,why){
  if(!bayPart)return nextBay(1)
  $('#file').innerHTML='<small>Patrol complete</small><h2>12 signals traced!</h2><button class="primary" id="newBay">Play again</button>'
  $('#newBay').onclick=()=>nextBay(0)
- show('Tidal Engineers · #74703','Night sky hero!','<p>All 12 signals traced. The turtles, birds and fireflies have a darker bay.</p>')
+ show('Tidal Engineers · #74703','Night sky hero!','<p>All 12 signals traced! You helped the bay’s wildlife find its way in the dark.</p><p><b>How can a window confuse a sea turtle?</b></p><p>Baby sea turtles look for the brighter horizon over the ocean. Light from a beach house can trick them into crawling inland. That’s light pollution. Closing curtains at night helps keep the beach dark.</p>')
  action('Play again',()=>nextBay(0))
  action('Lobby',()=>{dialog.close();enter(-1)},false)
  })
@@ -605,7 +608,10 @@ function updateLab(){
  })
  $('#pools').innerHTML=pools
  $('#stars').style.opacity=1-m.glare/90
- labWon ||= round===19&&win
+ const complete=round===19&&win
+ labWon ||= complete
+ $('#labLesson').hidden=!complete
+ $('#budget').hidden=complete
  $('#labNext').hidden=!win
  $('#labNext').textContent=round===19?'Play new puzzles ↻':round===9?'Start shift 2 →':'Next puzzle →'
  $('#balance').textContent=(win?(round===19?'★ All 20 solved! ':'✓ Balanced! '):'')+'Power '+m.watts+'/'+plan.watts+' · Spill '+m.glare+'/'+plan.glare
