@@ -554,7 +554,7 @@ function enter(room){
  const b=document.createElement('button')
  b.style.setProperty('--accent',[mint,gold,'#cdb1ff'][i])
  const result=[(bayPart*6+fixed.size)+'/12 solved',labWon?'Balanced ✓':'Simulation',runWon?'Finished ✓':roofs?'Resume '+(runPart*10+sector+1)+'/20':'Jump run'][i]
- b.innerHTML=`<div class="row">${icon([0,2,1][i],52)}</div><small>0${i+1} · ${result}</small><b>${name}</b><span>${['Trace 12 signals. Catch the lying sensor.','Crack 20 power and spill puzzles.','Survive 20 routes with spikes and timed gates.'][i]}</span><em>Join →</em>`
+ b.innerHTML=`<div class="row">${icon([0,2,1][i],52)}</div><small>0${i+1} · ${result}</small><b>${name}</b><span>${['Trace 12 signals. Catch the lying sensor.','Crack 20 power and spill puzzles.','Guide an engineer across 20 rooftop routes.'][i]}</span><em>Join →</em>`
  b.onclick=()=>enter(i)
  $('#rooms').append(b)
  })
@@ -732,6 +732,37 @@ function respawn(msg){
  grace=.09;jumpTime=0
  $('#status').textContent=msg
 }
+const engineerSprite=`<g id="runner" stroke-linejoin="round" stroke-linecap="round">
+<title>Engineer in a yellow hard hat and reflective vest</title>
+<g id="farArm"><path d="M7 -29L12 -21L16 -23" fill="none" stroke="#118a98" stroke-width="7"/><circle cx="17" cy="-23" r="4" fill="#ffbd47"/></g>
+<g id="farBoot"><path d="M4 -15L6 -5" stroke="#365476" stroke-width="8"/><path d="M2 -7H10L14 -4V0H2Z" fill="#904628"/><path d="M2 -1H14" stroke="#071933" stroke-width="2"/></g>
+<g id="nearBoot"><path d="M-4 -15L-6 -5" stroke="#497098" stroke-width="8"/><path d="M-10 -7H-2L2 -4V0H-10Z" fill="#c97139"/><path d="M-10 -1H2" stroke="#071933" stroke-width="2"/></g>
+<path d="M-10 -15V-27Q-10 -34 0 -34Q10 -34 10 -27V-15Z" fill="#ff702f"/>
+<path d="M-5 -32L2 -23L7 -32" fill="#096575"/>
+<path d="M-6 -31V-19M7 -31V-19M-9 -20H10" stroke="#fff694" stroke-width="3"/>
+<path d="M-10 -15H10" stroke="#40293b" stroke-width="4"/>
+<rect x="1" y="-18" width="6" height="5" rx="1" fill="#ffc445"/>
+<g id="nearArm"><path d="M-9 -28L-13 -21L-11 -16" fill="none" stroke="#35d7cf" stroke-width="7"/><circle cx="-11" cy="-16" r="4" fill="#ffc44c"/></g>
+<path d="M-14 -49Q-19 -31 -6 -32L7 -41V-49Z" fill="#392132"/>
+<path d="M-10 -50H13V-41Q13 -32 4 -32Q-8 -32 -10 -42Z" fill="#f2ab71"/>
+<path d="M-14 -49V-40L-7 -38L-5 -46L2 -49Z" fill="#452535"/>
+<circle cx="-9" cy="-39" r="3.5" fill="#ed9966"/>
+<path d="M0 -43V-41M9 -43V-41" stroke="#301c2d" stroke-width="2.6"/>
+<path d="M2 -37Q5 -34 8 -37" fill="none" stroke="#69332a" stroke-width="1.6"/>
+<path d="M-16 -47Q-15 -62 0 -62Q14 -62 16 -47Z" fill="#ffbe16" stroke="#bd6618"/>
+<path d="M-10 -51Q-9 -56 -6 -57" fill="none" stroke="#fff49b" stroke-width="3"/>
+<path d="M0 -61Q3 -57 3 -51" fill="none" stroke="#ffe56d" stroke-width="5"/>
+<rect x="-18" y="-50" width="39" height="4.5" rx="2" fill="#ffdc37"/>
+</g>`
+function poseEngineer(p){
+ const air=p.ground<0
+ const stride=pressed('right')!==pressed('left')?Math.sin(elapsed*19):0
+ const pose=(id,angle,x,y)=>$(id).setAttribute('transform',`rotate(${angle} ${x} ${y})`)
+ pose('#nearBoot',air?42:34*stride,-4,-15)
+ pose('#farBoot',air?-48:-34*stride,4,-15)
+ pose('#nearArm',air?-62:-48*stride,-9,-28)
+ pose('#farArm',air?46:48*stride,7,-29)
+}
 function startRun(part=0,stage=0){
  runPart=part;sector=stage
  if(!sector){elapsed=0;attempts=0}
@@ -752,7 +783,7 @@ function startRun(part=0,stage=0){
  if(kind==='gate')art+='<g>'+box(147,-350,18,350,'currentColor')+box(115,-99,82,38,ink,10)+box(115,-60,82,5,'currentColor')+'<text x="156" y="-73" font-size="20" text-anchor="middle" fill="currentColor">STOP</text></g>'
  return group(x,y,1,art)
  }).join('')+
-`<g id="runner">${box(-14,-8,12,8,mint,4)+box(3,-8,12,8,mint,4)+box(-14,-32,28,25,'#32b2a7',8)+path('M-8 -22L0 -29L8 -22L0 -15Z',gold)+box(-19,-51,38,25,'#eeffff',10)+box(-11,-46,28,15,ink,7)+dot(-2,-39,3,mint)+dot(10,-39,3,mint)+box(-16,-28,30,5,gold,2)+path('M-10 -26L-29 -30L-24 -20Z',gold)}</g></g>`
+engineerSprite+'</g>'
  setBackdrop(part)
  $('#stars').style.opacity=0
  drawRun()
@@ -778,6 +809,7 @@ function drawRun(){
  })
  const label=elapsed.toFixed(1)+'s · '+attempts+' falls · Roof '+(Math.max(0,roofs.findLastIndex(r=>p.x>=r.x))+1)+'/17'
  if($('#clock').textContent!==label)$('#clock').textContent=label
+ poseEngineer(p)
  $('#runner').setAttribute('transform',`translate(${p.x} ${p.y}) scale(${p.dir} 1)`)
  $('#world').setAttribute('transform','translate('+(-Math.max(0,Math.min(roofs[16].x-600,p.x-235)))+' 0)')
 }
