@@ -152,7 +152,7 @@ body.detect #desk{grid-template-columns:1fr}
 <div id="grid" hidden></div><svg hidden id="course" viewBox="0 0 760 408" tabindex="-1" aria-label="Rooftop obstacle course"></svg>
 </div>
 <div id="file" hidden></div></div><button id="learn">What is light pollution? <span>Try the night guide →</span></button><div id="rooms"></div>
-<div hidden id="lab"><p id="balance" role="status" style="text-align:center;margin-top:8px;color:#ffdc88"></p><div id="labLesson" role="status" hidden><b>Why do stars disappear over a city?</b><p>Light that escapes into the sky scatters in the air. This kind of light pollution is called skyglow. It makes faint stars harder to see. You can help by aiming outdoor lights down, dimming them and switching them off when nobody needs them.</p></div><div id="budget"></div><div id="meters"></div><button class="primary" id="labNext" hidden></button></div>
+<div hidden id="lab"><p id="balance" role="status" style="text-align:center;margin-top:8px;color:#ffdc88"></p><div id="labLesson" role="status" hidden></div><div id="budget"></div><div id="meters"></div><button class="primary" id="labNext" hidden></button></div>
 <div hidden id="track">
 <div class="controls"><button data-key="left" aria-label="Move left">←</button><button data-key="right" aria-label="Move right">→</button><button class="primary" data-key="jump">Jump ↑</button></div>
 <p id="instructions">Move with ← → or A D · Space to jump · Avoid pink spikes · Land on flags to save</p>
@@ -460,6 +460,49 @@ dialog.close()
 solved(i,answers[0][1])
 },false))
 }
+const discoveries={
+ bay:[
+  ['Why do fireflies flash?', 'Many fireflies use flashes to find a mate. A bright garden lamp can make those tiny signals hard to see. Give them a dark patch of grass by switching off decorative lights.'],
+  ['Can a building pull birds off course?', 'Some birds migrate at night. Bright towers can draw them into circles, using up energy they need for the journey. Turning off empty office lights helps them fly past.'],
+  ['What does a turtle see from the sand?', 'A lamp hidden behind a rail may still shine through the gap underneath. A hatchling sees the beach from just above the sand. A low shield can block light from reaching the nest.'],
+  ['Do all bats like streetlights?', 'Some bats hunt insects near lamps. Others avoid bright places and may lose a route to their feeding grounds. Keeping a strip of trees dark can leave them a way through.'],
+  ['Can lights form an invisible fence?', 'A fence made of glowing bulbs can divide two dark gardens. Leave a gap in the lights so animals that avoid brightness have a dark route between them.'],
+  ['Where did the insects go?', 'A porch lamp can draw flying insects away from the plants around it. Turning off the lamp when nobody needs it lets the garden stay dark.'],
+  ['Does counting flashes tell us how many fireflies live here?', 'You might spot more flashes after a lamp goes off simply because they’re easier to see. For a fair comparison, count from the same spot for the same length of time.'],
+  ['Why can a closed shop still disturb wildlife?', 'A bright sign can keep lighting the shore long after the last customer leaves. A timer can turn the sign off at closing and give the beach a darker night.'],
+  ['Can indoor lights reach a nest?', 'Light can travel through a window and across the sand. A hatchling may crawl toward that bright patch instead of the ocean. Drawing thick curtains keeps the light indoors.'],
+  ['Why does a sky beam matter to birds?', 'A beam above a festival can attract birds flying through the night. A small light aimed at a street sign helps visitors find the event without shining into the flight path.'],
+  ['What if a park lamp turns on for every breeze?', 'Moving branches can trigger a motion sensor again and again. Aiming it at the walkway gives people light when they pass and fireflies more darkness between visits.'],
+  ['Who needs the light on a pier?', 'Walkers need to see the boards. A lamp that also lights the beach can confuse hatchlings. A hood over the bulb can keep its beam on the pier.']
+ ],
+ lab:[
+  ['Can a brighter lamp make it harder to see?', 'A bare bulb can make you squint and hide details in the shadows. That’s glare. Shielding the bulb can make the edges of a step easier to spot.'],
+  ['Can light cross a property line?', 'When a porch lamp shines into a neighbor’s bedroom, that’s light trespass. Aiming the lamp down at the porch keeps the light where it belongs.'],
+  ['Why can the sky glow miles from town?', 'Light travels upward and scatters in the air. That glow can wash out faint stars far beyond the last streetlight. Many small changes across a town can add up.'],
+  ['Can light bounce back into the sky?', 'Even a downward beam can bounce off pale pavement. Try the lowest brightness that still lets people see the path. Less light hits the ground and less bounces back.'],
+  ['What does a lamp hood actually do?', 'A solid hood blocks light from escaping sideways and upward. Imagine tracing a line from the bulb to a bedroom window. Where would you put the hood to block that line?'],
+  ['Can an efficient bulb still cause light pollution?', 'A bulb can use very little electricity and still shine straight into a bedroom. Saving power is one goal. Keeping light on its target is another.'],
+  ['Why choose a warm-colored light?', 'Blue-rich light scatters readily in the air. A warm amber lamp can help reduce skyglow. It still needs a shield and only enough brightness for the job.'],
+  ['What happens when two beams overlap?', 'Two lamps can light the same patch of sidewalk. Try dimming one, then check the path between them. You may be able to use less power and still see every step.'],
+  ['When is a timer better than a switch?', 'A sign might need light every evening until a shop closes. A timer remembers to switch it off, even on nights when everyone forgets.'],
+  ['When is a motion sensor better than a timer?', 'Visitors can arrive at a gate at unpredictable times. A motion sensor can light their way briefly instead of keeping the gate bright all night.'],
+  ['How would you test a new shield?', 'Compare the same lamp from the same spot before and after adding the shield. Keep its brightness the same. Check whether the path stays lit while the nearby grass gets darker.'],
+  ['Does every light need to be outdoors?', 'A reading lamp beside a window can light the yard too. Point it at the page and close the curtains. You can still read while keeping stray light out of the night.']
+ ]
+}
+// Draw without replacement. Keep the last card out of the first draw after a reshuffle.
+function drawLesson(room){
+ const cards=discoveries[room],key='lessons-'+room
+ const {last,remaining}=previous(key)
+ const deck=remaining?.length?remaining:shuffle(cards.map((_,i)=>i))
+ if(deck[deck.length-1]===last)deck.unshift(deck.pop())
+ const index=deck.pop()
+ remember(key,{last:index,remaining:deck})
+ const [title,text]=cards[index]
+ return '<b>'+title+'</b><p>'+text+'</p>'
+}
+let currentLabLesson=''
+
 function solved(i,why){
  fixed.add(i)
  if(!misses&&!signal.retry)streak++
@@ -473,7 +516,7 @@ function solved(i,why){
  if(!bayPart)return nextBay(1)
  $('#file').innerHTML='<small>Patrol complete</small><h2>12 signals traced!</h2><button class="primary" id="newBay">Play again</button>'
  $('#newBay').onclick=()=>nextBay(0)
- show('Tidal Engineers · #74703','Night sky hero!','<p>All 12 signals traced! You helped the bay’s wildlife find its way in the dark.</p><p><b>How can a window confuse a sea turtle?</b></p><p>Baby sea turtles look for the brighter horizon over the ocean. Light from a beach house can trick them into crawling inland. That’s light pollution. Closing curtains at night helps keep the beach dark.</p>')
+ show('Tidal Engineers · #74703','Night sky hero!','<p>All 12 signals traced! You helped the bay’s wildlife find its way in the dark.</p>' + drawLesson('bay'))
  action('Play again',()=>nextBay(0))
  action('Lobby',()=>{dialog.close();enter(-1)},false)
  })
@@ -550,6 +593,7 @@ function measure(power,shields,hard){
  return {light,spill,watts:sum(power),glare:sum(spill)}
 }
 function newPlans(){
+ currentLabLesson=''
  const seen=new Set(previous('dispatch'))
  plans=[]
  for(let r=0;r<20;r++){
@@ -610,6 +654,10 @@ function updateLab(){
  $('#stars').style.opacity=1-m.glare/90
  const complete=round===19&&win
  labWon ||= complete
+ if(complete){
+ currentLabLesson ||= drawLesson('lab')
+ $('#labLesson').innerHTML=currentLabLesson
+ }
  $('#labLesson').hidden=!complete
  $('#budget').hidden=complete
  $('#labNext').hidden=!win
