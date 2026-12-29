@@ -8,7 +8,7 @@ const groups = [
   ['Innovation', 'innovation-project', 'problem', 'research', 'existing-solutions',
     'initial-idea', 'expert-feedback', 'our-solution', 'iteration', 'feedback-round-2', 'impact']
 ];
-const topics = ['community-outreach', 'mentors-support', 'core-values', 'season-gallery'];
+const topics = ['mentors-support', 'core-values', 'season-gallery'];
 const labels = {
   design: 'Robot Design', 'mission-sorting': 'Mission Analysis', 'cad-design': 'CAD Design', 'motor-setups': 'Different Motors',
   'testing-accuracy': 'Testing for Accuracy', attachments: 'Attachments',
@@ -30,6 +30,8 @@ bar.innerHTML = menu(bio ? 'Bioglow 2026/27' : 'Unearthed 2025/26',
   '<button type="button" aria-expanded="false" aria-controls="topics">Menu ☰</button>' +
   '<div id="topics"><a href="#season-' + (bio ? '2026' : '2025') + '">Journal</a>' +
   groups.map(([name, ...ids]) => menu(name, ids.filter(id => document.getElementById(id)).map(link).join(''))).join('') +
+  menu('Community Outreach', link('community-outreach') +
+    '<a href="../game/">Play Midnight Rescue</a>') +
   topics.map(link).join('') + '</div>';
 
 const toggle = bar.querySelector('button');
