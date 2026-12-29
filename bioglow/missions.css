@@ -176,3 +176,17 @@
 .practice-clips figcaption { padding:1rem; font-size:.94rem; line-height:1.55; }
 .practice-clips p { margin:.6rem 0; }
 @media(max-width:720px) { .practice-clips { grid-template-columns:1fr; } }
+
+.practice-clips .portrait-run {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:min(42%, 300px) 1fr;
+  grid-template-rows:1fr 1fr;
+}
+.practice-clips .portrait-run video { grid-area:1/1/3/2; aspect-ratio:9/16; }
+#mission-runs .portrait-run h4 { align-self:end; padding-bottom:0; }
+@media(max-width:600px) {
+  .practice-clips .portrait-run { display:block; }
+  #mission-runs .portrait-run h4 { padding-bottom:1rem; }
+  .practice-clips .portrait-run video { max-width:330px; margin:auto; }
+}
