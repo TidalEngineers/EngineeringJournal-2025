@@ -18,7 +18,8 @@
       ['run2', 'Run 2 · Tree and leaf pickup', 'gold'],
       ['run3', 'Run 3 · Cross the field', 'green'],
       ['run4', 'Run 4 · Opposite home', 'purple'],
-      ['run5', 'Run 5 · Optional docks', 'sky']
+      ['run5', 'Run 5 · Upper forest', 'orange'],
+      ['run6', 'Run 6 · Seed station', 'sky']
     ],
     points: [
       ['20', '20 points', 'blue', [5,10,11]],
@@ -61,9 +62,9 @@
       }
       grid.append(card);
     }
-    const hint = selectedRun ? 'Choose “By Run” to see all five runs.' :
+    const hint = selectedRun ? 'Choose “By Run” to see all six runs.' :
       view === 'points' ? 'Maximums include bonuses. M07 depends on the other team.' :
-      view === 'runs' ? 'M04 and M10 appear twice but score once.' :
+      view === 'runs' ? 'We visit M04 twice. It scores once.' :
       'Some missions use more than one action.';
     board.querySelector('.board-hint').textContent = 'Select a mission for scoring and practice notes. ' + hint;
   }

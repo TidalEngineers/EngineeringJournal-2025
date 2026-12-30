@@ -4,13 +4,13 @@ const bio = document.body.dataset.season === 'bioglow';
 const other = bio ? 'unearthed' : 'bioglow';
 const groups = [
   ['Robot Design', 'design', 'mission-sorting', ...(bio ? ['strategy'] : []), 'cad-design', 'motor-setups', 'testing-accuracy',
-    'attachments', ...(bio ? [] : ['strategy']), 'workflow', 'mission-runs', 'mechanical', 'pid'],
+    'attachments', ...(bio ? [] : ['strategy']), 'workflow', 'mission-runs', ...(bio ? ['reliability'] : []), 'mechanical', 'pid'],
   ['Innovation', 'innovation-project', 'problem', 'research', 'existing-solutions',
     'initial-idea', 'expert-feedback', 'our-solution', 'iteration', 'feedback-round-2', 'impact']
 ];
 const topics = ['mentors-support', 'core-values', 'season-gallery'];
 const labels = {
-  design: 'Robot Design', 'mission-sorting': 'Mission Analysis', 'cad-design': 'CAD Design', 'motor-setups': 'Different Motors',
+  design: 'Robot Design', 'mission-sorting': 'Mission Analysis', 'cad-design': bio ? 'Robot frame' : 'CAD Design', 'motor-setups': bio ? 'Motors & sensors' : 'Different Motors', reliability: 'Run Reliability',
   'testing-accuracy': 'Testing for Accuracy', attachments: 'Attachments',
   strategy: 'Mission Strategy', workflow: 'Workflow', 'mission-runs': 'Mission Runs',
   mechanical: 'Mechanical & Programming', pid: 'Programming & PID',
@@ -74,7 +74,7 @@ function updateSection() {
     const rect = anchor.getBoundingClientRect();
     if (rect.top >= 60 && rect.top < window.innerHeight) active = anchor.id;
   }
-  const same = ['problem', 'existing-solutions', 'our-solution', 'impact'].includes(active) ? 'innovation-project' : active;
+  const same = active === 'reliability' ? 'mission-runs' : ['problem', 'existing-solutions', 'our-solution', 'impact'].includes(active) ? 'innovation-project' : active;
   switcher.hash = same;
   for (const a of bar.querySelectorAll('#topics a')) {
     if (a.hash === '#' + (active || (bio ? 'season-2026' : 'season-2025'))) a.setAttribute('aria-current', 'location');

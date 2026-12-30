@@ -65,10 +65,19 @@
 
 <section id="design">
   <h2>Robot Design</h2>
+  <div class="project-story design-start">
+    <div>
+      <h3>What should we keep from last year?</h3>
+      <p>We liked how quickly we could drop an attachment onto our robot. We didn’t like watching the wheels wobble or seeing the robot drift away from a mission. How could we keep the quick swaps and make the robot drive straighter?</p>
+      <p>We compared last year’s robot with two new designs. We picked <strong>Robot B</strong>, then tried four wheel combinations. Even a small turn matters when a long arm has to reach under one particular leaf.</p>
+      <p><a href="#testing-accuracy">Compare our tests</a> · <a href="#attachments">Explore our attachment designs</a> · <a href="#reliability">Check 20 practice matches</a></p>
+    </div>
+    <figure><a href="robot-design/chassis.jpg"><img src="robot-design/chassis.jpg" width="1150" height="994" alt="Top view of Robot B with a central hub and matching wheel supports on each side."></a><figcaption>Robot B from above. Can you spot the supports on both sides of each drive wheel?</figcaption></figure>
+  </div>
   <div id="mission-sorting" class="mission-analysis-section project-story">
     <div class="mission-analysis-kicker">Strategy board</div>
     <h3>Mission Analysis</h3>
-    <p>15 missions · 150 seconds · 5 planned runs</p>
+    <p>15 missions · 150 seconds · 6 planned runs</p>
     <div id="mission-list" class="run-tabs" role="group" aria-label="Group missions" hidden>
       <button class="run-tab" data-view="actions">By Action Type</button>
       <button class="run-tab" data-view="runs">By Run</button>
@@ -100,7 +109,7 @@
       </details>
       <details data-actions="lift carry protect run1 run2">
         <summary><span>M04</span><strong>Lucky Leaves</strong><span>10 + 20 pts</span></summary>
-        <p>Free one leaf from the nest for 10. For 20 more, free the other leaf and leave the katydid in its starting position. If it leaves the habitat completely at any time, we lose the bonus. If it finishes completely outside, we lose all M04 points.</p>
+        <p>Free one leaf from the nest for 10. For 20 more, free the other leaf and leave the katydid in its starting position. If it leaves the habitat completely at any time, we lose the bonus. If even part of it finishes outside the habitat, we lose all M04 points.</p>
         <p><strong>Try it</strong> · The hiding place changes. Can we test the same tool with the leaves shuffled?</p>
       </details>
       <details data-actions="lift run1">
@@ -108,12 +117,12 @@
         <p>A partially extended root earns 10. Full extension earns 20. Only one score counts.</p>
         <p><strong>Try it</strong> · How far does the root move on each of our two lifts?</p>
       </details>
-      <details data-actions="push carry run4">
+      <details data-actions="push carry run5">
         <summary><span>M06</span><strong>Leafcutter Frenzy</strong><span>10 pts per fragment</span></summary>
         <p>The ant has to touch the nest. Each leaf fragment inside then counts.</p>
         <p><strong>Try it</strong> · How gently can we stop so the fragments stay inside?</p>
       </details>
-      <details data-actions="push run4">
+      <details data-actions="push run5">
         <summary><span>M07</span><strong>Humongous Fungus</strong><span>20 + up to 20 pts</span></summary>
         <p>Extend the mycelium fully for 20. Each full mycelium paired with a fully extended root across the table adds 10 to both teams. Up to two connections count in a shared match.</p>
         <p><strong>Try it</strong> · Can our M05 root and M07 fungus both reach full extension?</p>
@@ -128,7 +137,7 @@
         <p>Check three separate results. Is the platform up, the camera deployed and the seed clear of the tree? Each is worth 10.</p>
         <p><strong>Try it</strong> · Which of the three changes when we adjust the last 98 mm of our drive?</p>
       </details>
-      <details data-actions="protect run2 run3">
+      <details data-actions="protect run2">
         <summary><span>M10</span><strong>Fragile Microhabitats</strong><span>10 + 10 pts</span></summary>
         <p>The spider and snail homes are worth 10 each if still in their starting spots.</p>
         <p><strong>Try it</strong> · When we turn, does the far corner of our attachment swing into either home?</p>
@@ -148,12 +157,12 @@
         <p>Deliver our own species model onto the platform and raise the young trees.</p>
         <p><strong>Try it</strong> · Can we release our build without dragging it back with us?</p>
       </details>
-      <details data-actions="carry run5">
+      <details data-actions="carry run6">
         <summary><span>M14</span><strong>Seeds of Renewal</strong><span>5 + 5 pts per seed</span></summary>
         <p>Each seed inside the station earns 5, plus another 5 if it also touches the mat.</p>
         <p><strong>Try it</strong> · Could our container spread the seeds out so they don’t stack?</p>
       </details>
-      <details data-actions="push lift run5">
+      <details data-actions="push lift run3">
         <summary><span>M15</span><strong>Biocentric Architecture</strong><span>30 + 10 pts</span></summary>
         <p>Raising the canopy, sliding the skylight fully in and opening the hatch down to the mat each earn 10. One matching dock action earns another 10. Mine rewards the canopy, city the skylight and farm the hatch.</p>
         <p><strong>Try it</strong> · Which dock gives our most reliable movement the bonus?</p>
@@ -162,7 +171,7 @@
     <script defer src="mission-board.js"></script>
     <details class="board-notes">
       <summary>Practice routes, dock choices and scoring rules</summary>
-    <p>These are two routes from our practice code. Our proposed match order swaps the first two program numbers and adds a second visit to the leaves. The points below describe what’s available on the field. We still need practice results to see how often we can earn them.</p>
+    <p>These are two routes from our practice code. Our match order swaps the first two program numbers and adds a second visit to the leaves. The points below describe what’s available on the field. See <a href="#reliability">how often we completed each run</a>.</p>
     <div class="run-examples">
       <div>
         <h5>M03–05 · Two arms, three jobs</h5>
@@ -185,18 +194,19 @@
   <div id="strategy" class="project-story">
     <h3>Mission Strategy</h3>
     <p><strong>Why would we visit the same leaves twice?</strong> We don’t know where the katydid is hiding at the start of the match. So we’re planning to take a peek on our first trip and use what we see to choose the leaf we’ll pick up on our second.</p>
-    <p>Our plan has four main runs and one extra if the clock allows. We grouped nearby missions so we can spend less time driving back and forth. On Run 3 we cross the field so we can start Run 4 from the other home.</p>
+    <p>We split the field into six runs. The last one depends on how much time we have left. We grouped nearby missions so we can spend less time driving back and forth. On Run 3 we cross the field so we can start Run 4 from the other home.</p>
     <figure class="field-plan" id="run-map">
       <figcaption>Choose a run on the map to jump to our plan.</figcaption>
       <div class="field-window">
-        <img src="mission-strategy.png" width="1671" height="941" alt="Bioglow field with Run 1 on the left, Run 2 at the tree, Run 3 across the middle, Run 4 on the right and optional Run 5 for the three interchangeable models.">
+        <img src="robot-design/six-runs.jpg" width="2033" height="773" alt="Runs 1 and 2 cover the left forest, Run 3 crosses the field, Runs 4 and 5 cover the right forest and Run 6 ends at the seed station.">
         <a href="#trip-1" aria-label="Run 1, peek under the leaves"></a>
         <a href="#trip-2" aria-label="Run 2, tree and leaf pickup"></a>
         <a href="#trip-3" aria-label="Run 3, cross the field"></a>
         <a href="#trip-4" aria-label="Run 4, opposite home"></a>
-        <a href="#trip-5" aria-label="Run 5, optional interchangeable missions"></a>
+        <a href="#trip-5" aria-label="Run 5, upper forest"></a>
+        <a href="#trip-6" aria-label="Run 6, seed station"></a>
       </div>
-      <a href="mission-strategy.png">Open the full strategy graphic and run summary</a>
+      <a href="robot-design/six-runs.jpg">Open the full strategy graphic and run summary</a>
     </figure>
     <p>The colors show groups of missions. The robot’s exact path depends on how much room the attachments need to turn. Select the mission numbers below each run to check the scoring in <a href="#mission-sorting">Mission Analysis</a>.</p>
     <ol class="match-plan">
@@ -207,31 +217,35 @@
       </li>
       <li id="trip-2">
         <h4>Run 2 · Put the back of the robot to work</h4>
-        <p>We’ll free the vine and raise the research platform at the tree. We also want to use the <strong>rear attachment</strong> to pick up the leaf we chose on Run 1. Can we line it up with the leaf while keeping both ends of the robot clear of the spider and snail homes?</p>
+        <p>We free the vine and raise the research platform at the tree. We also want to use the <strong>rear attachment</strong> to pick up the leaf we chose on Run 1. Can we line it up with the leaf while keeping both ends of the robot clear of the spider and snail homes?</p>
         <a href="#mission-list" data-run="run2">M08 · M09 · M10 · M04 (pickup)</a> <a href="#video-2">Watch Run 2 ▶</a>
       </li>
       <li id="trip-3">
         <h4>Run 3 · Cross to the other side</h4>
-        <p>We’ll launch the drone and release the seeds. Then the robot needs to reach the opposite home so we can launch Run 4 from there. We’ll watch the fragile habitats again on the crossing. M10 appears on two routes, but those homes only score once.</p>
-        <a href="#mission-list" data-run="run3">M01 · M02 · M10</a> <a href="#video-3">Watch Run 3 ▶</a>
+        <p>We launch the drone and release the seeds. The building sits on the farm dock, right along our crossing. Opening its compost hatch here earns the dock bonus. We finish in the opposite home so we can start Run 4 there.</p>
+        <a href="#mission-list" data-run="run3">M01 · M02 · M15</a> <a href="#video-3">Watch Run 3 ▶</a>
       </li>
       <li id="trip-4">
-        <h4>Run 4 · Four jobs from the far side</h4>
-        <p>We’ll guide the ant to its nest, extend the fungus, lower the root cover and support the old tree. We want to test whether we can move gently enough to keep the leaf fragments in the nest and still have time for the tree.</p>
-        <a href="#mission-list" data-run="run4">M06 · M07 · M11 · M12</a> <a href="#video-4">Watch Run 4 ▶</a>
+        <h4>Run 4 · Open the window and support the tree</h4>
+        <p>From the blue side, we lower the root cover and raise the cane against the old tree. The tricky part is getting the tie around the post and pulling away cleanly.</p>
+        <a href="#mission-list" data-run="run4">M11 · M12</a> <a href="#video-4">Watch Run 4 ▶</a>
       </li>
       <li id="trip-5">
-        <h4>Run 5 · Interchangeable models, if time allows</h4>
-        <p>Before the match we’ll choose which docks get the species platform, seed station and building. If there’s time after Run 4, we can try the interchangeable missions. We still need to decide which to try first.</p>
-        <a href="#mission-list" data-run="run5">M13 · M14 · M15</a> <a href="#video-5">Watch Run 5 ▶</a>
+        <h4>Run 5 · Three stops in the upper forest</h4>
+        <p>We guide the ant home without scattering the leaves, extend the fungus and deliver our keystone species to the mine dock. If the other team’s root reaches all the way out too, we both earn a bonus.</p>
+        <a href="#mission-list" data-run="run5">M06 · M07 · M13</a> <a href="#video-5">Watch Run 5 ▶</a>
+      </li>
+      <li id="trip-6">
+        <h4>Run 6 · Plant the seeds if there’s time</h4>
+        <p>We take the seeds we collected to the city dock. Each seed inside the station earns five points. We can double that if we spread the seeds out so each one touches the mat.</p>
+        <a href="#mission-list" data-run="run6">M14</a> <a href="#video-6">Watch Run 6 ▶</a>
       </li>
     </ol>
-    <p><a href="#attachments">See our attachment collage</a> · We’re still exploring which tools to use.</p>
-    <h4>Can we fit in Run 5?</h4>
-    <p>During practice, we’ll start a stopwatch at the beginning of the match and keep it running through every attachment change. We’ll check it when Run 4 ends. How much of our 150 seconds is left?</p>
+    <h4 id="run-budget">Can we fit in Run 6?</h4>
+    <p>We ran out of time in nine of our 20 practice matches. Start the clock at the first launch and keep it running through every attachment change. After the fifth trip, how much of our 150 seconds is left?</p>
     <form class="run-clock" autocomplete="off">
-      <label>Elapsed through Run 4 (seconds)<input name="elapsed" type="number" inputmode="decimal" min="0" max="150" step="any"></label>
-      <label>Run 5 with setup (seconds)<input name="extra" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>Elapsed through Run 5 (seconds)<input name="elapsed" type="number" inputmode="decimal" min="0" max="150" step="any"></label>
+      <label>Run 6 with setup (seconds)<input name="extra" type="number" inputmode="decimal" min="0" step="any"></label>
       <output aria-live="polite">Enter practice times to check the plan. Times aren’t saved.</output>
     </form>
     <script>
@@ -246,18 +260,37 @@
         const seconds = value => Number(Math.abs(value).toFixed(2)) + ' s';
         if (!elapsed.validity.valid || elapsed.valueAsNumber === 0) timeResult.textContent = 'Enter an elapsed time above 0 and up to 150 seconds.';
         else if (!elapsed.value) timeResult.textContent = emptyMessage;
-        else if (!extra.validity.valid || extra.valueAsNumber === 0) timeResult.textContent = 'Enter a positive time for Run 5, including setup.';
-        else if (!extra.value) timeResult.textContent = seconds(left) + ' left after Run 4.';
+        else if (!extra.validity.valid || extra.valueAsNumber === 0) timeResult.textContent = 'Enter a positive time for Run 6, including setup.';
+        else if (!extra.value) timeResult.textContent = seconds(left) + ' left after Run 5.';
         else if (Math.abs(margin) < 0.005) timeResult.textContent = 'Exactly 150 seconds. No time to spare!';
-        else timeResult.textContent = seconds(left) + ' left after Run 4. ' + (margin > 0
-          ? 'Run 5 fits with ' + seconds(margin) + ' to spare.'
-          : 'Run 5 would go over by ' + seconds(margin) + '.');
+        else timeResult.textContent = seconds(left) + ' left after Run 5. ' + (margin > 0
+          ? 'Run 6 fits with ' + seconds(margin) + ' to spare.'
+          : 'Run 6 would go over by ' + seconds(margin) + '.');
       });
     </script>
   </div>
   <div id="testing-accuracy" class="project-story">
     <h3>Testing for Accuracy</h3>
-    <p class="lab-date">Robot comparison · November 11, 2026</p>
+    <h4>Why we chose Robot B</h4>
+    <p>In our final comparison, Robot B’s average stopping error fell from last year’s 3.3 mm to 1.3 mm, a <strong>61% drop</strong>. That’s what the motor encoders measured. With gyro steering on, Robot B finished just 0.2° off course, half of Robot A’s 0.4°.</p>
+    <details><summary>Why are there two sets of wheel-speed numbers?</summary>
+      <p>Our final comparison lists a 2.8% gap for last year’s robot, 0.8% for A and 0.4% for B. That gives B an 86% smaller gap than last year. Our earlier test log below labels the builds differently and records different gaps. We kept those readings together so we can check them against the original report.</p>
+    </details>
+    <h4>Which wheels helped us stay straight?</h4>
+    <p>We drove eight times with each pair of front and back wheels. Imagine turning 2° left on one try and 2° right on the next. The average is zero, even though neither trip was straight! So we counted how far we turned each time, whichever way we went.</p>
+    <figure class="robot-lab wheel-test">
+      <figcaption>Average heading error across 32 drives</figcaption>
+      <dl class="wheel-gaps">
+        <div><dt>Setup A</dt><dd><meter min="0" max="2" value=".935" aria-label="Setup A error in degrees"></meter>0.935°</dd></div>
+        <div><dt>Setup B</dt><dd><meter min="0" max="2" value="1.32" aria-label="Setup B error in degrees"></meter>1.320°</dd></div>
+        <div><dt>Setup C</dt><dd><meter min="0" max="2" value="1.675" aria-label="Setup C error in degrees"></meter>1.675°</dd></div>
+        <div><dt>Setup D</dt><dd><meter min="0" max="2" value=".57" aria-label="Setup D error in degrees"></meter>0.570°</dd></div>
+      </dl>
+      <p><strong>Setup D won.</strong> Its average error was 39% smaller than A’s, the next closest. D used the front wheel from C and the back wheel from A.</p>
+      <small>Wheel tests · November 13, 2026 · Shorter bars mean straighter drives.</small>
+      <a href="robot-design/wheel-tests.jpg">See the wheel photos and all 32 readings ↗</a>
+    </figure>
+    <h4>Our earlier robot comparison · November 11, 2026</h4>
     <p><strong>If we tell our robot to drive 900 mm, how do we know it actually went 900 mm?</strong> When we go back for a leaf on <a href="#strategy">Run 2</a>, we want the end of our attachment to line up with the leaf we picked out. A few millimeters can matter.</p>
     <p>We compared last year’s robot, our summer camp build and our redesign. The hubs saved 19 results. We used the order of the tests and the battery readings to match the results to the robots.</p>
     <figure class="robot-lab">
@@ -324,14 +357,34 @@
     <p><strong>Save the ruler readings.</strong> None of the seven results that needed them included those measurements. Next time we’ll label each robot in the code, measure the stop and the sideways drift, and save each result before the next run. We also want to try a longer 1,000 mm drive to see how much the gyro helps.</p>
     <p><a href="robot-comparison-2026-11-11.pdf">Open the full robot comparison report (PDF, 7 pages)</a> for the individual trials, battery readings, gyro calibration and graphs.</p>
   </div>
-  <p>Questions for our build sessions</p>
-  <div class="questions">
-    <article id="cad-design"><h3>CAD Design</h3><p>Which parts of our robot should we model before we start building?</p></article>
-    <article id="motor-setups"><h3>Different Motors</h3><p>How does moving the motors change our balance and leave room for attachments? <a href="#testing-accuracy">Compare our three robots.</a></p></article>
+  <div class="project-story">
+    <div id="cad-design">
+      <h3>Designing a smaller frame</h3>
+      <p>Last year’s box protected the hub and gave us flat sides for lining up. But it carried too much weight at the back. On Robot B we moved the weight toward the middle, kept it low and made the two sides match. We supported each drive wheel on both sides so its axle had less room to bend.</p>
+      <p><a href="robot-design/chassis.jpg">Inspect the chassis drawing</a> · Look for the square outer edges we use to line up for a launch.</p>
+    </div>
+    <div id="motor-setups">
+      <h3>How does the robot know where it is?</h3>
+      <p>The motor encoders count wheel turns. The gyro in the hub tells us if the robot is turning when it should be going straight. But a spinning wheel can slip. That’s where a line on the mat helps.</p>
+      <p>One color sensor looks down for lines and colors on the mat. The other identifies the attachment by its color. Our routes didn’t need a distance sensor, so we left it off.</p>
+    </div>
   </div>
   <div id="attachments" class="project-story">
-    <h3>Attachment prototypes</h3>
-    <p>From a wide paddle to three narrow prongs, we’re trying different ways to reach the mission models. These are our draft builds.</p>
+    <h3>What we learned from 17 attachments</h3>
+    <p>Our old plates were easy to drop onto the robot, but they took up space. With an open frame we can fit a moving grabber next to a guide that works without a motor. We still mount it from above without pins. Now we have to line it up more carefully.</p>
+    <figure class="prototype-collage"><a href="robot-design/frames.jpg"><img loading="lazy" src="robot-design/frames.jpg" width="1774" height="887" alt="Last year’s broad mounting plates beside this year’s smaller open attachment frame.">Compare the mounts ↗</a></figure>
+    <h4>Why did we rebuild the same tool?</h4>
+    <p>On Run 3 we started with one motor. We tried two powered parts and a passive one, then changed the grabber to control when it let go. On Run 5 we found a way for one motor to move two parts. That left room for a second motor and guides that move when they touch a model.</p>
+    <figure class="prototype-collage"><a href="robot-design/iterations.jpg"><img loading="lazy" src="robot-design/iterations.jpg" width="1774" height="887" alt="Four versions of the Run 3 grabber and three versions of the Run 5 mechanism, in building order.">Follow the changes from left to right ↗</a></figure>
+    <h4>Four engineers, four ideas</h4>
+    <ul class="project-plan">
+      <li><strong>Philipp</strong> built a linear actuator to lift the basket. It turns a spinning motion into a straight push. He adjusted acceleration to keep the robot steady as it sped up.</li>
+      <li><strong>Oliver</strong> made a tool to peek under the leaves and an adjustable fork to pick the right ones. He programmed short back-and-forth moves to shake the tree.</li>
+      <li><strong>Finn</strong> let gravity slide a weight down to activate a mission. He also timed two mechanisms to move together.</li>
+      <li><strong>Domenico</strong> paired a grabber with a hinge that pushes one way and folds on the way back. That way the robot can leave without undoing its work.</li>
+    </ul>
+    <h4>From our workbench</h4>
+    <p>Can you spot a tool that works just by touching the model?</p>
     <figure class="prototype-collage">
       <a href="attachments/draft-collage.svg">
         <img src="attachments/draft-collage.svg" width="2543" height="1548" loading="lazy" alt="Ten workbench photos of our LEGO attachment prototypes, including a black paddle, yellow prongs, long arms, angled guides and exposed gears.">
@@ -385,7 +438,7 @@
       <figure id="video-3">
         <h4>Run 3 · Crossing the field</h4>
         <video controls playsinline preload="none" poster="runs/run-3.jpg" aria-label="Run 3 practice, crossing the field" src="runs/run-3.mp4"></video>
-        <figcaption><a href="#trip-3">M01 · M02 · M10</a> · 33 seconds
+        <figcaption><a href="#trip-3">Run 3 strategy</a> · 33 seconds
           <p>Watch the yellow tips as we approach the drone. How much space do they need when the robot turns?</p>
           <a href="runs/run-3.mp4">Open Run 3 video</a>
         </figcaption>
@@ -393,7 +446,7 @@
       <figure id="video-4">
         <h4>Run 4 · From the far side</h4>
         <video controls playsinline preload="none" poster="runs/run-4.jpg" aria-label="Run 4 practice, launching from the opposite home" src="runs/run-4.mp4"></video>
-        <figcaption><a href="#trip-4">M06 · M07 · M11 · M12</a> · 21 seconds
+        <figcaption><a href="#trip-4">Run 4 strategy</a> · 21 seconds
           <p>Look at how far the attachment sticks out in front. Watch where its tip goes as we leave the blue launch area.</p>
           <a href="runs/run-4.mp4">Open Run 4 video</a>
         </figcaption>
@@ -409,13 +462,30 @@
       <figure id="video-6" class="portrait-run">
         <h4>Run 6 · Along the wall</h4>
         <video controls playsinline preload="none" poster="runs/run-6.jpg" aria-label="Run 6 practice, approaching the model along the field wall" src="runs/run-6.mp4"></video>
-        <figcaption>10 seconds
+        <figcaption><a href="#trip-6">Run 6 strategy</a> · 10 seconds
           <p>Watch the two arms at the front of our robot. How do they line up with the model as we drive along the wall?</p>
           <a href="runs/run-6.mp4">Open Run 6 video</a>
         </figcaption>
       </figure>
     </div>
     <p class="mission-source">The times above are video lengths. Our <a href="#strategy">match plan</a> also needs time for setup and attachment changes.</p>
+  </div>
+  <div id="reliability" class="project-story">
+    <h3>Which run should we practice next?</h3>
+    <p>Our best score was <strong>470</strong>. Our lowest was <strong>285</strong>. Across 20 practice matches we averaged <strong>383.5 points</strong> and reached our target just once. To find out why, we counted how often we got the full result on each trip.</p>
+    <figure class="robot-lab reliability-chart">
+      <figcaption>Full results in 20 matches</figcaption>
+      <p>Choose a run to see what happened on the other tries.</p>
+      <div class="run-results">
+        <details><summary><span>Run 1</span><span class="rate"><span style="width:90%"></span></span><span>18/20 · 90%</span></summary><p>We got part of the result twice. <a href="#trip-1">See Run 1</a></p></details>
+        <details open><summary><span>Run 2</span><span class="rate"><span style="width:25%"></span></span><span>5/20 · 25%</span></summary><p>We had ten major misses and five katydid mistakes. Can we tell which leaf to pick and get the fork under it every time? <a href="#trip-2">See Run 2</a></p></details>
+        <details><summary><span>Run 3</span><span class="rate"><span style="width:75%"></span></span><span>15/20 · 75%</span></summary><p>Five crossings earned partial points. Watch where the grabber releases on the turn. <a href="#trip-3">See Run 3</a></p></details>
+        <details><summary><span>Run 4</span><span class="rate"><span style="width:75%"></span></span><span>15/20 · 75%</span></summary><p>Five attempts were unsuccessful. We can check where the tool meets the tree and post. <a href="#trip-4">See Run 4</a></p></details>
+        <details><summary><span>Run 5</span><span class="rate"><span style="width:80%"></span></span><span>16/20 · 80%</span></summary><p>Four trips earned partial points. Can both mechanisms finish their jobs on the same trip? <a href="#trip-5">See Run 5</a></p></details>
+        <details><summary><span>Run 6</span><span class="rate"><span style="width:30%"></span></span><span>6/20 · 30%</span></summary><p>We ran out of time nine times. In the other eleven attempts we had six full results, four misses and one partial result. <a href="#trip-6">See Run 6</a></p></details>
+      </div>
+    </figure>
+    <p><strong>Run 2 needs a better pickup. Run 6 needs more time.</strong> We can shuffle the leaves and practice picking the right one. For Run 6 we need to time the whole match, including the swaps. <a href="#run-budget">Try the 150-second check.</a></p>
   </div>
   <div id="mechanical" class="project-story robot-code">
     <h3>Mechanical &amp; Programming</h3>
@@ -431,6 +501,25 @@
     </figure>
     <p><code>ROBOT</code> drives the wheels forward 397 mm. At the same time, <code>LAM</code>, our left attachment motor, lowers the arm through 200° at a speed setting of 90° per second. The minus sign tells it which way to turn. The program waits for both moves to finish before lifting the leaves.</p>
     <p>There’s a clue in our old code. The drive used to be two pieces, 300 mm and another 97 mm. Now the second move is commented out. <strong>300 + 97 = 397 mm.</strong> Same distance on paper. Will the arm line up in the same place on the mat?</p>
+    <h4>How do we start both arms in the same place?</h4>
+    <p>The version in our design presentation uses 417 mm for this approach, 20 mm more than Blue’s earlier version. Before the drive, we move each arm to its stop and call that position zero. That way we know where the arm starts even if someone moved it during a swap.</p>
+    <details><summary>See how we set both arms to zero</summary>
+      <pre><code>await multitask(
+    RAM.run_until_stalled(-200, duty_limit=30),
+    LAM.run_until_stalled(200, duty_limit=30),
+)
+RAM.reset_angle(0)
+LAM.reset_angle(0)</code></pre>
+    </details>
+    <h4>When do we slow down?</h4>
+    <p>On Run 6 we cut the straight speed setting from 800 to 400 mm/s before a tight turn. On Run 3 we had the opposite problem. We wanted to keep rolling while we changed direction. Domenico linked two arcs with a short straight move to make an S.</p>
+    <figure>
+      <figcaption>Run 3 · Backing up in an S-curve</figcaption>
+      <pre><code>await ROBOT.arc(-200, -45, then=Stop.NONE)
+await ROBOT.straight(-80, then=Stop.NONE)
+await ROBOT.arc(180, -89, then=Stop.COAST)</code></pre>
+    </figure>
+    <p><a href="../simulator/index.html">Try it in GlowDrive</a> · Start near the center of the mat and paste the three moves into the editor. Change the middle distance from −80 to −160 mm. Where does the robot end up?</p>
     <h4>Red and Blue try the tree differently</h4>
     <figure>
       <figcaption>Red robot · <code>run1.py</code> · At the tree</figcaption>
