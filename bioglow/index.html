@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bioglow | Tidal Engineers 74703</title>
   <link rel="stylesheet" href="../journal.css">
-  <link rel="stylesheet" href="innovation.css">
+  <link rel="stylesheet" href="innovation.css?v=scout2">
   <link rel="stylesheet" href="missions.css">
   <link rel="stylesheet" href="gallery.css">
   <script defer src="gallery.js"></script>
@@ -618,9 +618,9 @@ await ROBOT.turn(-55)</code></pre>
   <div class="project-story">
     <h3>Lumino Scout</h3>
     <p><strong>What happens to the animals in the water when the streetlights come on?</strong></p>
-    <p>We’re all swimmers, so when we started learning about biodiversity, we wanted to know what life was like for the animals that share our love of water. They live there all night, even after we’ve gone home.</p>
+    <p>We’re <a href="#core-values">all swimmers</a>, so when we started learning about biodiversity, we wanted to know what life was like for the animals that share our love of water. They live there all night, even after we’ve gone home.</p>
     <p>That got us wondering. If you walk along a path by the water, you want to see where you’re going. But once you’ve walked past, does the light need to stay just as bright?</p>
-    <p>Our current design is <strong>Lumino Scout</strong>, an attachment for existing streetlights. A motion sensor tells a small motor when to move an amber filter out of the way. When the movement stops, the filter moves back to make the light dimmer and warmer.</p>
+    <p>We built a <a href="#iteration">working model of Lumino Scout</a>, a clip-on attachment for streetlights. When a camera detects movement on the road, a small motor swings an amber filter out of the way. When the movement stops, the filter moves back to make the light dimmer and warmer.</p>
     <details>
       <summary>How we planned our 19 weeks of teamwork</summary>
       <p>We met every week and kept a shared list of jobs so we could see what was done and where someone needed a hand. Philipp focused on scientific research, Oliver on developing ideas, Finn on building prototypes and Domenico on testing and impact. We made the big decisions together.</p>
@@ -676,6 +676,7 @@ await ROBOT.turn(-55)</code></pre>
   </div>
   <div id="research" class="project-story">
     <h3>Research</h3>
+    <p>We read <strong>seven scientific papers</strong>, compared <a href="#existing-solutions">five lighting solutions</a> and spoke with <a href="#expert-feedback">three experts</a>. We also asked people in <a href="#community-survey">our survey</a> what they need from a streetlight.</p>
     <p><strong>What does a streetlight look like to a baby sea turtle?</strong> We know how a light helps us find our way home. We wanted to know if that same light could send an animal the wrong way.</p>
     <p>We learned to use search operators in <a href="https://scholar.google.com/">Google Scholar</a> to narrow down our results and find scientific studies. Then we searched <a href="https://patents.google.com/">Google Patents</a> to see what other inventors had already tried. <a href="#journal-entry-2026-09-18">Read Dom’s account of our first searches</a>.</p>
 
@@ -728,12 +729,24 @@ await ROBOT.turn(-55)</code></pre>
     </div>
     <p><strong>Our idea combines the first two.</strong> The amber filter on Lumino Scout is designed to make the light warmer and dimmer when nobody is passing by. A shield would do a different job. It would control where the light goes.</p>
     <p>That left us with a question for testing. If we put the filter on a real lamp, how much would the brightness change on the path and at the water’s edge?</p>
+    <details>
+      <summary>Our seven research papers</summary>
+      <ol>
+        <li>Falchi et al. (2016) · <a href="https://doi.org/10.1126/sciadv.1600377">Mapping artificial light in the night sky</a></li>
+        <li>Gaston et al. (2013) · <a href="https://doi.org/10.1111/brv.12036">How nighttime lighting affects ecosystems</a></li>
+        <li>Witherington &amp; Bjorndal (1991) · <a href="https://accstr.ufl.edu/wp-content/uploads/sites/98/WitheringtonBjorndal_Copeia1991.pdf">How hatchlings respond to color and brightness</a></li>
+        <li>Stone et al. (2009) · <a href="https://doi.org/10.1016/j.cub.2009.05.058">Streetlights along bat flight paths</a></li>
+        <li>Boyes et al. (2021) · <a href="https://doi.org/10.1126/sciadv.abi8322">Street lighting and insect populations</a></li>
+        <li>Gaston et al. (2012) · <a href="https://doi.org/10.1111/j.1365-2664.2012.02212.x">Ways to reduce the effects of light pollution</a></li>
+        <li>Gaston &amp; Sánchez de Miguel (2022) · <a href="https://doi.org/10.1146/annurev-environ-112420-014438">Environmental effects of artificial light at night</a></li>
+      </ol>
+    </details>
   </div>
   <div id="existing-solutions" class="project-story">
     <h3>Existing Solutions</h3>
     <p><strong>What if someone had already solved our problem?</strong> We looked at five ways people change outdoor lighting. For each one, we pictured the same scene. Someone walks down a path by the water, passes a streetlight and disappears around the corner. What happens to the light?</p>
     <h4>Five ideas we compared</h4>
-    <p>We looked at what each idea could do on its own and what we’d still need for our streetlight.</p>
+    <p>We checked the product descriptions for four things. Could we change the color, adjust brightness, detect movement and keep the existing lamp?</p>
     <div class="solution-list">
       <div class="solution">
         <h5>
@@ -762,9 +775,9 @@ await ROBOT.turn(-55)</code></pre>
             <circle cx="24" cy="24" r="5" fill="#ffc04a"/>
             <path fill="none" d="M15 15a13 13 0 0 0 0 18m18-18a13 13 0 0 1 0 18M10 9a21 21 0 0 0 0 30M38 9a21 21 0 0 1 0 30"/>
           </svg>
-          Motion sensors
+          Tvilight CitySense
         </h5>
-        <p>A sensor can tell when someone walks by. It needs another part to act on that signal, like a switch to turn on the light or a motor to move a filter.</p>
+        <p>We looked at how motion sensors let streetlights brighten when someone approaches and dim again when they leave. Could we change the color at the same time?</p>
       </div>
       <div class="solution">
         <h5>
@@ -775,7 +788,7 @@ await ROBOT.turn(-55)</code></pre>
               <circle cx="33" cy="31" r="12" fill="#3974bb"/>
             </g>
           </svg>
-          Smart color-changing lights
+          Schréder FlexiWhite
         </h5>
         <p>These lights can change both color and brightness. That takes a lamp and controls that work together. Could we get a similar effect on an older streetlight?</p>
       </div>
@@ -785,7 +798,7 @@ await ROBOT.turn(-55)</code></pre>
             <path fill="none" d="M6 20A18 18 0 0 1 38 12l3 4m0-9v9h-9M42 28A18 18 0 0 1 10 36l-3-4m0 9v-9h9"/>
             <path fill="#ffc04a" d="M16 19h16v10H16z"/>
           </svg>
-          Retrofit kits
+          Amber retrofit kits
         </h5>
         <p>We learned a handy word. A <em>retrofit</em> upgrades something that’s already there. We could keep the streetlight, but we’d still need a way for the new parts to respond to movement.</p>
       </div>
@@ -878,7 +891,7 @@ await ROBOT.turn(-55)</code></pre>
   <div id="our-solution" class="project-story">
     <h3>Meet the Improved Lumino Scout</h3>
     <p><strong>What if we gave a streetlight a pair of sunglasses?</strong> The lamp stays on. We move an amber filter in front of it when the path is quiet and out of the way when something moves.</p>
-    <p>In <a href="#initial-idea">our first design</a>, we wanted a camera and several detectors to figure out what was nearby. After <a href="#expert-feedback">talking with the experts</a>, we picked one motion sensor and one moving filter. That lets us change color and brightness together. We left steering the beam out of this version.</p>
+    <p>In <a href="#initial-idea">our first design</a>, we wanted a camera and several detectors to figure out what was nearby. After <a href="#expert-feedback">talking with the experts</a>, we kept one camera to detect movement and one moving filter. That lets us change color and brightness together. We left steering the beam out of this version.</p>
     <h4>Try the two modes</h4>
     <figure class="scout-demo">
       <svg viewBox="0 0 400 216" aria-hidden="true">
@@ -928,45 +941,55 @@ await ROBOT.turn(-55)</code></pre>
         demo.querySelectorAll('p').forEach((p, i) => p.hidden = i !== index);
       }));
     </script>
-    <p>When movement stops, Lumino Scout returns to wildlife mode automatically. An animal moving past could trigger the sensor, too. Where could we put the sensor so it picks up movement on the path?</p>
-    <h4>What’s inside Lumino Scout?</h4>
-    <div class="scout-parts">
-      <figure>
-        <a href="lumino-scout.png"><img src="lumino-scout.png" loading="lazy" width="1024" height="1536" alt="Lumino Scout sketch showing the pole sensor, controller in the base and servo arm moving the filter under the lamp."></a>
-        <figcaption><a href="lumino-scout.png">Open the full-size drawing</a></figcaption>
-      </figure>
-      <dl>
-        <dt>Motion sensor</dt><dd>Our passive infrared (PIR) sensor sends a signal when it detects movement.</dd>
-        <dt>ESP32 microcontroller</dt><dd>This tiny computer runs our code. It reads the signal and tells the motor where to turn.</dd>
+    <p>When movement stops, Lumino Scout returns to wildlife mode automatically. An animal moving past could trigger the sensor, too. We even found a way for <a href="#iteration">the lamp to trigger itself</a>.</p>
+    <h4>From our sketch to a 3D model</h4>
+    <div class="scout-build">
+      <figure><a href="scout-sketch.webp"><img src="scout-sketch.webp" width="1402" height="1122" loading="lazy" alt="Pencil sketch of a clip above a swinging filter and a possible sensor position on the pole."></a>
+        <figcaption>We wrote “sensor here?” on our drawing. That question turned out to be important.</figcaption></figure>
+      <figure><a href="scout-cad.webp"><img src="scout-cad.webp" width="1500" height="1209" loading="lazy" alt="3D model of the clip, the blue filter frame and the camera mount."></a>
+        <figcaption>In our 3D model, the blue frame holds the foil. The smaller frame holds the camera.</figcaption></figure>
+    </div>
+  </div>
+  <div id="iteration" class="project-story">
+    <h3>Prototyping</h3>
+    <p>We built a model streetlight that switches between <a href="#our-solution">two modes</a>. The lamp stays on the whole time. The blue frame swings under the lamp in wildlife mode and out of the way in visibility mode.</p>
+    <figure class="scout-hardware">
+      <a href="scout-prototype.webp"><img src="scout-prototype.webp" width="1500" height="845" loading="lazy" alt="Working Lumino Scout model with its servo on the left, filter frame under the lamp and camera on the right."></a>
+      <figcaption>Inside our working prototype · <a href="scout-prototype.webp">Enlarge the labeled photo</a></figcaption>
+    </figure>
+    <details>
+      <summary>What each of the six parts does</summary>
+      <dl class="scout-components">
+        <dt>Camera</dt><dd>We aim it at the model road to detect movement.</dd>
+        <dt>ESP32-S3 microcontroller</dt><dd>This tiny computer runs our code. It reads the signal and tells the motor where to turn.</dd>
         <dt>Servo motor</dt><dd>The servo turns a little arm that swings the filter into or out of the beam.</dd>
         <dt>Amber optical filter</dt><dd>It lets some light through and changes the color we see on the path.</dd>
         <dt>3D-printed attachment</dt><dd>Our clip-on design holds the moving parts under the existing lamp.</dd>
         <dt>5V power supply</dt><dd>It supplies the electricity for our electronics and motor.</dd>
       </dl>
-    </div>
-    <p><strong>Will the clip fit every streetlight?</strong> We don’t know yet. We designed it so we could keep the existing lamp, but we still need to check how it fits different shapes and sizes.</p>
+    </details>
+    <h4>Why did the camera see movement on an empty road?</h4>
+    <p>At first we pointed the camera straight under the lamp. When the filter moved, the patch of light changed. <strong>The camera thought something had moved!</strong> Our own streetlight was fooling it.</p>
+    <p>We turned the camera toward the road. That gave us two things to count in our next test. How many times does the camera spot a passing toy? How often does it trigger when the road is empty?</p>
   </div>
-  <div id="iteration" class="project-story">
-    <h3>Prototyping</h3>
-    <p><strong>Can we get the filter to move out of the way and back again, 100 times in a row?</strong> Before we try that, we need to see what happens on the very first turn of the motor.</p>
-    <p>Our prototype is a model streetlight. We want to try the moving parts, the code and the clip separately so we can tell where to look if something goes wrong.</p>
-    <ol class="project-plan">
-      <li><strong>Start with the arm.</strong> Fit the filter to the servo and watch it from underneath the lamp. Does it cover the whole LED in wildlife mode? Does it swing completely clear in visibility mode?</li>
-      <li><strong>Connect the sensor.</strong> Have the ESP32 tell the servo to move when the sensor detects motion. Then stand still and watch for the filter to return. <a href="#our-solution">Try both modes in our diagram.</a></li>
-      <li><strong>Check the clip.</strong> Take the 3D-printed attachment off the model and put it back on. Does the filter still line up with the LED?</li>
-    </ol>
-    <p>If the motor turns but a strip of white light still peeks out, we’ll check the position of the arm and the fit of the clip before changing the sensor code.</p>
-  </div>
-
   <div id="feedback-round-2" class="project-story">
     <h3>Testing &amp; Feedback</h3>
-    <p><strong>How will we know if Lumino Scout works?</strong> We set eight goals so we can compare what we want to happen with what actually happens. These are our test targets. We haven’t recorded results here yet.</p>
+    <h4>Which foil keeps our model beach darker?</h4>
+    <p>At first we thought changing the color would be enough. Then we realized we could make the beach darker and still have a problem. What if we couldn’t see the road?</p>
+    <ol class="project-plan">
+      <li><strong>Start with no foil.</strong> Mark one spot on the model beach and another on the road. Measure the light in lux at each spot and average the readings separately.</li>
+      <li><strong>Change one thing.</strong> Repeat with amber foil and then red foil. Keep the lamp and both measuring spots in place.</li>
+      <li><strong>Check the camera.</strong> For each setup, move a toy past the camera ten times. Count detections, then watch the empty road and count false triggers.</li>
+    </ol>
+    <p>We haven’t posted our readings yet. These are the targets we set for the model.</p>
+    <details>
+    <summary>Our eight test targets</summary>
     <table class="scout-tests">
       <caption>Our model streetlight test plan</caption>
       <thead><tr><th scope="col">What we’ll check</th><th scope="col">Our goal</th></tr></thead>
       <tbody>
         <tr><th scope="row">Light intensity<span>Compare lux readings with and without the filter.</span></th><td>At least 50% less light</td></tr>
-        <tr><th scope="row">Light color<span>Compare the light from four filters.</span></th><td>Amber light in wildlife mode</td></tr>
+        <tr><th scope="row">Light color<span>Compare amber and red foil with the unfiltered lamp.</span></th><td>Amber light in wildlife mode</td></tr>
         <tr><th scope="row">Motion detection<span>Move past the sensor ten times.</span></th><td>10 out of 10 activations</td></tr>
         <tr><th scope="row">Response time<span>Time how long the filter takes to clear the beam after the sensor triggers.</span></th><td>Under 1 second</td></tr>
         <tr><th scope="row">Automatic reset<span>Start the timer when the sensor stops detecting motion.</span></th><td>Filter back in 5–6 seconds</td></tr>
@@ -976,12 +999,13 @@ await ROBOT.turn(-55)</code></pre>
       </tbody>
     </table>
 
-    <h4>Which optical filter works best?</h4>
-    <p>Amber is our starting idea. We’ll compare it with yellow, orange and red. To make the comparison fair, we’ll mark one spot on the tabletop for the lux meter, keep the lamp in place and change just the filter. The meter tells us how much light reaches that spot.</p>
+    </details>
+    <h4>Compare your own readings</h4>
+    <p>Try the beach first. Enter the average for each setup, then clear the readings and try the road. How much light did each foil block at each spot?</p>
     <form class="filter-lab" autocomplete="off">
       <fieldset>
         <legend>Try the light comparison</legend>
-        <p id="lux-help">Enter the unfiltered reading first, then any filter reading. The colors are illustrations. Your numbers stay on this page and won’t be saved.</p>
+        <p id="lux-help">Start with the no-foil reading, then enter the amber or red reading. The colors are illustrations. Your numbers stay on this page and won’t be saved.</p>
         <div class="filter-readings">
           <div style="color:#f6fcff">
             <svg viewBox="0 0 100 80" aria-hidden="true">
@@ -990,20 +1014,9 @@ await ROBOT.turn(-55)</code></pre>
               <path fill="currentColor" opacity=".66" d="M39 21H74L91 70H22Z"/>
               <path stroke="currentColor" stroke-width="4" d="M38 21H75"/>
             </svg>
-            <label for="lux-original">Original (lux)</label>
+            <label for="lux-original">No foil (lux)</label>
             <input id="lux-original" name="Original" type="number" min="0" step="any" inputmode="decimal" aria-describedby="lux-help">
             <span>Unfiltered</span>
-          </div>
-          <div style="color:#ffed57">
-            <svg viewBox="0 0 100 80" aria-hidden="true">
-              <path d="M16 73V16H58" fill="none" stroke="#a1c2cd" stroke-width="6"/>
-              <rect x="36" y="9" width="41" height="10" rx="4" fill="#a1c2cd"/>
-              <path fill="currentColor" opacity=".66" d="M39 21H74L91 70H22Z"/>
-              <path stroke="currentColor" stroke-width="4" d="M38 21H75"/>
-            </svg>
-            <label for="lux-yellow">Yellow (lux)</label>
-            <input id="lux-yellow" name="Yellow" type="number" min="0" step="any" inputmode="decimal" aria-describedby="lux-help">
-            <output for="lux-original lux-yellow">—</output>
           </div>
           <div style="color:#ffb72d">
             <svg viewBox="0 0 100 80" aria-hidden="true">
@@ -1015,17 +1028,6 @@ await ROBOT.turn(-55)</code></pre>
             <label for="lux-amber">Amber (lux)</label>
             <input id="lux-amber" name="Amber" type="number" min="0" step="any" inputmode="decimal" aria-describedby="lux-help">
             <output for="lux-original lux-amber">—</output>
-          </div>
-          <div style="color:#ff802b">
-            <svg viewBox="0 0 100 80" aria-hidden="true">
-              <path d="M16 73V16H58" fill="none" stroke="#a1c2cd" stroke-width="6"/>
-              <rect x="36" y="9" width="41" height="10" rx="4" fill="#a1c2cd"/>
-              <path fill="currentColor" opacity=".66" d="M39 21H74L91 70H22Z"/>
-              <path stroke="currentColor" stroke-width="4" d="M38 21H75"/>
-            </svg>
-            <label for="lux-orange">Orange (lux)</label>
-            <input id="lux-orange" name="Orange" type="number" min="0" step="any" inputmode="decimal" aria-describedby="lux-help">
-            <output for="lux-original lux-orange">—</output>
           </div>
           <div style="color:#ff5153">
             <svg viewBox="0 0 100 80" aria-hidden="true">
@@ -1077,6 +1079,26 @@ await ROBOT.turn(-55)</code></pre>
   <div id="impact" class="project-story">
     <h3>Impact</h3>
     <p><strong>What would change for a person walking home? What would change for a turtle on the beach?</strong> Those are the two questions we keep coming back to. Getting the filter to move is only the first step.</p>
+    <div id="community-survey">
+      <h4>What we learned from our global survey</h4>
+      <p>We shared our questions in English, Italian, Hungarian, Chinese and Korean. We heard from people in the United States, Hungary, Switzerland and Italy.</p>
+      <div class="survey-results">
+        <div>
+          <h5>What people notice at night</h5>
+          <p><strong>95%</strong> had experienced problems with outdoor lighting.</p>
+          <p><strong>94%</strong> said adequate street lighting matters for safety.</p>
+          <p><strong>78%</strong> were concerned about how artificial light affects wildlife and the environment.</p>
+        </div>
+        <div>
+          <h5>What people thought of Lumino Scout</h5>
+          <p><strong>93%</strong> liked the idea of Lumino Scout.</p>
+          <p><strong>84%</strong> would likely support it in their community if it proved safe and effective.</p>
+          <p><strong>83%</strong> valued nighttime visibility and safety. That was the most popular benefit.</p>
+        </div>
+      </div>
+      <small>Lumino Scout Global Community Survey · December 31, 2026</small>
+      <p>We thought a good idea would convince people. Then we saw how many people wanted proof that it would work safely. How could we show that someone could still see the road? That’s why we’re measuring the light in two places.</p>
+    </div>
     <h4>One streetlight, two places to check</h4>
     <p>Picture our model with a path on one side and water on the other. We’d mark two spots and use the same lux meter at each one. First we’d take readings with the original lamp. Then we’d repeat them in both <a href="#our-solution">Lumino Scout modes</a>.</p>
     <figure class="impact-scene">
@@ -1116,21 +1138,28 @@ await ROBOT.turn(-55)</code></pre>
 
     <h4>Could we use it on a whole street?</h4>
     <p>Imagine a town with a hundred working streetlights. We’d like the town to be able to keep those lamps and add a clip to each one. Saving the lamps could cut down on waste. But a clip that fits our model might wobble on a bigger light, and a hundred clips could get expensive.</p>
-    <p>Before trying a full street, we’d ask engineers and the town about a small pilot. We’d want to check the fit on different lamps, see how the motor handles rain and repeated use, and count the cost of parts <em>and</em> installation.</p>
+    <h4>What we want to try next</h4>
+    <ol class="project-plan">
+      <li><strong>Improve the fit.</strong> Make an adjustable mount, fine-tune the filter and check how often the camera spots movement.</li>
+      <li><strong>Look closer at the light.</strong> A lux meter measures how bright the light is at one spot. We’d like to use a spectrometer to find out which wavelengths pass through each foil.</li>
+      <li><strong>Take it outside.</strong> Test how the parts stand up to weather and repeated use. Ask lighting engineers and wildlife experts to check visibility and possible effects on animals before exploring a supervised trial with a town. We’d also need to price the parts and installation.</li>
+    </ol>
     <p>There’s another question our lux meter can’t answer. How much electricity does the system use? The lamp stays on behind the filter, and the sensor and motor need power too. We’d have to measure that separately.</p>
 
-    <h4>How can other kids get involved?</h4>
-    <p>We made a game called <a href="../game/">Midnight Rescue</a>. Try the <strong>Light Lab</strong> room. Can you light up the places people need to see while keeping stray light out of nearby habitats?</p>
-    <p>We’d like to bring the model to school and let classmates try it. Then we could ask them which parts of the path were hard to see and what they’d change.</p>
-    <p>Our survey plan includes English, Italian, Hungarian, Chinese and Korean. We want to hear what people notice about outdoor lighting where they live and whether they’d want to try Lumino Scout. We’ll share the responses here once we’ve reviewed them.</p>
+    <p><strong>Our goal is to help people and wildlife share the night.</strong></p>
   </div>
 </section>
 
 <section id="community-outreach">
   <h2>Community Outreach</h2>
-  <h3>Midnight Rescue</h3>
+  <div class="project-story">
+  <h3>How can other kids get involved?</h3>
+  <p>Our <a href="#community-survey">community survey</a> gave us a question to bring to school. If you were walking along our model road, which parts would be hard to see? We’d like to show classmates how the filter moves and let them try the experiment.</p>
+  <p>We’re sharing our <a href="#research">research</a>, <a href="#initial-idea">first sketches</a> and <a href="#iteration">prototype</a> in this journal so another team can try our ideas and improve them.</p>
+  <h4>Midnight Rescue</h4>
   <p>How can we light a path without lighting up a whole beach? We made a game to share what we’re learning about light pollution. Track wildlife in Bay Detectives, experiment with lamps in Light Lab or jump across rooftops to switch off sky beams.</p>
   <p><a href="../game/">Play Midnight Rescue →</a></p>
+  </div>
 </section>
 <section id="mentors-support">
   <h2>Coaches &amp; Mentors</h2>
@@ -1138,8 +1167,26 @@ await ROBOT.turn(-55)</code></pre>
 </section>
 <section id="core-values">
   <h2>Core Values</h2>
-  <p><strong>Discovery and teamwork</strong> · In <a href="#journal-entry-2026-09-04">our first session</a>, we shared ideas and asked each other questions about biodiversity. In <a href="#journal-entry-2026-09-18">Session 03</a>, we learned how to find scientific studies together.</p>
-  <p>Where will we see innovation, inclusion, impact and fun in our next sessions?</p>
+  <div class="project-story">
+    <h3>Meet the Tidal Engineers</h3>
+    <p>We all swim on the same team. Out of the pool, we each brought something different to <a href="#innovation-project">Lumino Scout</a>.</p>
+    <ul class="project-plan">
+      <li><strong>Philipp</strong> loves math and water polo. He looked for scientific studies about light and wildlife.</li>
+      <li><strong>Oliver</strong> plays violin and likes Pokémon and 3D printing. He worked on turning our ideas into a design.</li>
+      <li><strong>Finn</strong> likes puzzles, physics and chemistry. He worked on engineering and building the prototype.</li>
+      <li><strong>Domenico</strong> likes piano, math and sharing memes with friends. He focused on testing and impact.</li>
+    </ul>
+    <h3>What do the core values mean to us?</h3>
+    <p>We each had a job, but we all drew ideas and decided together what to build.</p>
+    <div class="team-quotes">
+      <blockquote><strong>Discovery &amp; Innovation</strong>“Learning new facts and solving challenges.”</blockquote>
+      <blockquote><strong>Inclusion &amp; Teamwork</strong>“Inclusion matters to me because I feel included here.”</blockquote>
+      <blockquote><strong>Impact</strong>“Doing something good for others”</blockquote>
+      <blockquote><strong>Fun</strong>“All the laughs that help us learn”</blockquote>
+    </div>
+    <p><strong>Click by click, and brick by brick — teamwork makes our engines tick!</strong></p>
+    <p><a href="#journal-entry-2026-09-04">Our first brainstorm</a> · <a href="#journal-entry-2026-09-18">Learning to find scientific studies</a></p>
+  </div>
 </section>
 <section id="season-gallery">
   <h2>Gallery</h2>
