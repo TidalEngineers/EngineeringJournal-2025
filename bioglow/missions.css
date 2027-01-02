@@ -213,3 +213,38 @@
   .design-start figure { max-width:360px; margin:auto; }
   .run-results summary { grid-template-columns:3rem 1fr 6.25rem .8rem; font-size:.84rem; gap:.35rem; }
 }
+
+/* Robot design journal */
+.robot-journey { margin-top:-1.5rem; }
+.robot-journey details + details { margin-top:.5rem; }
+.robot-measures td:last-child, .score-book td:last-child {
+  color:var(--primary-dark); background:#e0f6f2; font-weight:750;
+}
+.robot-measures small { margin-top:.8rem; }
+.mechanism-clips {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem;
+}
+.mechanism-clips figure {
+  margin:0; border:1px solid #cbe5ec; border-radius:10px; overflow:hidden;
+}
+.mechanism-clips video {
+  display:block; width:100%; aspect-ratio:5/4; object-fit:contain; background:#072d47;
+}
+.mechanism-clips figure:nth-child(n+3) video { aspect-ratio:1; }
+.mechanism-clips figcaption { padding:1rem; line-height:1.5; }
+.mechanism-clips strong { display:block; color:var(--deep-blue); font-size:1.1rem; margin-bottom:.35rem; }
+.mechanism-clips a { display:block; font-size:.9rem; margin-top:.5rem; }
+.score-book > div { overflow-x:auto; }
+.score-book table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+.score-book caption { text-align:left; font-size:.92rem; margin-bottom:.75rem; }
+.score-book :is(td,th) { padding:.3rem .45rem; text-align:center; }
+.score-book thead { color:white; background:var(--deep-blue); }
+.score-book tbody tr:nth-child(even) { background:var(--muted); }
+.score-book tfoot { font-weight:750; border-top:2px solid var(--primary); }
+@media(max-width:620px) {
+  .mechanism-clips { grid-template-columns:1fr; }
+  .score-book :is(td,th) { padding:.4rem .18rem; font-size:.78rem; }
+  .robot-measures { padding:.55rem; }
+  .robot-measures td { white-space:nowrap; }
+  .robot-measures th { overflow-wrap:anywhere; }
+}

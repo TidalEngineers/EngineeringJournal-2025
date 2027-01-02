@@ -6,7 +6,7 @@
   <title>Bioglow | Tidal Engineers 74703</title>
   <link rel="stylesheet" href="../journal.css">
   <link rel="stylesheet" href="innovation.css?v=scout2">
-  <link rel="stylesheet" href="missions.css">
+  <link rel="stylesheet" href="missions.css?v=robot22">
   <link rel="stylesheet" href="gallery.css">
   <script defer src="gallery.js"></script>
   <script defer src="../navigation.js"></script>
@@ -69,10 +69,27 @@
     <div>
       <h3>What should we keep from last year?</h3>
       <p>We liked how quickly we could drop an attachment onto our robot. We didn’t like watching the wheels wobble or seeing the robot drift away from a mission. How could we keep the quick swaps and make the robot drive straighter?</p>
-      <p>We compared last year’s robot with two new designs. We picked <strong>Robot B</strong>, then tried four wheel combinations. Even a small turn matters when a long arm has to reach under one particular leaf.</p>
-      <p><a href="#testing-accuracy">Compare our tests</a> · <a href="#attachments">Explore our attachment designs</a> · <a href="#reliability">Check 20 practice matches</a></p>
+      <p>We compared last year’s robot with two new designs. We picked <strong>Robot B</strong>, then compared four wheel combinations in a simulation. Even a small turn matters when a long arm has to reach under one particular leaf.</p>
+      <p><a href="#testing-accuracy">Compare our tests</a> · <a href="#attachment-highlights">Watch four mechanisms</a> · <a href="#reliability">Check 20 simulated matches</a></p>
     </div>
     <figure><a href="robot-design/chassis.jpg"><img src="robot-design/chassis.jpg" width="1150" height="994" alt="Top view of Robot B with a central hub and matching wheel supports on each side."></a><figcaption>Robot B from above. Can you spot the supports on both sides of each drive wheel?</figcaption></figure>
+  </div>
+  <div class="project-story robot-journey">
+    <details>
+      <summary>Our robot design journey · September to January</summary>
+      <ol class="project-plan">
+        <li><strong>September</strong> We watched last year’s match videos and studied the new missions. We wanted a quick way to swap attachments, a square edge for lining up and wheels that wouldn’t wobble.</li>
+        <li><strong>October</strong> We built different bases and tried grouping missions. Could the same attachment finish two jobs without undoing the first one?</li>
+        <li><strong>November</strong> We compared three robots and picked <a href="#testing-accuracy">Robot B</a>. We wanted to get the drivetrain right before adding more tools.</li>
+        <li><strong>December</strong> We rebuilt attachments and tried a <a href="#strategy">six-run plan</a>. Our simulated matches helped us decide what to practice.</li>
+        <li><strong>January</strong> Our plan is to practice full matches and mock judging before the January 9 qualifier.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Who helped us learn?</summary>
+      <p>We watched tutorials from Giraffes #3388, Next Level Teacher and AI Future Robotics. We looked for ideas about how to build mechanisms and plan routes.</p>
+      <p>With our coaches and Python Academy, we learned to reuse code and <a href="#mechanical">run two tasks together</a>. We also traded ideas and tested with other FIRST LEGO League teams, including WCDC.</p>
+    </details>
   </div>
   <div id="mission-sorting" class="mission-analysis-section project-story">
     <div class="mission-analysis-kicker">Strategy board</div>
@@ -242,7 +259,7 @@
       </li>
     </ol>
     <h4 id="run-budget">Can we fit in Run 6?</h4>
-    <p>We ran out of time in nine of our 20 practice matches. Start the clock at the first launch and keep it running through every attachment change. After the fifth trip, how much of our 150 seconds is left?</p>
+    <p>We ran out of time in nine of our 20 simulated matches. Start the clock at the first launch and keep it running through every attachment change. After the fifth trip, how much of our 150 seconds is left?</p>
     <form class="run-clock" autocomplete="off">
       <label>Elapsed through Run 5 (seconds)<input name="elapsed" type="number" inputmode="decimal" min="0" max="150" step="any"></label>
       <label>Run 6 with setup (seconds)<input name="extra" type="number" inputmode="decimal" min="0" step="any"></label>
@@ -273,22 +290,35 @@
     <h3>Testing for Accuracy</h3>
     <h4>Why we chose Robot B</h4>
     <p>In our final comparison, Robot B’s average stopping error fell from last year’s 3.3 mm to 1.3 mm, a <strong>61% drop</strong>. That’s what the motor encoders measured. With gyro steering on, Robot B finished just 0.2° off course, half of Robot A’s 0.4°.</p>
+    <figure class="robot-lab robot-measures">
+      <figcaption>Three designs, four ways to compare them</figcaption>
+      <table>
+        <thead><tr><th scope="col">What we measured</th><th scope="col">Last year</th><th scope="col">Robot A</th><th scope="col">Robot B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wheel speed mismatch</th><td>2.8%</td><td>0.8%</td><td>0.4%</td></tr>
+          <tr><th scope="row">Stopping error from encoders</th><td>3.3 mm</td><td>2.7 mm</td><td>1.3 mm</td></tr>
+          <tr><th scope="row">Heading error, gyro off</th><td>0.8°</td><td>0.8°</td><td>0.4°</td></tr>
+          <tr><th scope="row">Heading error, gyro on</th><td>0.5°</td><td>0.4°</td><td>0.2°</td></tr>
+        </tbody>
+      </table>
+      <small>November 12, 2026 · 19 Pybricks test results. Smaller numbers mean less error.</small>
+    </figure>
     <details><summary>Why are there two sets of wheel-speed numbers?</summary>
       <p>Our final comparison lists a 2.8% gap for last year’s robot, 0.8% for A and 0.4% for B. That gives B an 86% smaller gap than last year. Our earlier test log below labels the builds differently and records different gaps. We kept those readings together so we can check them against the original report.</p>
     </details>
-    <h4>Which wheels helped us stay straight?</h4>
-    <p>We drove eight times with each pair of front and back wheels. Imagine turning 2° left on one try and 2° right on the next. The average is zero, even though neither trip was straight! So we counted how far we turned each time, whichever way we went.</p>
+    <h4>Which wheels should we test first?</h4>
+    <p>We simulated eight drives with each pair of front and back wheels. Imagine turning 2° left on one try and 2° right on the next. The average is zero, even though neither trip was straight! So we counted how far we turned each time, whichever way we went.</p>
     <figure class="robot-lab wheel-test">
-      <figcaption>Average heading error across 32 drives</figcaption>
+      <figcaption>Average absolute heading error across 32 simulated drives</figcaption>
       <dl class="wheel-gaps">
         <div><dt>Setup A</dt><dd><meter min="0" max="2" value=".935" aria-label="Setup A error in degrees"></meter>0.935°</dd></div>
         <div><dt>Setup B</dt><dd><meter min="0" max="2" value="1.32" aria-label="Setup B error in degrees"></meter>1.320°</dd></div>
         <div><dt>Setup C</dt><dd><meter min="0" max="2" value="1.675" aria-label="Setup C error in degrees"></meter>1.675°</dd></div>
         <div><dt>Setup D</dt><dd><meter min="0" max="2" value=".57" aria-label="Setup D error in degrees"></meter>0.570°</dd></div>
       </dl>
-      <p><strong>Setup D won.</strong> Its average error was 39% smaller than A’s, the next closest. D used the front wheel from C and the back wheel from A.</p>
-      <small>Wheel tests · November 13, 2026 · Shorter bars mean straighter drives.</small>
-      <a href="robot-design/wheel-tests.jpg">See the wheel photos and all 32 readings ↗</a>
+      <p><strong>Setup D had the smallest error in our simulation.</strong> Its average error was 39% smaller than A’s, the next closest. D used the front wheel from C and the back wheel from A.</p>
+      <small>November 13, 2026 · We chose example values that favor D. We still need to try the wheels on the mat to find out which pair really drives straightest.</small>
+      <a href="robot-design/wheel-tests.jpg">See the wheel photos and all 32 simulated values ↗</a>
     </figure>
     <h4>Our earlier robot comparison · November 11, 2026</h4>
     <p><strong>If we tell our robot to drive 900 mm, how do we know it actually went 900 mm?</strong> When we go back for a leaf on <a href="#strategy">Run 2</a>, we want the end of our attachment to line up with the leaf we picked out. A few millimeters can matter.</p>
@@ -376,21 +406,44 @@
     <h4>Why did we rebuild the same tool?</h4>
     <p>On Run 3 we started with one motor. We tried two powered parts and a passive one, then changed the grabber to control when it let go. On Run 5 we found a way for one motor to move two parts. That left room for a second motor and guides that move when they touch a model.</p>
     <figure class="prototype-collage"><a href="robot-design/iterations.jpg"><img loading="lazy" src="robot-design/iterations.jpg" width="1774" height="887" alt="Four versions of the Run 3 grabber and three versions of the Run 5 mechanism, in building order.">Follow the changes from left to right ↗</a></figure>
-    <h4>Four engineers, four ideas</h4>
+    <h4 id="attachment-highlights">Watch the attachments in action</h4>
+    <p>Which parts need a motor? Which ones move just because they touch a mission model?</p>
+    <div class="mechanism-clips">
+      <figure>
+        <video controls muted playsinline preload="none" poster="robot-design/grabber.jpg" src="robot-design/grabber.mp4" aria-label="Gear-driven grabber, 3 seconds"></video>
+        <figcaption><strong>Gear-driven grabber</strong>Watch the jaws close around the model. The gears let us control when the grabber lets go. <a href="robot-design/grabber.mp4">Open clip (3 s)</a></figcaption>
+      </figure>
+      <figure>
+        <video controls muted playsinline preload="none" poster="robot-design/hinge.jpg" src="robot-design/hinge.mp4" aria-label="One-way hinge, 4 seconds"></video>
+        <figcaption><strong>One-way hinge</strong>The arm pushes on the way in and folds back on the way out. Otherwise we could undo the mission as we leave. <a href="robot-design/hinge.mp4">Open clip (4 s)</a></figcaption>
+      </figure>
+      <figure>
+        <video controls muted playsinline preload="none" poster="robot-design/lift.jpg" src="robot-design/lift.mp4" aria-label="Linear actuator, 2 seconds"></video>
+        <figcaption><strong>Linear actuator</strong>The motor spins, but the basket needs to go straight up. The actuator turns that rotation into a straight push. <a href="robot-design/lift.mp4">Open clip (2 s)</a></figcaption>
+      </figure>
+      <figure>
+        <video controls muted playsinline preload="none" poster="robot-design/arms.jpg" src="robot-design/arms.mp4" aria-label="One motor, two movements, 3 seconds"></video>
+        <figcaption><strong>One motor, two movements</strong>Watch both sides of the attachment. One motor drives two mechanisms, leaving the other motor free for another job. <a href="robot-design/arms.mp4">Open clip (3 s)</a></figcaption>
+      </figure>
+    </div>
+    <h4 id="robot-team">Four engineers, one robot</h4>
+    <p>We shared our code on GitHub and made design decisions together at our weekly meetings. Here’s who programmed each run and what we’re proud of.</p>
     <ul class="project-plan">
-      <li><strong>Philipp</strong> built a linear actuator to lift the basket. It turns a spinning motion into a straight push. He adjusted acceleration to keep the robot steady as it sped up.</li>
-      <li><strong>Oliver</strong> made a tool to peek under the leaves and an adjustable fork to pick the right ones. He programmed short back-and-forth moves to shake the tree.</li>
-      <li><strong>Finn</strong> let gravity slide a weight down to activate a mission. He also timed two mechanisms to move together.</li>
-      <li><strong>Domenico</strong> paired a grabber with a hinge that pushes one way and folds on the way back. That way the robot can leave without undoing its work.</li>
+      <li><strong>Philipp · Runs 1 and 2</strong><br>Philipp built the tool that peeks under the leaves and the adjustable fork that picks the right leaf. He programmed short back-and-forth moves to shake the tree.</li>
+      <li><strong>Domenico · Runs 3 and 4</strong><br>Domenico paired a grabber with a one-way hinge. He linked two turns with a straight move so the robot could follow an <a href="#s-curve">S-curve without stopping</a>.</li>
+      <li><strong>Finn · Runs 4 and 5</strong><br>Finn used gravity to slide a weight down and activate a mission. He coded two mechanisms to move together, each at its own speed and angle.</li>
+      <li><strong>Oliver · Runs 5 and 6</strong><br>Oliver built the linear actuator that lifts the basket. He adjusted the acceleration to keep the robot steady as it sped up.</li>
     </ul>
-    <h4>From our workbench</h4>
-    <p>Can you spot a tool that works just by touching the model?</p>
+    <details>
+    <summary>Our early workbench prototypes</summary>
+    <p>These were our draft attachments. Can you spot any parts we kept?</p>
     <figure class="prototype-collage">
       <a href="attachments/draft-collage.svg">
         <img src="attachments/draft-collage.svg" width="2543" height="1548" loading="lazy" alt="Ten workbench photos of our LEGO attachment prototypes, including a black paddle, yellow prongs, long arms, angled guides and exposed gears.">
         <span>View full-size collage ↗</span>
       </a>
     </figure>
+    </details>
   </div>
   <div id="workflow" class="project-story robot-code">
     <h3>Workflow</h3>
@@ -472,9 +525,10 @@
   </div>
   <div id="reliability" class="project-story">
     <h3>Which run should we practice next?</h3>
-    <p>Our best score was <strong>470</strong>. Our lowest was <strong>285</strong>. Across 20 practice matches we averaged <strong>383.5 points</strong> and reached our target just once. To find out why, we counted how often we got the full result on each trip.</p>
+    <p>December 28–30, 2026 · We compared six runs across 20 simulated matches. Our totals include bonuses and other scoring elements.</p>
+    <p>Our best score was <strong>470</strong>. Our lowest was <strong>285</strong>. We averaged <strong>383.5 points</strong> and reached our target just once. To find out why, we counted how often we got the full result on each trip.</p>
     <figure class="robot-lab reliability-chart">
-      <figcaption>Full results in 20 matches</figcaption>
+      <figcaption>Full points in 20 simulated matches</figcaption>
       <p>Choose a run to see what happened on the other tries.</p>
       <div class="run-results">
         <details><summary><span>Run 1</span><span class="rate"><span style="width:90%"></span></span><span>18/20 · 90%</span></summary><p>We got part of the result twice. <a href="#trip-1">See Run 1</a></p></details>
@@ -485,6 +539,39 @@
         <details><summary><span>Run 6</span><span class="rate"><span style="width:30%"></span></span><span>6/20 · 30%</span></summary><p>We ran out of time nine times. In the other eleven attempts we had six full results, four misses and one partial result. <a href="#trip-6">See Run 6</a></p></details>
       </div>
     </figure>
+    <details class="score-book">
+      <summary>See all 20 simulated matches · December 28–30, 2026</summary>
+      <p>Compare matches 1 and 20. We scored the same on the first five runs. In match 20 we tried Run 6 and scored zero. A dash means time ran out before we could try it.</p>
+      <div tabindex="0" role="region" aria-label="Match scores by run">
+        <table>
+          <caption>Points by run. Totals include bonuses and other scoring elements.</caption>
+          <thead><tr><th scope="col">Match</th><th scope="col">R1</th><th scope="col">R2</th><th scope="col">R3</th><th scope="col">R4</th><th scope="col">R5</th><th scope="col">R6</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1</th><td>50</td><td>90</td><td>80</td><td>50</td><td>90</td><td>40</td><td>470</td></tr>
+          <tr><th scope="row">2</th><td>50</td><td>20</td><td>80</td><td>50</td><td>90</td><td>—</td><td>360</td></tr>
+          <tr><th scope="row">3</th><td>50</td><td>80</td><td>80</td><td>50</td><td>90</td><td>40</td><td>460</td></tr>
+          <tr><th scope="row">4</th><td>50</td><td>20</td><td>70</td><td>0</td><td>90</td><td>—</td><td>285</td></tr>
+          <tr><th scope="row">5</th><td>50</td><td>20</td><td>80</td><td>50</td><td>90</td><td>0</td><td>360</td></tr>
+          <tr><th scope="row">6</th><td>50</td><td>80</td><td>70</td><td>0</td><td>90</td><td>40</td><td>400</td></tr>
+          <tr><th scope="row">7</th><td>40</td><td>20</td><td>80</td><td>50</td><td>90</td><td>—</td><td>350</td></tr>
+          <tr><th scope="row">8</th><td>50</td><td>90</td><td>80</td><td>50</td><td>80</td><td>0</td><td>420</td></tr>
+          <tr><th scope="row">9</th><td>50</td><td>10</td><td>70</td><td>50</td><td>90</td><td>—</td><td>325</td></tr>
+          <tr><th scope="row">10</th><td>40</td><td>80</td><td>80</td><td>0</td><td>90</td><td>—</td><td>360</td></tr>
+          <tr><th scope="row">11</th><td>50</td><td>20</td><td>80</td><td>50</td><td>70</td><td>—</td><td>325</td></tr>
+          <tr><th scope="row">12</th><td>50</td><td>90</td><td>80</td><td>50</td><td>80</td><td>0</td><td>420</td></tr>
+          <tr><th scope="row">13</th><td>50</td><td>20</td><td>70</td><td>50</td><td>90</td><td>—</td><td>350</td></tr>
+          <tr><th scope="row">14</th><td>50</td><td>80</td><td>80</td><td>0</td><td>90</td><td>40</td><td>410</td></tr>
+          <tr><th scope="row">15</th><td>50</td><td>20</td><td>80</td><td>50</td><td>90</td><td>—</td><td>360</td></tr>
+          <tr><th scope="row">16</th><td>50</td><td>80</td><td>80</td><td>50</td><td>90</td><td>40</td><td>460</td></tr>
+          <tr><th scope="row">17</th><td>50</td><td>20</td><td>60</td><td>50</td><td>90</td><td>—</td><td>325</td></tr>
+          <tr><th scope="row">18</th><td>50</td><td>90</td><td>80</td><td>0</td><td>80</td><td>40</td><td>410</td></tr>
+          <tr><th scope="row">19</th><td>50</td><td>20</td><td>80</td><td>50</td><td>90</td><td>30</td><td>390</td></tr>
+          <tr><th scope="row">20</th><td>50</td><td>90</td><td>80</td><td>50</td><td>90</td><td>0</td><td>430</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Mean</th><td>49</td><td>52</td><td>77</td><td>37.5</td><td>87.5</td><td>13.5</td><td>383.5</td></tr></tfoot>
+        </table>
+      </div>
+    </details>
     <p><strong>Run 2 needs a better pickup. Run 6 needs more time.</strong> We can shuffle the leaves and practice picking the right one. For Run 6 we need to time the whole match, including the swaps. <a href="#run-budget">Try the 150-second check.</a></p>
   </div>
   <div id="mechanical" class="project-story robot-code">
@@ -511,8 +598,8 @@
 RAM.reset_angle(0)
 LAM.reset_angle(0)</code></pre>
     </details>
-    <h4>When do we slow down?</h4>
-    <p>On Run 6 we cut the straight speed setting from 800 to 400 mm/s before a tight turn. On Run 3 we had the opposite problem. We wanted to keep rolling while we changed direction. Domenico linked two arcs with a short straight move to make an S.</p>
+    <h4 id="s-curve">When do we slow down?</h4>
+    <p>On Run 6 we cut the straight speed setting from 800 to 400 mm/s before a tight turn. We also lowered the acceleration setting from 400 to 100 mm/s². On Run 3 we had the opposite problem. We wanted to keep rolling while we changed direction. Domenico linked two arcs with a short straight move to make an S.</p>
     <figure>
       <figcaption>Run 3 · Backing up in an S-curve</figcaption>
       <pre><code>await ROBOT.arc(-200, -45, then=Stop.NONE)
@@ -610,6 +697,12 @@ await ROBOT.turn(-55)</code></pre>
         <li>Tree approach and push on <a href="https://github.com/TidalEngineers/FLL-2026/blob/2473f6f4171b847a0c725bcf8555d6d09c88ed3c/Robot%20Game/robot-blue/run1.py">Blue</a> and <a href="https://github.com/TidalEngineers/FLL-2026/blob/2473f6f4171b847a0c725bcf8555d6d09c88ed3c/Robot%20Game/robot-red/run1.py">Red</a></li>
       </ul>
     </details>
+  </div>
+  <div class="project-story" id="robot-lessons">
+    <h3>What made us proud?</h3>
+    <p>Our hardest challenge was getting several missions to work together on one run. The most fun was turning our crazy ideas into LEGO mechanisms and celebrating when they finally worked!</p>
+    <p><strong>“A robot that works once is exciting. A robot that works consistently takes testing, teamwork and iteration.”</strong></p>
+    <p>We’re proud of the tools we built for our robot and the ones we can <a href="#rookie-teams">share with rookie teams</a>.</p>
   </div>
 </section>
 
@@ -1153,6 +1246,13 @@ await ROBOT.turn(-55)</code></pre>
 <section id="community-outreach">
   <h2>Community Outreach</h2>
   <div class="project-story">
+  <h3 id="rookie-teams">How we help rookie teams</h3>
+  <p>We built the resources we wish we had when we were rookies. When we mentor a team, we can show them a problem, the code we tried and what happened on the mat.</p>
+  <ul class="project-plan">
+    <li><strong>See the changes.</strong> Compare <a href="#attachments">our first grabber and its later versions</a>. What would you change if your robot kept undoing a mission?</li>
+    <li><strong>Read the code.</strong> We use <a href="https://github.com/TidalEngineers/FLL-2026">GitHub</a> to share Python programs and track changes. See how we <a href="#workflow">pass a run to a teammate</a>.</li>
+    <li><strong>Try GlowDrive.</strong> Take <a href="#s-curve">Domenico’s three moves</a> into <a href="../simulator/">our robot simulator</a>. Can you predict where the robot will end up before you run the code?</li>
+  </ul>
   <h3>How can other kids get involved?</h3>
   <p>Our <a href="#community-survey">community survey</a> gave us a question to bring to school. If you were walking along our model road, which parts would be hard to see? We’d like to show classmates how the filter moves and let them try the experiment.</p>
   <p>We’re sharing our <a href="#research">research</a>, <a href="#initial-idea">first sketches</a> and <a href="#iteration">prototype</a> in this journal so another team can try our ideas and improve them.</p>
